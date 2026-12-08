@@ -20,6 +20,15 @@
 </ul>
 <h2>结果</h2><p>LVBench 73.4%；mIoU +6.7/+10.8；QA 加速 &gt;100×</p>
 <h2>评价</h2><div class='verdict'>Cached 模式是「暖缓存 + 按需查询」的已验证实现；但纯视频、离线、2 fps，论文自己把流式列为未来工作</div>
+<h2>代码核对</h2><div class='card'>
+<p><b>仓库</b> <code>MCG-NJU/VideoJev</code>　<b>流式</b> 否　<b>全双工</b> 否</p>
+<p>整个视频解码后按统一网格采样：2 fps，超过 2048 帧时降低有效帧率以覆盖全片（uniform_full_video），不是截断也不是滑窗。唯一的 chunk 是 encode_video(groups_per_chunk=16) 为省显存分段编码后拼接，各段独立无递归。Cached 模式是真的跨查询复用 KV/visual features，但前缀由完整视频一次算出，没有增量摄入。多轮评测按题目分块，源码明确写 &#x27;no persistent KV/DeltaNet state across chunks&#x27;。</p><ul style='font-size:12.5px'>
+<li><code>timejev/context_eval.py:35-36 拒绝非 2fps/≤2048 帧的输入</code></li>
+<li><code>videojev_hf/videojev_video.py:7-16 effective_fps=max_frames/float(duration)</code></li>
+<li><code>studio/inference.py:9-10 FPS = 2.0, MAX_FRAMES = 2048</code></li>
+<li><code>videojev_hf/modeling_videojev.py:104,115 groups_per_chunk=16 仅为省显存</code></li>
+<li><code>timejev/multiturn_evaluation.py:54-55 &#x27;no persistent KV/DeltaNet state across chunks&#x27;</code></li>
+</ul></div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.18615v1'>论文</a> · <a href='https://github.com/MCG-NJU/VideoJev'>代码</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

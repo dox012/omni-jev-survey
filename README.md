@@ -40,6 +40,23 @@
 Hitchhiker's Guide（系统一综述，106 页）全文检索无 `streaming` / `duplex` / `turn-taking` / `barge-in`
 词条，也没有流式或全双工章节——这个空白连旗舰级综述自己都没覆盖。
 
+### 代码核对（4 个唯一的音视频仓库）
+
+19 个仓库全部可达（浅克隆 995 MB，只读不执行），其中只有 4 个涉及音频/视频，逐个读了实现路径：
+
+| 方法 | 仓库 | 流式（代码） | 全双工 | 关键事实 |
+|---|---|---|---|---|
+| Qwen-Audio-Jev | QwenAudio/Qwen-Audio-Jev | **是（chunk 级）** | 否 | `CHUNK_SAMPLES = 2560`（16 kHz = 160 ms），每 chunk 一个 `<decide_streaming>`；但前端 chunk 间无状态传递，解码器默认每步重算前缀（`use_cache=True` 才带 KV）；**无实时采集 demo，全是 WAV 回放** |
+| DuplexJev | adventists-ai/duplexjev | 部分（客户端滑窗） | **是（tick + barge_in 题项）** | `tick_ms = 160.0` 的批处理循环真实存在，测试断言 32 个请求塌缩成 1 次调用；但服务端只收完整 clip，模型永远看整段窗口；实时性只在 LiveKit 客户端 VAD 滑窗里 |
+| VideoJev | MCG-NJU/VideoJev | 否 | 否 | 2 fps 全片均匀采样，超 2048 帧就降有效帧率覆盖全片；`groups_per_chunk=16` 只是省显存；Cached 是跨查询复用 KV，前缀仍由完整视频一次算出 |
+| AudioJev | SihanLv/AudioJev-Inference | 否 | 否 | 整段 waveform 一次性输入，全仓无 chunk/window/stride 逻辑 |
+
+**代码与论文一致的部分**：VideoJev 确实离线（112 个 py 文件 0 个提流式）、AudioJev 确实整段处理。
+**代码让论文说法更保守的部分**：Qwen-Audio-Jev 的「流式」是 chunk 级、非采样级、且无实时采集；
+DuplexJev 的「全双工」是服务端批处理 + 题项判定，不是模型内的同时输入输出。
+
+其余 15 个仓库为纯文本方法，仅做了关键词扫描（均无 audio/video 依赖、无流式循环），未逐个精读。
+
 
 ## 目录
 

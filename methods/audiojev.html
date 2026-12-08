@@ -20,6 +20,14 @@
 </ul>
 <h2>结果</h2><p>MMAU 68.88% / MMAR 55.33%；换序 SKL 相对单视图基线降 43.8% / 60.5%</p>
 <h2>评价</h2><div class='verdict'>首次把「选项顺序敏感性」当成一等公民来解决。p.9 明确：打断成本与等待阈值由部署方设定，不由分类器决定——所以它不是全双工组件，是全双工的<b>可用零件</b></div>
+<h2>代码核对</h2><div class='card'>
+<p><b>仓库</b> <code>SihanLv/AudioJev-Inference</code>　<b>流式</b> 否　<b>全双工</b> 否</p>
+<p>输入是整段 waveform（路径/字节/单声道数组），一次性转成 16 kHz float 数组交给 predict_many。全仓没有 chunk/window/stride 逻辑；唯一的 window 是 STFT 窗，以及把超长音频截断到编码器 300 s 上限。同一请求内跨问题复用音频特征，但每个问题仍是独立全量前向（use_cache=False）。</p><ul style='font-size:12.5px'>
+<li><code>audiojev_inference/api.py:135 system_one 接受整段输入</code></li>
+<li><code>backend.py:39-61 _waveform 整段转 16 kHz</code></li>
+<li><code>backend.py:64-70 仅 STFT 窗；:70 截断到 extractor.n_samples</code></li>
+<li><code>backend.py:172 每个问题独立全量前向 use_cache=False</code></li>
+</ul></div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.01293v1'>论文</a> · <a href='https://github.com/SihanLv/AudioJev-Inference'>代码</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

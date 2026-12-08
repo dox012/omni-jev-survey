@@ -1,4 +1,4 @@
-"""Generate the Jev/duplex survey site from methods.json + curated notes."""
+﻿"""Generate the Jev/duplex survey site from methods.json + curated notes."""
 import html
 import json
 import os
@@ -180,7 +180,8 @@ if os.path.isfile(_STORE):
                 if k["name"].lower() == e["name"].lower():
                     k.update(modality=e["modality"], realtime=e["realtime"],
                              duplex=e["duplex"], flex=e["flex"], take=take,
-                             src=e.get("source", "abstract"))
+                             src=e.get("source", "abstract"),
+                             codecheck=e.get("codecheck"))
                     if e.get("results"):
                         k["results"] = e["results"]
             continue
@@ -194,8 +195,17 @@ if os.path.isfile(_STORE):
             readout=e.get("readout", ""),
             paper=f"https://arxiv.org/abs/{e['arxiv']}", code="",
             take=take, src=e.get("source", "abstract"),
+            codecheck=e.get("codecheck"),
         ))
 
+# 代码核对结果（code_check.json）按 arXiv 号挂到条目上
+_CC = os.path.join(ROOT, "code_check.json")
+if os.path.isfile(_CC):
+    _ccmap = {x["arxiv"]: x for x in json.load(open(_CC, encoding="utf-8"))}
+    for _k in KEY:
+        _m = re.search(r"(\d{4}\.\d{4,5})", _k.get("paper") or "")
+        if _m and _m.group(1) in _ccmap:
+            _k["codecheck"] = _ccmap[_m.group(1)]
 
 
 CSS = """
@@ -310,6 +320,8 @@ def build_index():
     for k in KEY:
         badge = ('<span class="bg ok">全文</span>' if k.get("src") == "pdf"
                  else '<span class="bg">摘要</span>')
+        if k.get("codecheck"):
+            badge += ' <span class="bg ok">代码</span>'
         b.append(f"""<tr>
 <td><a href="methods/{k['slug']}.html"><b>{esc(k['name'])}</b></a> {badge}<br><span style="color:var(--ink3);font-size:12px">{esc(k['org'])}</span></td>
 <td>{md(k['modality'])}</td><td>{md(k['realtime'])}</td><td>{md(k['duplex'])}</td><td>{md(k['flex'])}</td>
@@ -437,6 +449,16 @@ def build_method(k):
     body.append("</ul>")
     body.append(f"<h2>结果</h2><p>{md(esc(k['results']))}</p>")
     body.append(f"<h2>评价</h2><div class='verdict'>{md(esc(k['take']))}</div>")
+    cc = k.get("codecheck")
+    if cc:
+        body.append("<h2>代码核对</h2><div class='card'>")
+        body.append(f"<p><b>仓库</b> <code>{esc(cc.get('repo',''))}</code>　"
+                    f"<b>流式</b> {md(esc(cc.get('streaming','')))}　"
+                    f"<b>全双工</b> {md(esc(cc.get('duplex','')))}</p>")
+        body.append(f"<p>{md(esc(cc.get('note','')))}</p><ul style='font-size:12.5px'>")
+        for ev in cc.get("evidence", []):
+            body.append(f"<li><code>{esc(ev)}</code></li>")
+        body.append("</ul></div>")
     links = []
     if k.get("paper"):
         links.append(f"<a href='{esc(k['paper'])}'>论文</a>")

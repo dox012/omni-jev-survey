@@ -20,6 +20,16 @@
 </ul>
 <h2>结果</h2><p>每 event 十条判定 92 ms（自回归生成 JSON 需 1.57 s，17×）；8 卡上 80 条判定 94–103 ms</p>
 <h2>评价</h2><div class='verdict'>全双工<b>友好的架构</b>（批量单 token 读出、判定集可替换 VAD），但论文明确不评估流式输入；它提供的是零件，不是全双工系统</div>
+<h2>代码核对</h2><div class='card'>
+<p><b>仓库</b> <code>adventists-ai/duplexjev</code>　<b>流式</b> 部分（客户端滑窗）　<b>全双工</b> 是（tick 批处理 + barge_in 题项）</p>
+<p>tick 批处理循环是真实代码：每 160 ms 把全部待决请求合并成一次 decider 调用，测试断言 32 个请求塌缩成 1 次调用。barge_in / turn-taking 是代码里的默认问题组。但服务端只收完整 clip（base64 WAV），没有 websocket；模型推理永远看整段窗口。实时性只存在于 LiveKit 客户端插件：push_audio 累积帧，VAD 静音后把一份 8 s 滑窗 WAV 发给 /v1/decide。与论文 &#x27;we do not evaluate streaming input here&#x27; 完全一致。</p><ul style='font-size:12.5px'>
+<li><code>duplexjev/server.py:34 tick_ms: float = 160.0</code></li>
+<li><code>server.py:56 while True ... batch, self.pending = self.pending, []</code></li>
+<li><code>tests/test_server.py:32 assert d.calls == [40]</code></li>
+<li><code>duplexjev/table.py:19 (&#x27;barge_in&#x27;, &#x27;Is the user trying to interrupt or take over the conversation?&#x27;, [&#x27;yes&#x27;,&#x27;no&#x27;])</code></li>
+<li><code>integrations/livekit/.../turn_detector.py:359-373 predict() 发一份完整滑窗 WAV</code></li>
+<li><code>server.py:24-28 _decode_audio 只接受 base64 WAV/FLAC</code></li>
+</ul></div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.02638'>论文</a> · <a href='https://github.com/adventists-ai/duplexjev'>代码</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

@@ -1,0 +1,14 @@
+[
+{"arxiv":"2610.21614","repo":"QwenAudio/Qwen-Audio-Jev","streaming":"是（chunk 级）","duplex":"否",
+ "note":"代码里有真正的常驻流式会话 JevStreamingSession：push() 缓冲够 2560 采样（16 kHz = 160 ms）就切一个 chunk、编码、前向一次、吐一个决策；每个音频占位 token 后紧跟 <decide_streaming>。但前端 chunk 之间无状态传递（chunk 级而非采样级），文本解码器默认每步重算因果前缀，只有 use_cache=True 才携带 KV；全仓库无 sounddevice/pyaudio/InputStream，demo 全是 WAV 回放，无实时采集。",
+ "evidence":["src/qwen_audio_jev/hf/streaming_jev.py:11 CHUNK_SAMPLES = 2560","streaming_jev.py:172 while pending.numel() >= CHUNK_SAMPLES","streaming_jev.py:47 每个 speech token 后接 marker","streaming_jev.py:91 'The default recomputes the causal prefix. Set use_cache=True to carry'","benchmark/measure_streaming_latency.py:49-55 线程按源时钟释放已读 WAV 包","examples/voice_turn_replay.py:1 'Replay 16 kHz mono PCM16 WAVs'"]},
+{"arxiv":"2610.02638","repo":"adventists-ai/duplexjev","streaming":"部分（客户端滑窗）","duplex":"是（tick 批处理 + barge_in 题项）",
+ "note":"tick 批处理循环是真实代码：每 160 ms 把全部待决请求合并成一次 decider 调用，测试断言 32 个请求塌缩成 1 次调用。barge_in / turn-taking 是代码里的默认问题组。但服务端只收完整 clip（base64 WAV），没有 websocket；模型推理永远看整段窗口。实时性只存在于 LiveKit 客户端插件：push_audio 累积帧，VAD 静音后把一份 8 s 滑窗 WAV 发给 /v1/decide。与论文 'we do not evaluate streaming input here' 完全一致。",
+ "evidence":["duplexjev/server.py:34 tick_ms: float = 160.0","server.py:56 while True ... batch, self.pending = self.pending, []","tests/test_server.py:32 assert d.calls == [40]","duplexjev/table.py:19 ('barge_in', 'Is the user trying to interrupt or take over the conversation?', ['yes','no'])","integrations/livekit/.../turn_detector.py:359-373 predict() 发一份完整滑窗 WAV","server.py:24-28 _decode_audio 只接受 base64 WAV/FLAC"]},
+{"arxiv":"2610.18615","repo":"MCG-NJU/VideoJev","streaming":"否","duplex":"否",
+ "note":"整个视频解码后按统一网格采样：2 fps，超过 2048 帧时降低有效帧率以覆盖全片（uniform_full_video），不是截断也不是滑窗。唯一的 chunk 是 encode_video(groups_per_chunk=16) 为省显存分段编码后拼接，各段独立无递归。Cached 模式是真的跨查询复用 KV/visual features，但前缀由完整视频一次算出，没有增量摄入。多轮评测按题目分块，源码明确写 'no persistent KV/DeltaNet state across chunks'。",
+ "evidence":["timejev/context_eval.py:35-36 拒绝非 2fps/≤2048 帧的输入","videojev_hf/videojev_video.py:7-16 effective_fps=max_frames/float(duration)","studio/inference.py:9-10 FPS = 2.0, MAX_FRAMES = 2048","videojev_hf/modeling_videojev.py:104,115 groups_per_chunk=16 仅为省显存","timejev/multiturn_evaluation.py:54-55 'no persistent KV/DeltaNet state across chunks'"]},
+{"arxiv":"2610.01293","repo":"SihanLv/AudioJev-Inference","streaming":"否","duplex":"否",
+ "note":"输入是整段 waveform（路径/字节/单声道数组），一次性转成 16 kHz float 数组交给 predict_many。全仓没有 chunk/window/stride 逻辑；唯一的 window 是 STFT 窗，以及把超长音频截断到编码器 300 s 上限。同一请求内跨问题复用音频特征，但每个问题仍是独立全量前向（use_cache=False）。",
+ "evidence":["audiojev_inference/api.py:135 system_one 接受整段输入","backend.py:39-61 _waveform 整段转 16 kHz","backend.py:64-70 仅 STFT 窗；:70 截断到 extractor.n_samples","backend.py:172 每个问题独立全量前向 use_cache=False"]}
+]

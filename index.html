@@ -56,11 +56,11 @@
     <b>摘要</b> = 只读了 arXiv 摘要。当前 120 条<b>全部</b>为全文核对，摘要级标注已全部替换。</p>
 <table><thead><tr><th>方法</th><th>模态</th><th>实时性</th><th>全双工</th><th>灵活性</th><th>关键结果</th></tr></thead><tbody>
 <tr>
-<td><a href="methods/audiojev.html"><b>AudioJev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">Zhejiang University</span></td>
+<td><a href="methods/audiojev.html"><b>AudioJev</b></a> <span class="bg ok">全文</span> <span class="bg ok">代码</span><br><span style="color:var(--ink3);font-size:12px">Zhejiang University</span></td>
 <td>音频 + 文本</td><td>离线（62.4 ms/请求，无流式）</td><td>否</td><td>运行时声明选项</td>
 <td style="font-size:12.5px">MMAU 68.88% / MMAR 55.33%；换序 SKL 相对单视图基线降 43.8% / 60.5%</td></tr>
 <tr>
-<td><a href="methods/qwen-audio-jev.html"><b>Qwen-Audio-Jev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">Alibaba Token Foundry</span></td>
+<td><a href="methods/qwen-audio-jev.html"><b>Qwen-Audio-Jev</b></a> <span class="bg ok">全文</span> <span class="bg ok">代码</span><br><span style="color:var(--ink3);font-size:12px">Alibaba Token Foundry</span></td>
 <td>音频 + 文本</td><td>流式（<b>仅 Tiny</b>：160 ms 决策网格；回放模拟，未测真实延迟）</td><td>未提及</td><td>CHOICE/NOUL/SCORE 三原语</td>
 <td style="font-size:12.5px">CHOICE 79.23% MMAU / 82.38% MMSU；NOUL 94.20% VoxCeleb1-O；SCORE MAE 0.1110 NISQA</td></tr>
 <tr>
@@ -68,11 +68,11 @@
 <td>音频 + 文本（双流语音）</td><td>段端点（collect-first-then-decide，VAD 触发；保留 40 s 历史）</td><td><b>是</b>（显式建模）</td><td>固定 5 动作</td>
 <td style="font-size:12.5px">音频 84.08% / 文本 96.55% 测试准确率（自建双语交互语料）</td></tr>
 <tr>
-<td><a href="methods/videojev.html"><b>VideoJev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">NJU MCG + 京东</span></td>
+<td><a href="methods/videojev.html"><b>VideoJev</b></a> <span class="bg ok">全文</span> <span class="bg ok">代码</span><br><span style="color:var(--ink3);font-size:12px">NJU MCG + 京东</span></td>
 <td>视频 + 文本</td><td>离线（2 fps 均匀采样，上限 2048 帧）</td><td>未提及</td><td>候选区间/选项打分</td>
 <td style="font-size:12.5px">LVBench 73.4%；mIoU +6.7/+10.8；QA 加速 &gt;100×</td></tr>
 <tr>
-<td><a href="methods/duplexjev.html"><b>DuplexJev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">adventists-ai</span></td>
+<td><a href="methods/duplexjev.html"><b>DuplexJev</b></a> <span class="bg ok">全文</span> <span class="bg ok">代码</span><br><span style="color:var(--ink3);font-size:12px">adventists-ai</span></td>
 <td>音频（ASR 隐状态）+ 文本</td><td>离线批量（<b>p.2 原文：we do not evaluate streaming input here</b>）</td><td>部分（服务端每 tick 批量判定，非同时输入输出）</td><td>运行时声明问题</td>
 <td style="font-size:12.5px">每 event 十条判定 92 ms（自回归生成 JSON 需 1.57 s，17×）；8 卡上 80 条判定 94–103 ms</td></tr>
 <tr>
