@@ -1,0 +1,6 @@
+papers/*.pdf
+abstracts_*.json
+references_raw.md
+methods_raw.json
+jevsurvey_readme.md
+__pycache__/

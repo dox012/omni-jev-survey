@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Can&#x27;t Jev Decide? Probing the Limits of One-Pass Decision Models</title>
+<link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
+<nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
+<h1>What Can&#x27;t Jev Decide? Probing the Limits of One-Pass Decision Models</h1>
+<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<div class='card'><table><tbody>
+<tr><th style='width:96px'>模态</th><td>文本</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
+<tr><th style='width:96px'>全双工</th><td>否</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>固定</td></tr>
+</tbody></table></div>
+<h2>一句话</h2><p>Jev and its open replicas choose among the options a caller supplies with a single forward pass, fast enough to decide inside an agent loop.</p>
+<h2>具体做法</h2><ul>
+<li>Jev and its open replicas choose among the options a caller supplies with a single forward pass, fast enough to decide inside an agent loop. We ask what such a model cannot decide, and find a simple limit: Jev cannot make a decision that an LLM makes only by writing out intermediate steps. On a benchmark that varies one factor at a time, Jev finds and selects records without error up to 20k tokens and 64 options, but once the answer depends on two or more updates of one user, accuracy falls, to 53-80% at sixteen updates, because similar records interfere. Given a stale summary of the state, Je</li>
+</ul>
+<h2>结果</h2><p>见原文</p>
+<h2>评价</h2><div class='verdict'>四维由摘要自动推断，尚未人工核对</div>
+<h2>链接</h2><p><a href='https://arxiv.org/abs/2610.24929'>论文</a></p>
+<footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
+</div></body></html>

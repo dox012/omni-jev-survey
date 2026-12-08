@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omni-JEV</title>
+<link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
+<nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
+<h1>Omni-JEV</h1>
+<p class='sub'>2026 · 浙江 Merit Interactive</p>
+<div class='card'><table><tbody>
+<tr><th style='width:96px'>模态</th><td>文本 + 双流语音</td></tr>
+<tr><th style='width:96px'>实时性</th><td>片段端点</td></tr>
+<tr><th style='width:96px'>全双工</th><td>部分</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>固定 5 动作</td></tr>
+</tbody></table></div>
+<h2>一句话</h2><p>文本或双流语音 → 5 个交互动作的概率</p>
+<h2>具体做法</h2><ul>
+<li>基于 MiniMind-O（Thinker-Talker）骨干</li>
+<li>输入含 assistant_state（idle/playing/interrupted）——**显式建模助手状态**</li>
+<li>5 动作：respond / continue / listen / interrupt / resume</li>
+<li>训练：双语弱监督 → CE 微调 → **RLCD**（优化概率质量 Brier，而非 argmax）</li>
+<li>决策发生在 VAD 判定的**片段端点**，不是逐帧</li>
+</ul>
+<h2>结果</h2><p>音频 84.08% / 文本 96.55% 测试准确率</p>
+<h2>评价</h2><div class='verdict'>唯一把「助手状态」显式写进输入的 Jev；但只有音频、段端点决策</div>
+<h2>链接</h2><p><a href='https://arxiv.org/abs/2611.13777'>论文</a></p>
+<footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
+</div></body></html>

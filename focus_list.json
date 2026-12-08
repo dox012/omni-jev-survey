@@ -1,0 +1,828 @@
+[
+ {
+  "score": 6,
+  "arxiv": "2610.01293",
+  "name": "AudioJev: Direct Audio Decisions with Order-Calibrated Probabilities",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 6,
+  "arxiv": "2610.18615",
+  "name": "VideoJev: System One Model for Video Understanding and Interaction",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 5,
+  "arxiv": "2610.02638",
+  "name": "Batched Speech Decisions Without Decoding: Single-Token Supervision Lets a Frozen LLM Hear Beyond the Transcript",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 5,
+  "arxiv": "2610.22131",
+  "name": "Intern-Decision: Efficient Multimodal Decision Making with Autoregressive Masked Language Modeling",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 5,
+  "arxiv": "2610.11316",
+  "name": "MetaEncoder: Exploring the Limit of Bi-Encoders for Multimodal System One Decision Making with Natural Language Interface",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 4,
+  "arxiv": "2610.32635",
+  "name": "EditJev: System One Routing for Image Editing Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 4,
+  "arxiv": "2609.29283",
+  "name": "From Text Decisions to Pixels: An Study of Jev-Style Visual Choice Model",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 4,
+  "arxiv": "2609.33538",
+  "name": "Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 4,
+  "arxiv": "2610.35010",
+  "name": "JevVLA: Jev-Inspired Energy-Based Adaptation for Vision-Language-Action Policies",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 4,
+  "arxiv": "2610.40752",
+  "name": "PathoJev: Efficient Pathology Decisions from Shared Visual Context",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 4,
+  "arxiv": "2610.21614",
+  "name": "Qwen-Audio-Jev: A Unified Interface for Audio Decisions",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 4,
+  "arxiv": "2610.33718",
+  "name": "RoboJev: An Open Vision-Language Judge for Robot Success Detection",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 3,
+  "arxiv": "2610.00831",
+  "name": "AnyJev Technical Report",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2610.03387",
+  "name": "Benchmarking candidate coverage and rejection policy transfer in typed decision models",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2609.33209",
+  "name": "Beyond Calibration: Do a Typed-Decision Model's Probabilities Obey the Probability Axioms?",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2609.36965",
+  "name": "Chinese-Jev: Bringing System One Model to Chinese-Language Tasks",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2609.35293",
+  "name": "Decide, Don't Generate: Competitive Dimensional ABSA with Jev's Typed Decisions",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2609.27331",
+  "name": "JEV-Star: Fast, Low-Cost StarCraft II Control with Language-Model Planning",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2609.24395",
+  "name": "JEVQA - Video Quality from Metadata, Bitstream, and Pixel Features with a General-Purpose Decision Model",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 3,
+  "arxiv": "2609.24965",
+  "name": "Jev for Scientific Decisions: Evaluating Semantic Choices and Their Consequences",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2610.18326",
+  "name": "Jev-Guard: Fast Routing and Auditing Agent Actions over Editable Policy Trees",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2609.23986",
+  "name": "Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2609.30243",
+  "name": "JevOut: Natural Context Can Flip Decision Models",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2610.00437",
+  "name": "JevSpawn: Adaptive Agentic Inference through Compositional Action Spaces",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2610.18773",
+  "name": "Jeva: System One Models from First Principles",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2609.36059",
+  "name": "Mnemon: Raw Records, Fast Judgments, Slow Thoughts",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2610.25474",
+  "name": "P(Yes): 15 Improvements via Test-Time Scaling of Decision Models",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2610.02046",
+  "name": "Prune First, Decide Fast: Scalable Semantic Query Processing with JEVDB",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2609.02292",
+  "name": "SCX Router: Streaming Zero-Shot Model Selection with a Decoder-KV Classifier and a Real-World Task Ontology",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 3,
+  "arxiv": "2610.05107",
+  "name": "SearchJev: A Calibrated System-1 Model for Search Agents",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2610.03073",
+  "name": "SecJev: Bringing Security Expertise to System One Decision Models",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2610.19644",
+  "name": "Selective Reasoning for Typed Decision Models: When to Start, Read, and Stop",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2610.09683",
+  "name": "System Switch: When Should a Fast Decision Model Stop and Think?",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 3,
+  "arxiv": "2610.26797",
+  "name": "Teacher Supervision, Fixed Representations and Calibration: Exact Risk Calculations for Candidate-Scoring Decision Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 2,
+  "arxiv": "2610.01006",
+  "name": "Beyond Answer Confidence: A Controlled Audit of Self-Knowledge in a Black-Box Decision Model",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 2,
+  "arxiv": "2609.38850",
+  "name": "Beyond Outcome Rewards: Post-Rationale Distribution Optimization for Selective Prediction in Reasoning Models",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 2,
+  "arxiv": "2610.02048",
+  "name": "HydroJEV: A one-second, training-free screen for cyber-attack and fault attribution in water distribution networks",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 2,
+  "arxiv": "2610.20634",
+  "name": "Jev-as-a-Judge for RAG Claim Verification: Confidence-Gated Cascading Between a Non-Generative Verifier and a Frontier LLM",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 2,
+  "arxiv": "2610.07716",
+  "name": "JevCascade: Readout Stability and Inference-Time Compute Allocation for Prefill-Only Decision Models",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 2,
+  "arxiv": "2610.30970",
+  "name": "Joint or Per-Option? Compact Encoders for Closed-Set Decisions from 17 Million to 1 Billion Parameters",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 2,
+  "arxiv": "2609.30706",
+  "name": "LAVOIR: Teaching a Single-Pass Decision Encoder When and What to Ask with Amortized Value of Information",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 2,
+  "arxiv": "2610.17309",
+  "name": "StartLux-Decision: AutoThink Decision Models with Reinforcement Learning for Calibrated Deliberative Decisions",
+  "year": 2026,
+  "code": true
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.27099",
+  "name": "A general-purpose System One decision model for clinical records",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.19478",
+  "name": "AgriJev: Efficient Agricultural Candidate Scoring with Multi-Scale Adapted Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.33410",
+  "name": "Benchmarking System One Models for Time-Series Decision Making: A Case Study of Jev",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.41199",
+  "name": "Beyond CLIP: Calibrated (Few-Shot) Defect Detection With System One Decision Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.35721",
+  "name": "Can JEV Support Clinical Trial Criteria Assessment?",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2611.00737",
+  "name": "Can Jev Improve Demonstration Retrieval for In-Context Learning?",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2609.27607",
+  "name": "Can Jev Judge Radiology Reports? Evaluating a System One Model for Clinical Factuality",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.11692",
+  "name": "Can Jev be Your Q or Policy in Reinforcement Learning?",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.40692",
+  "name": "CausalGrade: Evidence-Guided Causal Graph Scoring with Jev",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.01834",
+  "name": "Code Owns the Simulation, Jev Owns the Evaluation",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.18233",
+  "name": "Consider, Then Choose: Order-Invariant Decisions in System One Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.09487",
+  "name": "Correspondences as Decisions: JevNexus for Decision-Centric Schema Matching",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2609.36116",
+  "name": "Dyad: Extending Large Language Models with Native Typed Decision-Making",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.41079",
+  "name": "EDU-Jev Training System-One Decision Models for Education",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2611.03371",
+  "name": "EO-Jev: Decision Model for Earth Observation",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.08829",
+  "name": "Emo-Jev: Probabilistic Reasoning for Emotion Classification with Jev",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2611.07736",
+  "name": "Extending Reasoning in Typed Decision Models via Looping",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.09188",
+  "name": "From Probabilities to Decisions: Search and Multi-Teacher Distillation with Jev",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.17175",
+  "name": "FunDM: Cheap & Label-Free Decision Models from Frozen Language Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2611.26509",
+  "name": "GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teachers",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.06625",
+  "name": "JEV versus LLMs: Accuracy, Cost and Calibration on Seven Political Science Replications",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2609.26550",
+  "name": "JEV-as-a-Judge: Accept When Confident, Escalate When Unsure",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2611.05448",
+  "name": "Jev with Foresight: Safe Language-Guided Autonomous Driving via a Language World Model",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.31521",
+  "name": "Jev-DLC: Decision-Level Continual Learning from Typed Feedback",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.21411",
+  "name": "Jev-LiteMAS: Separating Decisions from Generation in Multi-Agent Workflows",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2609.30186",
+  "name": "Jev-Mobile: Jev as an Executor for Mobile GUI Agents",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2611.03759",
+  "name": "JevBreak: Your Model, Their Decision",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.19596",
+  "name": "JevCoder: When Does Decision Delegation Pay Off in Code Repair?",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.10615",
+  "name": "JevForest: Path Voting for Budgeted Feature Acquisition",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.18272",
+  "name": "JevGPT: Thinking Fast and Slow in Autonomous Research",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2609.30922",
+  "name": "JevSoup: System-One Routing for Training-Free LoRA Composition",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2609.34963",
+  "name": "JevVibe: Efficient Classification-Guided Secure Code Generation",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.18497",
+  "name": "Judges Follow the Reference: The Derivation Gap in Verifying Tool-Call Arguments",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2609.36115",
+  "name": "Koa-decision: Fast and Consistent Structured Decision Making with Generative LLMs",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.20951",
+  "name": "LEV: Thinking Fast and Deep with Looped Decision Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.02076",
+  "name": "LLM-as-Jev: LLMs Are Already Jev-Style Decision Models – When and How to Fine-Tune Them",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.02586",
+  "name": "Labels Override Definitions in Jev-Style Typed Decision Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.36595",
+  "name": "Learning to Formalize: Bridging Open-Ended Workloads and Fast Decision Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.36006",
+  "name": "MedJev: Evaluating Zero-Shot System-One Decision Making in Medicine",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2609.38827",
+  "name": "More Choices, Fewer Decisions: Ordinal-Scale Bias in JEV-like Direct-Decision Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.25553",
+  "name": "Narrow Decision Models: A System-1 Architecture for Calibrated, Typed Decisions",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.18389",
+  "name": "PRISM: Calibrating Black-Box Judges with Counterfactual Probes",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2611.08014",
+  "name": "Probabilistic Relevance Decisions for Semantic Retrieval",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.20927",
+  "name": "Prune the Summary, Not the History: Source-Judged Compaction for Long-Horizon Agents",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.17205",
+  "name": "Releasing the Inner Jev: A Simple Recipe for Open Decision Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.30947",
+  "name": "RetiJev: Fast and Source-Grounded Ophthalmic Decision Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.08675",
+  "name": "Same-Number Citation Swaps: Stress-Testing Jev as a Financial Evidence Judge",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.07730",
+  "name": "SanSi: A Looped Typed Decision Model for System 1.5 Thinking",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.07327",
+  "name": "SharedKV-BT: Node-Local Typed Decisions for Behavior-Tree Agents",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.04345",
+  "name": "System One Models for Wireless Decision-Making:Applications and Performance Evaluation",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.25456",
+  "name": "System X: An LLM Decision Model That Replies from Its Own KV Cache",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.33775",
+  "name": "The Hitchhiker's Guide to System 1 Models: Fast Decision-Making Beyond LLMs",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2611.22432",
+  "name": "Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.26002",
+  "name": "TimesJev: Thinking Fast on Time Series with System 1 Sufficiency",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2611.07854",
+  "name": "Towards Foundation Decision Models: Drex",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.20778",
+  "name": "Verdict: Encode Once, Decide Many",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2610.24929",
+  "name": "What Can't Jev Decide? Probing the Limits of One-Pass Decision Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 1,
+  "arxiv": "2611.06238",
+  "name": "Zuse: A Decision Model for European Languages",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2609.24052",
+  "name": "Calibrated Decisions at Scale: Converting Police Crash Narratives into Probabilistic Crash Variables with a System One Model (Jev)",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2610.00213",
+  "name": "Counting the Uncounted: Population-Level Surveillance of Documented Pregnancy and Fetal Harm in Police Crash Narratives with a System One Model (Jev)",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2611.02957",
+  "name": "Cyber-JEV: Matched Contrastive Fine-Tuning of Language Models for Fast Source-Code Vulnerability Triage",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2610.28826",
+  "name": "Decision language models as affordable and rapid alternatives to LLM judges of clinical generative AI",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2609.40241",
+  "name": "Decision-Oriented Recommendation Reranking: An Empirical Study of Its Promise and Limitations",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2610.26035",
+  "name": "Decision4Rec: A Jev-Inspired Framework of Decision Models on Knowledge and Active Graphs for Multi-Agent Recommender Systems",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2610.16655",
+  "name": "Does a Hosted Decision Model Respect Irrelevant Alternatives? A Pre-Registered Test of Option-Set Dependence in Jev",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2609.33401",
+  "name": "Evaluating System One Models for Agent Security Decisions: Reliability, Calibration, and Selective Automation",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2508.07662",
+  "name": "GLiClass: Generalist Lightweight Model for Sequence Classification Tasks",
+  "year": 2025,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2610.36937",
+  "name": "JevRec: Linguistic Encoding with Jev-like Decision Modeling for LLM-based Generative Recommendation",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2609.36154",
+  "name": "More Features Are Not More Evidence: Limits of Training-Free Human Activity Recognition with Jev",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2610.29052",
+  "name": "Our Own Jev: Typed Decisions in One Forward Pass, from an In-House Judge to Open LoRA Models",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2610.18579",
+  "name": "Reading Right, Acting Wrong: Diagnosing Decision Failures of System One Models in Agent Loops",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2609.22753",
+  "name": "Replacing Large Language Models with Jev Decision Models for Low-Latency Edge Service Orchestration",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2609.27678",
+  "name": "Same Scores, Different Decisions: Evaluating JEV and Language Models for Legal Document Understanding",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2610.38697",
+  "name": "SatOps-Decision: Low-Latency Discriminative Decisions for Onboard Satellite Communication Operations",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2610.15710",
+  "name": "Suggested Is Not Superseded: A Pre-Registered Evaluation of a System-One Model as a Memory-Retirement Gate",
+  "year": 2026,
+  "code": false
+ },
+ {
+  "score": 0,
+  "arxiv": "2610.29217",
+  "name": "When Multiple Choices Are Correct: Asymmetric Probability Allocation in Jev and Other Decision Models",
+  "year": 2026,
+  "code": false
+ }
+]

@@ -1,0 +1,510 @@
+[
+ {
+  "section": "Discriminative Prediction",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "UniJev: Separating Accuracy from Calibration in Trimodal System One Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.25784v1"
+  },
+  "sections": [
+   "Advantages and Limitations",
+   "Decision Readout",
+   "Discriminative Prediction",
+   "Training Data and Supervision"
+  ]
+ },
+ {
+  "section": "Representation Matching",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "RubriX: A Fast, Fine-Tunable Non-Autoregressive Rubric Judge",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.34875v1"
+  },
+  "sections": [
+   "Learning Methods",
+   "Representation Matching",
+   "Training Data and Supervision"
+  ]
+ },
+ {
+  "section": "Candidate / Query Structure",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Visual Jev: Accurate and Efficient Decisions from Shared Visual Context",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.25845v1",
+   "code": "https://github.com/guanxuyu-sv/Visual-Jev"
+  },
+  "sections": [
+   "Candidate / Query Structure",
+   "Decision Readout",
+   "Learning Methods",
+   "Training Data and Supervision"
+  ]
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "General Decision Models: Benchmarking and Insights Beyond Jev",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.03935v2"
+  },
+  "sections": [
+   "Evaluation Benchmarks",
+   "Learning Methods",
+   "Training Data and Supervision"
+  ]
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "PACT: Pairwise-Anchored Calibrated Tuning for Single-Token Typed Decisions",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.35865",
+   "code": "https://github.com/BennyLinntu/PACT-Pairwise-Anchored-Calibrated-Tuning-for-Single-Token-Typed-Decisions"
+  },
+  "sections": [
+   "Learning Methods",
+   "Training Data and Supervision"
+  ]
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.21412v1",
+   "code": "https://github.com/JevAgentHarnesS/JevAgentHarnEsS"
+  },
+  "sections": [
+   "Adaptive Collaboration",
+   "Evaluation Benchmarks",
+   "Learning Methods",
+   "Runtime Coordination",
+   "Training Data and Supervision"
+  ]
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Truncated Reasoning Under a Budget: Evaluating System-1 Models as Decision-makers",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.25768v2"
+  },
+  "sections": [
+   "Computation and Reasoning Control",
+   "Evaluation Limitations and Gaps",
+   "Inference Strategies"
+  ]
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "SOMA: Continuous Monitoring and Intervention for System Two Reasoning with System One Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.26793v1"
+  },
+  "sections": [
+   "Adaptive Collaboration",
+   "Computation and Reasoning Control",
+   "Evaluation Limitations and Gaps",
+   "Inference Strategies",
+   "Runtime Coordination"
+  ]
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "When the Right Answer Is Missing: An Arithmetic-Dependent Rejection Bottleneck in Jev",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.39496v1"
+  },
+  "sections": [
+   "Advantages and Limitations",
+   "Evaluation Benchmarks",
+   "Expanding Decision Spaces"
+  ]
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Understanding Jev-Style System One Models: Does Structure Reduce Selection Bias?",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.35826v2"
+  },
+  "sections": [
+   "Advantages and Limitations",
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Jev thinks \"I don't know'', but doesn't say it: Introducing Sys1Cal-v1 Dataset for Probability Calibration",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.35342v1",
+   "code": "https://github.com/little-g-ai/Sys1Cal-v1"
+  },
+  "sections": [
+   "Advantages and Limitations",
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Probability Contracts: Accuracy, Coherence, and Decisions Across LLM Interfaces",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.37470v2"
+  },
+  "sections": [
+   "Advantages and Limitations",
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Confidence Is Not a Promise: A Reference Audit of Typed Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.36311v1"
+  },
+  "sections": [
+   "Adaptive Collaboration",
+   "Advantages and Limitations",
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "SHIFT-JEV: Certified Abstention and Gain-Gated Continual Adaptation for LLM-Based Decision Models under Distribution Shift",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.34329v1"
+  },
+  "sections": [
+   "Adaptive Collaboration",
+   "Advantages and Limitations",
+   "Evaluation Benchmarks",
+   "Evaluation Limitations and Gaps",
+   "Reasoning Internalization and Co-Evolution"
+  ]
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevAdvBench: A Benchmark and Black-Box Attacks for Reinforcement Learning for Calibrated Decisions Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.31142v2",
+   "code": "https://github.com/JevAdvBench/JevAdvBench"
+  },
+  "sections": [
+   "Advantages and Limitations",
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Training Data and Supervision",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "tasksource-jev-typed-decisions",
+  "links": {
+   "dataset": "https://huggingface.co/datasets/tasksource/tasksource-jev-typed-decisions"
+  },
+  "sections": [
+   "Training Data and Supervision"
+  ]
+ },
+ {
+  "section": "Training Data and Supervision",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Valen-Training-General-100k",
+  "links": {
+   "dataset": "https://huggingface.co/datasets/Valen-Team/Valen-Training-General-100k"
+  },
+  "sections": [
+   "Training Data and Supervision"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "SO-Arena: Benchmarking the Capability Spectrum and Reliability of System One Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.15777v1"
+  },
+  "sections": [
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "JevBench: Decision Model Benchmark Methodology",
+  "links": {
+   "link": "https://benchmarkheaven.com/jev-models/methodology"
+  },
+  "sections": [
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Evaluating and Benchmarking the System One Model Jev",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.37647v1",
+   "code": "https://github.com/AppliedMachineLearning-Lab/jev-benchmarking"
+  },
+  "sections": [
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "JevBench: Metamorphic Coherence Testing for Typed Probabilistic Decision Models",
+  "links": {
+   "link": "https://jevbench.github.io/"
+  },
+  "sections": [
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "TypedBench: A Benchmark for Calibration, Framing Sensitivity, and Cost in System One Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.11392v2"
+  },
+  "sections": [
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "DecisionPivot: A Diagnostic Benchmark for Decision Models in LLM Systems",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.28522v1",
+   "code": "https://github.com/StartLuxLabs/DecisionPivot"
+  },
+  "sections": [
+   "Evaluation Benchmarks",
+   "Reasoning Internalization and Co-Evolution"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "GraphDecisionBench: Benchmarking System One Models on Graph Tasks",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.06354v3",
+   "code": "https://github.com/VictorYXL/GraphDecisionBench"
+  },
+  "sections": [
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "DecisionRobust: Benchmarking Robustness for JEV Style Decision Models Across Text and Vision",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.19118v1"
+  },
+  "sections": [
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "VisualJevBench: A Benchmark and Black-Box Attacks for Visual Typed Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.25435v1"
+  },
+  "sections": [
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "The World Won't Wait: Evaluating and Teaching Agents Under a Live Clock",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.20665v1"
+  },
+  "sections": [
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "System1-Arena: Which Decisions Can Be Left to System 1?",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.21244v1",
+   "code": "https://github.com/TianyuCodings/S1-Arena"
+  },
+  "sections": [
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Fast Models, Slow Evidence: A Paired and Self-Audited Evaluation of System-1 Decision Models for LLM Agent Harnesses",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.02267v1"
+  },
+  "sections": [
+   "Evaluation Benchmarks",
+   "Evaluation Limitations and Gaps"
+  ]
+ },
+ {
+  "section": "Evaluation Benchmarks",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "BLADE: Auditing Information Use for Failure Attribution in LLM Multi-Agent Systems",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.18780v1"
+  },
+  "sections": [
+   "Evaluation Benchmarks"
+  ]
+ },
+ {
+  "section": "Evaluation Limitations and Gaps",
+  "kind": "SIGKDD",
+  "year": 2026,
+  "name": "A Survey on Jev: Prior Research, Adaptation Costs, and Evidence of System One Models",
+  "links": {
+   "link": "https://evan-py-chen.github.io/jev-survey/"
+  },
+  "sections": [
+   "Evaluation Limitations and Gaps",
+   "Reasoning Internalization and Co-Evolution"
+  ]
+ },
+ {
+  "section": "Evaluation Limitations and Gaps",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "REFLEX with Jev for Efficient Selective Control in LLM Agents",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.26532v1"
+  },
+  "sections": [
+   "Action Selection",
+   "Evaluation Limitations and Gaps"
+  ]
+ },
+ {
+  "section": "Evaluation Limitations and Gaps",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Good Judgment, Bad Advice: Decision-Model Controllers Raise Agent Cost Without Improving Success",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.24649v1",
+   "code": "https://github.com/namanvats/decision-model-controllers"
+  },
+  "sections": [
+   "Adaptive Collaboration",
+   "Computation and Reasoning Control",
+   "Evaluation Limitations and Gaps"
+  ]
+ },
+ {
+  "section": "Evaluation Limitations and Gaps",
+  "kind": "ICML",
+  "year": 2026,
+  "name": "Dynamics Within Latent Chain-of-Thought: An Empirical Study of Causal Structure",
+  "links": {
+   "paper": "https://proceedings.mlr.press/v306/li26c.html"
+  },
+  "sections": [
+   "Evaluation Limitations and Gaps"
+  ]
+ },
+ {
+  "section": "Evaluation Limitations and Gaps",
+  "kind": "EMNLP",
+  "year": 2026,
+  "name": "Think Wider: Mitigating Latent Rank Collapse in Implicit Chain-of-Thought Reasoning",
+  "links": {
+   "paper": "https://aclanthology.org/2026.findings-emnlp.1773/",
+   "code": "https://github.com/whitesweater/WIDER"
+  },
+  "sections": [
+   "Evaluation Limitations and Gaps"
+  ]
+ },
+ {
+  "section": "Evaluation Limitations and Gaps",
+  "kind": "EMNLP",
+  "year": 2026,
+  "name": "When Compression Helps and When It Hurts: Condition-Aware Analysis of Chain-of-Thought Distillation",
+  "links": {
+   "paper": "https://aclanthology.org/2026.emnlp-main.1543/"
+  },
+  "sections": [
+   "Evaluation Limitations and Gaps",
+   "Reasoning Internalization and Co-Evolution"
+  ]
+ },
+ {
+  "section": "Evaluation Limitations and Gaps",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Learning through Internalization",
+  "links": {
+   "paper": "https://arxiv.org/abs/2606.20937v1"
+  },
+  "sections": [
+   "Evaluation Limitations and Gaps",
+   "Reasoning Internalization and Co-Evolution"
+  ]
+ },
+ {
+  "section": "Evaluation Limitations and Gaps",
+  "kind": "arXiv",
+  "year": 2023,
+  "name": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+  "links": {
+   "paper": "https://arxiv.org/abs/2307.13702v1"
+  },
+  "sections": [
+   "Evaluation Limitations and Gaps"
+  ]
+ }
+]

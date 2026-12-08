@@ -1,0 +1,919 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jev 系决策模型综述</title>
+<link rel="stylesheet" href="assets/style.css"></head><body><div class="wrap">
+<nav><a href="index.html">← 总览</a><a href="index.html#taxonomy">分类</a><a href="index.html#table">对比表</a><a href="index.html#issues">问题</a><a href="index.html#outlook">展望</a></nav>
+<h1>Jev 系决策模型综述：多模态 · 流式 · 全双工</h1>
+<p class="sub">把「四者交集」讲清楚：<b>多模态输入 + 流式/全双工运行 + Jev 式打分决策</b>。
+不做实验，只做调研与核对。</p>
+<div class="grid">
+<div class="stat"><div class="n">280</div><div class="l">收录方法</div></div>
+<div class="stat"><div class="n">235</div><div class="l">2026 年发表</div></div>
+<div class="stat"><div class="n">62</div><div class="l">有公开代码</div></div>
+</div>
+
+<p><b>四个评测维度</b>（本综述的核心视角）：</p>
+<ul>
+<li><b>模态数</b>：文本 / 音频 / 视频 / 音视频双流。多数 Jev 系方法只覆盖 1–2 个模态。</li>
+<li><b>实时性</b>：离线整段 → 片段端点 → 逐帧流式。决定能否用于全双工。</li>
+<li><b>灵活性</b>：选项/问题是否能在运行时声明（而非写死在词表里）。</li>
+<li><b>效果</b>：报告的准确率/误差，跨基准不可直接比较。</li>
+</ul>
+
+<h2 id="timeline">时间线</h2><div class="tl">
+<div class="it"><span class="y">2024-11</span>Jev / Jevons Paradox 提出「typed decision interface」（Choice / Score / Noul）</div>
+<div class="it"><span class="y">2025</span>首批开源复现：OpenJev、GLiClass、SetFit 系轻量决策</div>
+<div class="it"><span class="y">2026-09</span>Visual Jev · Chinese-Jev · Dyad：视觉与多语言扩展</div>
+<div class="it"><span class="y">2026-10</span>**AudioJev**（order-calibration）· **VideoJev**（Cached 模式）· **DuplexJev**（冻结 LLM + 连接器）· Qwen-Audio-Jev</div>
+<div class="it"><span class="y">2026-11</span>**Omni-JEV**（5 动作 + assistant_state）· Jev-Like Survey（316 refs）· UniJev（准确率/校准解耦）</div>
+<div class="it"><span class="y">2026-12</span>Qwen-Audio-Jev v3（流式 Tiny 版）· 本综述</div>
+</div>
+<h2 id="taxonomy">方法分类</h2>
+<h3>读出方式 <span style="color:var(--ink3);font-weight:400;font-size:13px">— 从什么信号读出决策</span></h3><table><tbody>
+<tr><td style="width:150px"><b>LM 概率读出</b></td><td>取语言模型某 token 的概率（Jev 原版路线）</td></tr>
+<tr><td style="width:150px"><b>候选/查询结构</b></td><td>把选项编码进查询，模型对候选打分（VideoJev、Prism-1）</td></tr>
+<tr><td style="width:150px"><b>表征匹配</b></td><td>双塔匹配，一次编码多次查询（MetaEncoder、Jeva）</td></tr>
+<tr><td style="width:150px"><b>判别式预测</b></td><td>专用分类头/冻结主干 + 小连接器（DuplexJev、AudioJev）</td></tr>
+</tbody></table>
+<h3>学习方式 <span style="color:var(--ink3);font-weight:400;font-size:13px">— 怎么训</span></h3><table><tbody>
+<tr><td style="width:150px"><b>弱监督 + CE</b></td><td>用现成标注做交叉熵</td></tr>
+<tr><td style="width:150px"><b>概率校准</b></td><td>RLCD / Order-calibration / Brier 优化（Omni-JEV、AudioJev）</td></tr>
+<tr><td style="width:150px"><b>推理内化</b></td><td>把推理痕迹蒸馏进决策读出</td></tr>
+<tr><td style="width:150px"><b>协同演化</b></td><td>决策模型与生成模型互相提升</td></tr>
+</tbody></table>
+<h3>推理策略 <span style="color:var(--ink3);font-weight:400;font-size:13px">— 一次决策花多少算力</span></h3><table><tbody>
+<tr><td style="width:150px"><b>单次前向</b></td><td>固定一次前向（绝大多数）</td></tr>
+<tr><td style="width:150px"><b>迭代/自适应</b></td><td>按难度决定是否多算几步</td></tr>
+<tr><td style="width:150px"><b>批量/缓存</b></td><td>Cached 模式、批量决策（VideoJev、DuplexJev）</td></tr>
+</tbody></table>
+<h3>运行时 <span style="color:var(--ink3);font-weight:400;font-size:13px">— 系统层面怎么协作</span></h3><table><tbody>
+<tr><td style="width:150px"><b>外部门控</b></td><td>决策模型在生成模型之前做路由</td></tr>
+<tr><td style="width:150px"><b>内部触发</b></td><td>决策内嵌在主模型里（StreamOV 路线）</td></tr>
+<tr><td style="width:150px"><b>信息选择</b></td><td>决定把哪些历史/记忆交给主模型</td></tr>
+</tbody></table>
+<h2 id="table">核心方法对比（已核对原文）</h2>
+<table><thead><tr><th>方法</th><th>模态</th><th>实时性</th><th>全双工</th><th>灵活性</th><th>关键结果</th></tr></thead><tbody>
+<tr>
+<td><a href="methods/audiojev.html"><b>AudioJev</b></a><br><span style="color:var(--ink3);font-size:12px">Zhejiang University</span></td>
+<td>音频</td><td>整段</td><td>否</td><td>运行时声明选项</td>
+<td style="font-size:12.5px">MMAU 68.88% / MMAR 55.33%；换序 SKL 相对单视图基线降 43.8% / 60.5%</td></tr>
+<tr>
+<td><a href="methods/qwen-audio-jev.html"><b>Qwen-Audio-Jev</b></a><br><span style="color:var(--ink3);font-size:12px">Alibaba Token Foundry</span></td>
+<td>音频</td><td>**支持流式**</td><td>否</td><td>CHOICE/NOUL/SCORE 三原语</td>
+<td style="font-size:12.5px">CHOICE 79.23% MMAU / 82.38% MMSU；NOUL 94.20% VoxCeleb1-O；SCORE MAE 0.1110 NISQA</td></tr>
+<tr>
+<td><a href="methods/omni-jev.html"><b>Omni-JEV</b></a><br><span style="color:var(--ink3);font-size:12px">浙江 Merit Interactive</span></td>
+<td>文本 + 双流语音</td><td>片段端点</td><td>部分</td><td>固定 5 动作</td>
+<td style="font-size:12.5px">音频 84.08% / 文本 96.55% 测试准确率</td></tr>
+<tr>
+<td><a href="methods/videojev.html"><b>VideoJev</b></a><br><span style="color:var(--ink3);font-size:12px">NJU MCG + 京东</span></td>
+<td>视频</td><td>离线</td><td>否</td><td>候选区间/选项打分</td>
+<td style="font-size:12.5px">LVBench 73.4%；mIoU +6.7/+10.8；QA 加速 &gt;100×</td></tr>
+<tr>
+<td><a href="methods/duplexjev.html"><b>DuplexJev</b></a><br><span style="color:var(--ink3);font-size:12px">adventists-ai</span></td>
+<td>语音（ASR 隐状态）</td><td>批量、无解码</td><td>部分</td><td>运行时声明问题</td>
+<td style="font-size:12.5px">8 卡节点上 8 条语音 × 80 个决策 ≈ 0.1 s；口语 QA 90% vs 读转写 91%</td></tr>
+<tr>
+<td><a href="methods/unijev.html"><b>UniJev</b></a><br><span style="color:var(--ink3);font-size:12px">—</span></td>
+<td>文本 + 图像 + 视频</td><td>离线</td><td>否</td><td>三模态统一</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/metaencoder.html"><b>MetaEncoder</b></a><br><span style="color:var(--ink3);font-size:12px">Meta</span></td>
+<td>多模态</td><td>离线</td><td>否</td><td>自然语言接口</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/intern-decision.html"><b>Intern-Decision</b></a><br><span style="color:var(--ink3);font-size:12px">上海 AI Lab</span></td>
+<td>多模态</td><td>离线</td><td>否</td><td>自动决策空间</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/robojev.html"><b>RoboJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>视频+文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/decide-don-t-generate.html"><b>Decide, Don&#x27;t Generate</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jev-star.html"><b>JEV-Star</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>视频</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/chinese-jev.html"><b>Chinese-Jev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jev-matches-7b-language-models-for-speech-neuroprosthesis-re.html"><b>Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>音频+文本</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/metaencoder.html"><b>MetaEncoder</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>视频+图像+文本</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/benchmarking-candidate-coverage-and-rejection-policy-transfe.html"><b>Benchmarking candidate coverage and rejection policy transfer in typed</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/editjev.html"><b>EditJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>图像</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/pathojev.html"><b>PathoJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>图像</td><td>流式/在线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jev-for-scientific-decisions.html"><b>Jev for Scientific Decisions</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/beyond-calibration.html"><b>Beyond Calibration</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/intern-decision.html"><b>Intern-Decision</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>图像+文本</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jevspawn.html"><b>JevSpawn</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jevvla.html"><b>JevVLA</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jev-mem.html"><b>Jev-Mem</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jevqa-video-quality-from-metadata-bitstream-and-pixel-featur.html"><b>JEVQA - Video Quality from Metadata, Bitstream, and Pixel Features wit</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>视频+图像</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/anyjev-technical-report.html"><b>AnyJev Technical Report</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jev-guard.html"><b>Jev-Guard</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>流式/在线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/from-text-decisions-to-pixels.html"><b>From Text Decisions to Pixels</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>图像</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jevout.html"><b>JevOut</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/prune-first-decide-fast.html"><b>Prune First, Decide Fast</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/p-yes.html"><b>P(Yes)</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/system-switch.html"><b>System Switch</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/mnemon.html"><b>Mnemon</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/beyond-outcome-rewards.html"><b>Beyond Outcome Rewards</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/secjev.html"><b>SecJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/lavoir.html"><b>LAVOIR</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/beyond-answer-confidence.html"><b>Beyond Answer Confidence</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/agrijev.html"><b>AgriJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jevcascade.html"><b>JevCascade</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/scx-router.html"><b>SCX Router</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>流式（仅服务层路由）</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/selective-reasoning-for-typed-decision-models.html"><b>Selective Reasoning for Typed Decision Models</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/teacher-supervision-fixed-representations-and-calibration.html"><b>Teacher Supervision, Fixed Representations and Calibration</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jev-as-a-judge-for-rag-claim-verification.html"><b>Jev-as-a-Judge for RAG Claim Verification</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/a-general-purpose-system-one-decision-model-for-clinical-rec.html"><b>A general-purpose System One decision model for clinical records</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jeva.html"><b>Jeva</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/searchjev.html"><b>SearchJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/hydrojev.html"><b>HydroJEV</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/joint-or-per-option-compact-encoders-for-closed-set-decision.html"><b>Joint or Per-Option? Compact Encoders for Closed-Set Decisions from 17</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/startlux-decision.html"><b>StartLux-Decision</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/can-jev-be-your-q-or-policy-in-reinforcement-learning.html"><b>Can Jev be Your Q or Policy in Reinforcement Learning?</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/can-jev-judge-radiology-reports-evaluating-a-system-one-mode.html"><b>Can Jev Judge Radiology Reports? Evaluating a System One Model for Cli</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/causalgrade.html"><b>CausalGrade</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/dyad.html"><b>Dyad</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/extending-reasoning-in-typed-decision-models-via-looping.html"><b>Extending Reasoning in Typed Decision Models via Looping</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/code-owns-the-simulation-jev-owns-the-evaluation.html"><b>Code Owns the Simulation, Jev Owns the Evaluation</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/consider-then-choose.html"><b>Consider, Then Choose</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/beyond-clip.html"><b>Beyond CLIP</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>图像+文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jev-versus-llms.html"><b>JEV versus LLMs</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/benchmarking-system-one-models-for-time-series-decision-maki.html"><b>Benchmarking System One Models for Time-Series Decision Making</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/glide.html"><b>GLiDE</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/can-jev-improve-demonstration-retrieval-for-in-context-learn.html"><b>Can Jev Improve Demonstration Retrieval for In-Context Learning?</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/eo-jev.html"><b>EO-Jev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>图像</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/emo-jev.html"><b>Emo-Jev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/correspondences-as-decisions.html"><b>Correspondences as Decisions</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/fundm.html"><b>FunDM</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/can-jev-support-clinical-trial-criteria-assessment.html"><b>Can JEV Support Clinical Trial Criteria Assessment?</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/from-probabilities-to-decisions.html"><b>From Probabilities to Decisions</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jev-as-a-judge.html"><b>JEV-as-a-Judge</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/edu-jev-training-system-one-decision-models-for-education.html"><b>EDU-Jev Training System-One Decision Models for Education</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/prism.html"><b>PRISM</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jevsoup.html"><b>JevSoup</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jevcoder.html"><b>JevCoder</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/narrow-decision-models.html"><b>Narrow Decision Models</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/koa-decision.html"><b>Koa-decision</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/llm-as-jev.html"><b>LLM-as-Jev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/judges-follow-the-reference.html"><b>Judges Follow the Reference</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/more-choices-fewer-decisions.html"><b>More Choices, Fewer Decisions</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jev-dlc.html"><b>Jev-DLC</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jev-litemas.html"><b>Jev-LiteMAS</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/lev.html"><b>LEV</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/labels-override-definitions-in-jev-style-typed-decision-mode.html"><b>Labels Override Definitions in Jev-Style Typed Decision Models</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jevforest.html"><b>JevForest</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/scopeact.html"><b>ScopeAct</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>图像+文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/medjev.html"><b>MedJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/learning-to-formalize.html"><b>Learning to Formalize</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>图像+文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jevvibe.html"><b>JevVibe</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jevbreak.html"><b>JevBreak</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jev-with-foresight.html"><b>Jev with Foresight</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>图像+文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jevgpt.html"><b>JevGPT</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/what-can-t-jev-decide-probing-the-limits-of-one-pass-decisio.html"><b>What Can&#x27;t Jev Decide? Probing the Limits of One-Pass Decision Models</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/the-hitchhiker-s-guide-to-system-1-models.html"><b>The Hitchhiker&#x27;s Guide to System 1 Models</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>综述</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/sharedkv-bt.html"><b>SharedKV-BT</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/probabilistic-relevance-decisions-for-semantic-retrieval.html"><b>Probabilistic Relevance Decisions for Semantic Retrieval</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/releasing-the-inner-jev.html"><b>Releasing the Inner Jev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/same-number-citation-swaps.html"><b>Same-Number Citation Swaps</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/calibrated-decisions-at-scale.html"><b>Calibrated Decisions at Scale</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/sansi.html"><b>SanSi</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/counting-the-uncounted.html"><b>Counting the Uncounted</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>图像+文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/prune-the-summary-not-the-history.html"><b>Prune the Summary, Not the History</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/timesjev.html"><b>TimesJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/retijev.html"><b>RetiJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/think-once-act-fast.html"><b>Think Once, Act Fast</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/zuse.html"><b>Zuse</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/cyber-jev.html"><b>Cyber-JEV</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/system-x.html"><b>System X</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/decision-language-models-as-affordable-and-rapid-alternative.html"><b>Decision language models as affordable and rapid alternatives to LLM j</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/towards-foundation-decision-models.html"><b>Towards Foundation Decision Models</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/verdict.html"><b>Verdict</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/system-one-models-for-wireless-decision-making.html"><b>System One Models for Wireless Decision-Making</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/our-own-jev.html"><b>Our Own Jev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/jevrec.html"><b>JevRec</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/when-multiple-choices-are-correct.html"><b>When Multiple Choices Are Correct</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/more-features-are-not-more-evidence.html"><b>More Features Are Not More Evidence</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/gliclass.html"><b>GLiClass</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/reading-right-acting-wrong.html"><b>Reading Right, Acting Wrong</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/does-a-hosted-decision-model-respect-irrelevant-alternatives.html"><b>Does a Hosted Decision Model Respect Irrelevant Alternatives? A Pre-Re</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/decision-oriented-recommendation-reranking.html"><b>Decision-Oriented Recommendation Reranking</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/same-scores-different-decisions.html"><b>Same Scores, Different Decisions</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/decision4rec.html"><b>Decision4Rec</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/satops-decision.html"><b>SatOps-Decision</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/evaluating-system-one-models-for-agent-security-decisions.html"><b>Evaluating System One Models for Agent Security Decisions</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/replacing-large-language-models-with-jev-decision-models-for.html"><b>Replacing Large Language Models with Jev Decision Models for Low-Laten</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>固定</td>
+<td style="font-size:12.5px">见原文</td></tr>
+<tr>
+<td><a href="methods/suggested-change-is-a-separate-test-for-memory-retirement-ga.html"><b>Suggested Change Is a Separate Test for Memory-Retirement Gates</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
+<td style="font-size:12.5px">见原文</td></tr>
+</tbody></table>
+<div class="verdict">
+<p><b>一眼看出的格局：</b>音频有流式方案（Qwen-Audio-Jev Tiny）、音频有全双工决策（Omni-JEV）、
+视频有打分（VideoJev）、多模态有统一接口（UniJev）——<b>但没有任何一个同时是「音视频 + 流式 + 闭集打分」</b>。</p>
+</div>
+<h2 id="all">全部 280 个方法</h2>
+<input type="search" id="q" placeholder="按名称筛选…" oninput="f(this.value)">
+<div class="mlist" id="ml">
+<div class="mitem" data-n="fast, slow, and tool-augmented thinking for llms: a review"><span class="y">2027</span><a href="methods/fast-slow-and-tool-augmented-thinking-for-llms-a-review.html">Fast, slow, and tool-augmented thinking for LLMs: a review</a></div>
+<div class="mitem" data-n="a system one approach to general protein evolution"><span class="y">2026</span><a href="methods/a-system-one-approach-to-general-protein-evolution.html">A System One Approach to General Protein Evolution</a></div>
+<div class="mitem" data-n="a general-purpose system one decision model for clinical records"><span class="y">2026</span><a href="methods/a-general-purpose-system-one-decision-model-for-clinical-rec.html">A general-purpose System One decision model for clinical records</a></div>
+<div class="mitem" data-n="agrijev: efficient agricultural candidate scoring with multi-scale adapted models"><span class="y">2026</span><a href="methods/agrijev-efficient-agricultural-candidate-scoring-with-multi-.html">AgriJev: Efficient Agricultural Candidate Scoring with Multi-Scale Adapted Models</a></div>
+<div class="mitem" data-n="anyjev tacitus 31b"><span class="y">2026</span><a href="methods/anyjev-tacitus-31b.html">AnyJev Tacitus 31B</a></div>
+<div class="mitem" data-n="anyjev technical report"><span class="y">2026</span><a href="methods/anyjev-technical-report.html">AnyJev Technical Report</a></div>
+<div class="mitem" data-n="audiojev: direct audio decisions with order-calibrated probabilities"><span class="y">2026</span><a href="methods/audiojev-direct-audio-decisions-with-order-calibrated-probab.html">AudioJev: Direct Audio Decisions with Order-Calibrated Probabilities</a></div>
+<div class="mitem" data-n="backtracking when it strays: mitigating dual exposure biases in llm reasoning distillation"><span class="y">2026</span><a href="methods/backtracking-when-it-strays-mitigating-dual-exposure-biases-.html">Backtracking When It Strays: Mitigating Dual Exposure Biases in LLM Reasoning Distillation</a></div>
+<div class="mitem" data-n="batched speech decisions without decoding: single-token supervision lets a frozen llm hear beyond the transcript"><span class="y">2026</span><a href="methods/batched-speech-decisions-without-decoding-single-token-super.html">Batched Speech Decisions Without Decoding: Single-Token Supervision Lets a Frozen LLM Hear Beyond the Transcript</a></div>
+<div class="mitem" data-n="benchmarking system one models for time-series decision making: a case study of jev"><span class="y">2026</span><a href="methods/benchmarking-system-one-models-for-time-series-decision-maki.html">Benchmarking System One Models for Time-Series Decision Making: A Case Study of Jev</a></div>
+<div class="mitem" data-n="benchmarking system one models in online moderation"><span class="y">2026</span><a href="methods/benchmarking-system-one-models-in-online-moderation.html">Benchmarking System One Models in Online Moderation</a></div>
+<div class="mitem" data-n="benchmarking candidate coverage and rejection policy transfer in typed decision models"><span class="y">2026</span><a href="methods/benchmarking-candidate-coverage-and-rejection-policy-transfe.html">Benchmarking candidate coverage and rejection policy transfer in typed decision models</a></div>
+<div class="mitem" data-n="beyond answer confidence: a controlled audit of self-knowledge in a black-box decision model"><span class="y">2026</span><a href="methods/beyond-answer-confidence-a-controlled-audit-of-self-knowledg.html">Beyond Answer Confidence: A Controlled Audit of Self-Knowledge in a Black-Box Decision Model</a></div>
+<div class="mitem" data-n="beyond clip: calibrated (few-shot) defect detection with system one decision models"><span class="y">2026</span><a href="methods/beyond-clip-calibrated-few-shot-defect-detection-with-system.html">Beyond CLIP: Calibrated (Few-Shot) Defect Detection With System One Decision Models</a></div>
+<div class="mitem" data-n="beyond calibration: do a typed-decision model&#x27;s probabilities obey the probability axioms?"><span class="y">2026</span><a href="methods/beyond-calibration-do-a-typed-decision-model-s-probabilities.html">Beyond Calibration: Do a Typed-Decision Model&#x27;s Probabilities Obey the Probability Axioms?</a></div>
+<div class="mitem" data-n="beyond outcome rewards: post-rationale distribution optimization for selective prediction in reasoning models"><span class="y">2026</span><a href="methods/beyond-outcome-rewards-post-rationale-distribution-optimizat.html">Beyond Outcome Rewards: Post-Rationale Distribution Optimization for Selective Prediction in Reasoning Models</a></div>
+<div class="mitem" data-n="bobcat flash 1.2"><span class="y">2026</span><a href="methods/bobcat-flash-1-2.html">Bobcat Flash 1.2</a></div>
+<div class="mitem" data-n="cirf: tokenizing chain-of-thoughts into reusable functional units for efficient latent reasoning in large language models"><span class="y">2026</span><a href="methods/cirf-tokenizing-chain-of-thoughts-into-reusable-functional-u.html">CIRF: Tokenizing Chain-of-Thoughts into Reusable Functional Units for Efficient Latent Reasoning in Large Language Models</a></div>
+<div class="mitem" data-n="calibrated decisions at scale: converting police crash narratives into probabilistic crash variables with a system one model (jev)"><span class="y">2026</span><a href="methods/calibrated-decisions-at-scale-converting-police-crash-narrat.html">Calibrated Decisions at Scale: Converting Police Crash Narratives into Probabilistic Crash Variables with a System One Model (Jev)</a></div>
+<div class="mitem" data-n="can jev support clinical trial criteria assessment?"><span class="y">2026</span><a href="methods/can-jev-support-clinical-trial-criteria-assessment.html">Can JEV Support Clinical Trial Criteria Assessment?</a></div>
+<div class="mitem" data-n="can jev improve demonstration retrieval for in-context learning?"><span class="y">2026</span><a href="methods/can-jev-improve-demonstration-retrieval-for-in-context-learn.html">Can Jev Improve Demonstration Retrieval for In-Context Learning?</a></div>
+<div class="mitem" data-n="can jev judge radiology reports? evaluating a system one model for clinical factuality"><span class="y">2026</span><a href="methods/can-jev-judge-radiology-reports-evaluating-a-system-one-mode.html">Can Jev Judge Radiology Reports? Evaluating a System One Model for Clinical Factuality</a></div>
+<div class="mitem" data-n="can jev be your q or policy in reinforcement learning?"><span class="y">2026</span><a href="methods/can-jev-be-your-q-or-policy-in-reinforcement-learning.html">Can Jev be Your Q or Policy in Reinforcement Learning?</a></div>
+<div class="mitem" data-n="can a system-one llm perform knowledge tracing when few or no learners are logged?"><span class="y">2026</span><a href="methods/can-a-system-one-llm-perform-knowledge-tracing-when-few-or-n.html">Can a System-One LLM Perform Knowledge Tracing When Few or No Learners Are Logged?</a></div>
+<div class="mitem" data-n="causalgrade: evidence-guided causal graph scoring with jev"><span class="y">2026</span><a href="methods/causalgrade-evidence-guided-causal-graph-scoring-with-jev.html">CausalGrade: Evidence-Guided Causal Graph Scoring with Jev</a></div>
+<div class="mitem" data-n="cerno 27b v1.1"><span class="y">2026</span><a href="methods/cerno-27b-v1-1.html">Cerno 27B v1.1</a></div>
+<div class="mitem" data-n="chinese-jev: bringing system one model to chinese-language tasks"><span class="y">2026</span><a href="methods/chinese-jev-bringing-system-one-model-to-chinese-language-ta.html">Chinese-Jev: Bringing System One Model to Chinese-Language Tasks</a></div>
+<div class="mitem" data-n="clef"><span class="y">2026</span><a href="methods/clef.html">Clef</a></div>
+<div class="mitem" data-n="clef-flash"><span class="y">2026</span><a href="methods/clef-flash.html">Clef-Flash</a></div>
+<div class="mitem" data-n="clef-omni"><span class="y">2026</span><a href="methods/clef-omni.html">Clef-Omni</a></div>
+<div class="mitem" data-n="co-evolving harnesses and models: on-policy correction helps weaker models catch up where imitation fails"><span class="y">2026</span><a href="methods/co-evolving-harnesses-and-models-on-policy-correction-helps-.html">Co-Evolving Harnesses and Models: On-Policy Correction Helps Weaker Models Catch Up Where Imitation Fails</a></div>
+<div class="mitem" data-n="code owns the simulation, jev owns the evaluation"><span class="y">2026</span><a href="methods/code-owns-the-simulation-jev-owns-the-evaluation.html">Code Owns the Simulation, Jev Owns the Evaluation</a></div>
+<div class="mitem" data-n="consider, then choose: order-invariant decisions in system one models"><span class="y">2026</span><a href="methods/consider-then-choose-order-invariant-decisions-in-system-one.html">Consider, Then Choose: Order-Invariant Decisions in System One Models</a></div>
+<div class="mitem" data-n="contrastive language models (clm)"><span class="y">2026</span><a href="methods/contrastive-language-models-clm.html">Contrastive Language Models (CLM)</a></div>
+<div class="mitem" data-n="copernicus 57b"><span class="y">2026</span><a href="methods/copernicus-57b.html">Copernicus 57B</a></div>
+<div class="mitem" data-n="correspondences as decisions: jevnexus for decision-centric schema matching"><span class="y">2026</span><a href="methods/correspondences-as-decisions-jevnexus-for-decision-centric-s.html">Correspondences as Decisions: JevNexus for Decision-Centric Schema Matching</a></div>
+<div class="mitem" data-n="counting the uncounted: population-level surveillance of documented pregnancy and fetal harm in police crash narratives with a system one model (jev)"><span class="y">2026</span><a href="methods/counting-the-uncounted-population-level-surveillance-of-docu.html">Counting the Uncounted: Population-Level Surveillance of Documented Pregnancy and Fetal Harm in Police Crash Narratives with a System One Model (Jev)</a></div>
+<div class="mitem" data-n="cyber-jev: matched contrastive fine-tuning of language models for fast source-code vulnerability triage"><span class="y">2026</span><a href="methods/cyber-jev-matched-contrastive-fine-tuning-of-language-models.html">Cyber-JEV: Matched Contrastive Fine-Tuning of Language Models for Fast Source-Code Vulnerability Triage</a></div>
+<div class="mitem" data-n="decide, don&#x27;t generate: competitive dimensional absa with jev&#x27;s typed decisions"><span class="y">2026</span><a href="methods/decide-don-t-generate-competitive-dimensional-absa-with-jev-.html">Decide, Don&#x27;t Generate: Competitive Dimensional ABSA with Jev&#x27;s Typed Decisions</a></div>
+<div class="mitem" data-n="decider"><span class="y">2026</span><a href="methods/decider.html">Decider</a></div>
+<div class="mitem" data-n="decider-31b"><span class="y">2026</span><a href="methods/decider-31b.html">Decider-31B</a></div>
+<div class="mitem" data-n="decision language models as affordable and rapid alternatives to llm judges of clinical generative ai"><span class="y">2026</span><a href="methods/decision-language-models-as-affordable-and-rapid-alternative.html">Decision language models as affordable and rapid alternatives to LLM judges of clinical generative AI</a></div>
+<div class="mitem" data-n="decision-oriented recommendation reranking: an empirical study of its promise and limitations"><span class="y">2026</span><a href="methods/decision-oriented-recommendation-reranking-an-empirical-stud.html">Decision-Oriented Recommendation Reranking: An Empirical Study of Its Promise and Limitations</a></div>
+<div class="mitem" data-n="decision4rec: a jev-inspired framework of decision models on knowledge and active graphs for multi-agent recommender systems"><span class="y">2026</span><a href="methods/decision4rec-a-jev-inspired-framework-of-decision-models-on-.html">Decision4Rec: A Jev-Inspired Framework of Decision Models on Knowledge and Active Graphs for Multi-Agent Recommender Systems</a></div>
+<div class="mitem" data-n="decisions"><span class="y">2026</span><a href="methods/decisions.html">Decisions</a></div>
+<div class="mitem" data-n="deepseek-v4.1-flash: pushing the limits of kv cache compression"><span class="y">2026</span><a href="methods/deepseek-v4-1-flash-pushing-the-limits-of-kv-cache-compressi.html">DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression</a></div>
+<div class="mitem" data-n="deepseek-v4: towards highly efficient million-token context intelligence"><span class="y">2026</span><a href="methods/deepseek-v4-towards-highly-efficient-million-token-context-i.html">DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence</a></div>
+<div class="mitem" data-n="does a hosted decision model respect irrelevant alternatives? a pre-registered test of option-set dependence in jev"><span class="y">2026</span><a href="methods/does-a-hosted-decision-model-respect-irrelevant-alternatives.html">Does a Hosted Decision Model Respect Irrelevant Alternatives? A Pre-Registered Test of Option-Set Dependence in Jev</a></div>
+<div class="mitem" data-n="dream-rsi: recursive self-improvement through evolving worlds"><span class="y">2026</span><a href="methods/dream-rsi-recursive-self-improvement-through-evolving-worlds.html">Dream-RSI: Recursive Self-Improvement through Evolving Worlds</a></div>
+<div class="mitem" data-n="dualwam: dual-system world action models for asynchronous global planning and local refinement"><span class="y">2026</span><a href="methods/dualwam-dual-system-world-action-models-for-asynchronous-glo.html">DualWAM: Dual-System World Action Models for Asynchronous Global Planning and Local Refinement</a></div>
+<div class="mitem" data-n="duplexjev-32b-para"><span class="y">2026</span><a href="methods/duplexjev-32b-para.html">DuplexJev-32B-Para</a></div>
+<div class="mitem" data-n="dyad: extending large language models with native typed decision-making"><span class="y">2026</span><a href="methods/dyad-extending-large-language-models-with-native-typed-decis.html">Dyad: Extending Large Language Models with Native Typed Decision-Making</a></div>
+<div class="mitem" data-n="edu-jev training system-one decision models for education"><span class="y">2026</span><a href="methods/edu-jev-training-system-one-decision-models-for-education.html">EDU-Jev Training System-One Decision Models for Education</a></div>
+<div class="mitem" data-n="eklav: elicited key cot learning via answer only supervision"><span class="y">2026</span><a href="methods/eklav-elicited-key-cot-learning-via-answer-only-supervision.html">EKLAV: Elicited Key CoT Learning via Answer only superVision</a></div>
+<div class="mitem" data-n="eo-jev: decision model for earth observation"><span class="y">2026</span><a href="methods/eo-jev-decision-model-for-earth-observation.html">EO-Jev: Decision Model for Earth Observation</a></div>
+<div class="mitem" data-n="editjev: system one routing for image editing models"><span class="y">2026</span><a href="methods/editjev-system-one-routing-for-image-editing-models.html">EditJev: System One Routing for Image Editing Models</a></div>
+<div class="mitem" data-n="emo-jev: probabilistic reasoning for emotion classification with jev"><span class="y">2026</span><a href="methods/emo-jev-probabilistic-reasoning-for-emotion-classification-w.html">Emo-Jev: Probabilistic Reasoning for Emotion Classification with Jev</a></div>
+<div class="mitem" data-n="evaluating system one models for agent security decisions: reliability, calibration, and selective automation"><span class="y">2026</span><a href="methods/evaluating-system-one-models-for-agent-security-decisions-re.html">Evaluating System One Models for Agent Security Decisions: Reliability, Calibration, and Selective Automation</a></div>
+<div class="mitem" data-n="every pixel is an option: a system one model for medical ultrasound biometry"><span class="y">2026</span><a href="methods/every-pixel-is-an-option-a-system-one-model-for-medical-ultr.html">Every Pixel Is an Option: A System One Model for Medical Ultrasound Biometry</a></div>
+<div class="mitem" data-n="evoin: bridging evolution and internalization for agent fine-tuning"><span class="y">2026</span><a href="methods/evoin-bridging-evolution-and-internalization-for-agent-fine-.html">EvoIn: Bridging Evolution and Internalization for Agent Fine-Tuning</a></div>
+<div class="mitem" data-n="extending reasoning in typed decision models via looping"><span class="y">2026</span><a href="methods/extending-reasoning-in-typed-decision-models-via-looping.html">Extending Reasoning in Typed Decision Models via Looping</a></div>
+<div class="mitem" data-n="frida-decisions"><span class="y">2026</span><a href="methods/frida-decisions.html">FRIDA-Decisions</a></div>
+<div class="mitem" data-n="frida-decisions-v2-1.8b"><span class="y">2026</span><a href="methods/frida-decisions-v2-1-8b.html">FRIDA-Decisions-V2-1.8B</a></div>
+<div class="mitem" data-n="fast-slow thinking rm: efficient integration of scalar and generative reward models"><span class="y">2026</span><a href="methods/fast-slow-thinking-rm-efficient-integration-of-scalar-and-ge.html">Fast-Slow Thinking RM: Efficient Integration of Scalar and Generative Reward Models</a></div>
+<div class="mitem" data-n="flexdm-lora 2.1"><span class="y">2026</span><a href="methods/flexdm-lora-2-1.html">FlexDM-LoRA 2.1</a></div>
+<div class="mitem" data-n="from probabilities to decisions: search and multi-teacher distillation with jev"><span class="y">2026</span><a href="methods/from-probabilities-to-decisions-search-and-multi-teacher-dis.html">From Probabilities to Decisions: Search and Multi-Teacher Distillation with Jev</a></div>
+<div class="mitem" data-n="from system 1 to system 2: a survey of reasoning large language models"><span class="y">2026</span><a href="methods/from-system-1-to-system-2-a-survey-of-reasoning-large-langua.html">From System 1 to System 2: A Survey of Reasoning Large Language Models</a></div>
+<div class="mitem" data-n="from text decisions to pixels: an study of jev-style visual choice model"><span class="y">2026</span><a href="methods/from-text-decisions-to-pixels-an-study-of-jev-style-visual-c.html">From Text Decisions to Pixels: An Study of Jev-Style Visual Choice Model</a></div>
+<div class="mitem" data-n="fundm: cheap &amp; label-free decision models from frozen language models"><span class="y">2026</span><a href="methods/fundm-cheap-label-free-decision-models-from-frozen-language-.html">FunDM: Cheap &amp; Label-Free Decision Models from Frozen Language Models</a></div>
+<div class="mitem" data-n="gev-26b-decide"><span class="y">2026</span><a href="methods/gev-26b-decide.html">GEV-26B-Decide</a></div>
+<div class="mitem" data-n="glm-5.3-flash"><span class="y">2026</span><a href="methods/glm-5-3-flash.html">GLM-5.3-Flash</a></div>
+<div class="mitem" data-n="glide: a fast, calibrated decision model distilled from reasoning teachers"><span class="y">2026</span><a href="methods/glide-a-fast-calibrated-decision-model-distilled-from-reason.html">GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teachers</a></div>
+<div class="mitem" data-n="gliner2.5-decide"><span class="y">2026</span><a href="methods/gliner2-5-decide.html">GLiNER2.5-Decide</a></div>
+<div class="mitem" data-n="gemini decision 1"><span class="y">2026</span><a href="methods/gemini-decision-1.html">Gemini Decision 1</a></div>
+<div class="mitem" data-n="h2o lightning bolt 74b"><span class="y">2026</span><a href="methods/h2o-lightning-bolt-74b.html">H2O Lightning Bolt 74B</a></div>
+<div class="mitem" data-n="harnessmm: recursive self-improvement for harness token efficiency"><span class="y">2026</span><a href="methods/harnessmm-recursive-self-improvement-for-harness-token-effic.html">HarnessMM: Recursive Self-Improvement for Harness Token Efficiency</a></div>
+<div class="mitem" data-n="heygen decision 1: fast, calibrated judgments for all your decisions"><span class="y">2026</span><a href="methods/heygen-decision-1-fast-calibrated-judgments-for-all-your-dec.html">HeyGen Decision 1: Fast, Calibrated Judgments for all Your Decisions</a></div>
+<div class="mitem" data-n="hy3"><span class="y">2026</span><a href="methods/hy3.html">Hy3</a></div>
+<div class="mitem" data-n="hy4"><span class="y">2026</span><a href="methods/hy4.html">Hy4</a></div>
+<div class="mitem" data-n="hy4-flash"><span class="y">2026</span><a href="methods/hy4-flash.html">Hy4-flash</a></div>
+<div class="mitem" data-n="hydrojev: a one-second, training-free screen for cyber-attack and fault attribution in water distribution networks"><span class="y">2026</span><a href="methods/hydrojev-a-one-second-training-free-screen-for-cyber-attack-.html">HydroJEV: A one-second, training-free screen for cyber-attack and fault attribution in water distribution networks</a></div>
+<div class="mitem" data-n="i-edi: robust self-evolution agents via verifiable counterfactual simulation"><span class="y">2026</span><a href="methods/i-edi-robust-self-evolution-agents-via-verifiable-counterfac.html">I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation</a></div>
+<div class="mitem" data-n="intact: inducing latent reasoning on a frozen backbone"><span class="y">2026</span><a href="methods/intact-inducing-latent-reasoning-on-a-frozen-backbone.html">INTACT: Inducing Latent Reasoning on a Frozen Backbone</a></div>
+<div class="mitem" data-n="intern-decision: efficient multimodal decision making with autoregressive masked language modeling"><span class="y">2026</span><a href="methods/intern-decision-efficient-multimodal-decision-making-with-au.html">Intern-Decision: Efficient Multimodal Decision Making with Autoregressive Masked Language Modeling</a></div>
+<div class="mitem" data-n="internalizing explicit reasoning into latent space for dense retrieval"><span class="y">2026</span><a href="methods/internalizing-explicit-reasoning-into-latent-space-for-dense.html">Internalizing Explicit Reasoning into Latent Space for Dense Retrieval</a></div>
+<div class="mitem" data-n="internalizing llm reasoning via discovery and replay of latent actions"><span class="y">2026</span><a href="methods/internalizing-llm-reasoning-via-discovery-and-replay-of-late.html">Internalizing LLM Reasoning via Discovery and Replay of Latent Actions</a></div>
+<div class="mitem" data-n="introducing system one models &amp; jev"><span class="y">2026</span><a href="methods/introducing-system-one-models-jev.html">Introducing System One Models &amp; Jev</a></div>
+<div class="mitem" data-n="introduction and typesafe primitives"><span class="y">2026</span><a href="methods/introduction-and-typesafe-primitives.html">Introduction and TypeSafe primitives</a></div>
+<div class="mitem" data-n="jev versus llms: accuracy, cost and calibration on seven political science replications"><span class="y">2026</span><a href="methods/jev-versus-llms-accuracy-cost-and-calibration-on-seven-polit.html">JEV versus LLMs: Accuracy, Cost and Calibration on Seven Political Science Replications</a></div>
+<div class="mitem" data-n="jev-27b: detachable decision and generation blocks"><span class="y">2026</span><a href="methods/jev-27b-detachable-decision-and-generation-blocks.html">JEV-27B: Detachable Decision and Generation Blocks</a></div>
+<div class="mitem" data-n="jev-star: fast, low-cost starcraft ii control with language-model planning"><span class="y">2026</span><a href="methods/jev-star-fast-low-cost-starcraft-ii-control-with-language-mo.html">JEV-Star: Fast, Low-Cost StarCraft II Control with Language-Model Planning</a></div>
+<div class="mitem" data-n="jev-as-a-judge: accept when confident, escalate when unsure"><span class="y">2026</span><a href="methods/jev-as-a-judge-accept-when-confident-escalate-when-unsure.html">JEV-as-a-Judge: Accept When Confident, Escalate When Unsure</a></div>
+<div class="mitem" data-n="jevqa - video quality from metadata, bitstream, and pixel features with a general-purpose decision model"><span class="y">2026</span><a href="methods/jevqa-video-quality-from-metadata-bitstream-and-pixel-featur.html">JEVQA - Video Quality from Metadata, Bitstream, and Pixel Features with a General-Purpose Decision Model</a></div>
+<div class="mitem" data-n="jarvis: coordination deserves a brain of its own in agentic interactive models"><span class="y">2026</span><a href="methods/jarvis-coordination-deserves-a-brain-of-its-own-in-agentic-i.html">Jarvis: Coordination Deserves a Brain of Its Own in Agentic Interactive Models</a></div>
+<div class="mitem" data-n="jeeves: reasoning improves jev-like decisions"><span class="y">2026</span><a href="methods/jeeves-reasoning-improves-jev-like-decisions.html">Jeeves: Reasoning Improves Jev-like Decisions</a></div>
+<div class="mitem" data-n="jev matches 7b language models for speech-neuroprosthesis rescoring"><span class="y">2026</span><a href="methods/jev-matches-7b-language-models-for-speech-neuroprosthesis-re.html">Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring</a></div>
+<div class="mitem" data-n="jev and typed decision models: an empirical survey of calibration, selective control, and open implementations"><span class="y">2026</span><a href="methods/jev-and-typed-decision-models-an-empirical-survey-of-calibra.html">Jev and Typed Decision Models: An Empirical Survey of Calibration, Selective Control, and Open Implementations</a></div>
+<div class="mitem" data-n="jev for scientific decisions: evaluating semantic choices and their consequences"><span class="y">2026</span><a href="methods/jev-for-scientific-decisions-evaluating-semantic-choices-and.html">Jev for Scientific Decisions: Evaluating Semantic Choices and Their Consequences</a></div>
+<div class="mitem" data-n="jev with foresight: safe language-guided autonomous driving via a language world model"><span class="y">2026</span><a href="methods/jev-with-foresight-safe-language-guided-autonomous-driving-v.html">Jev with Foresight: Safe Language-Guided Autonomous Driving via a Language World Model</a></div>
+<div class="mitem" data-n="jev-dlc: decision-level continual learning from typed feedback"><span class="y">2026</span><a href="methods/jev-dlc-decision-level-continual-learning-from-typed-feedbac.html">Jev-DLC: Decision-Level Continual Learning from Typed Feedback</a></div>
+<div class="mitem" data-n="jev-guard: fast routing and auditing agent actions over editable policy trees"><span class="y">2026</span><a href="methods/jev-guard-fast-routing-and-auditing-agent-actions-over-edita.html">Jev-Guard: Fast Routing and Auditing Agent Actions over Editable Policy Trees</a></div>
+<div class="mitem" data-n="jev-litemas: separating decisions from generation in multi-agent workflows"><span class="y">2026</span><a href="methods/jev-litemas-separating-decisions-from-generation-in-multi-ag.html">Jev-LiteMAS: Separating Decisions from Generation in Multi-Agent Workflows</a></div>
+<div class="mitem" data-n="jev-mem: system-one-controlled agentic memory for efficient ai agents"><span class="y">2026</span><a href="methods/jev-mem-system-one-controlled-agentic-memory-for-efficient-a.html">Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents</a></div>
+<div class="mitem" data-n="jev-mobile: jev as an executor for mobile gui agents"><span class="y">2026</span><a href="methods/jev-mobile-jev-as-an-executor-for-mobile-gui-agents.html">Jev-Mobile: Jev as an Executor for Mobile GUI Agents</a></div>
+<div class="mitem" data-n="jev-as-a-judge for rag claim verification: confidence-gated cascading between a non-generative verifier and a frontier llm"><span class="y">2026</span><a href="methods/jev-as-a-judge-for-rag-claim-verification-confidence-gated-c.html">Jev-as-a-Judge for RAG Claim Verification: Confidence-Gated Cascading Between a Non-Generative Verifier and a Frontier LLM</a></div>
+<div class="mitem" data-n="jev: for the builders and dreamers"><span class="y">2026</span><a href="methods/jev-for-the-builders-and-dreamers.html">Jev: For the builders AND dreamers</a></div>
+<div class="mitem" data-n="jevbreak: your model, their decision"><span class="y">2026</span><a href="methods/jevbreak-your-model-their-decision.html">JevBreak: Your Model, Their Decision</a></div>
+<div class="mitem" data-n="jevcascade: readout stability and inference-time compute allocation for prefill-only decision models"><span class="y">2026</span><a href="methods/jevcascade-readout-stability-and-inference-time-compute-allo.html">JevCascade: Readout Stability and Inference-Time Compute Allocation for Prefill-Only Decision Models</a></div>
+<div class="mitem" data-n="jevcoder: when does decision delegation pay off in code repair?"><span class="y">2026</span><a href="methods/jevcoder-when-does-decision-delegation-pay-off-in-code-repai.html">JevCoder: When Does Decision Delegation Pay Off in Code Repair?</a></div>
+<div class="mitem" data-n="jevembed"><span class="y">2026</span><a href="methods/jevembed.html">JevEmbed</a></div>
+<div class="mitem" data-n="jevforest: path voting for budgeted feature acquisition"><span class="y">2026</span><a href="methods/jevforest-path-voting-for-budgeted-feature-acquisition.html">JevForest: Path Voting for Budgeted Feature Acquisition</a></div>
+<div class="mitem" data-n="jevgpt: thinking fast and slow in autonomous research"><span class="y">2026</span><a href="methods/jevgpt-thinking-fast-and-slow-in-autonomous-research.html">JevGPT: Thinking Fast and Slow in Autonomous Research</a></div>
+<div class="mitem" data-n="jevout: natural context can flip decision models"><span class="y">2026</span><a href="methods/jevout-natural-context-can-flip-decision-models.html">JevOut: Natural Context Can Flip Decision Models</a></div>
+<div class="mitem" data-n="jevrec: linguistic encoding with jev-like decision modeling for llm-based generative recommendation"><span class="y">2026</span><a href="methods/jevrec-linguistic-encoding-with-jev-like-decision-modeling-f.html">JevRec: Linguistic Encoding with Jev-like Decision Modeling for LLM-based Generative Recommendation</a></div>
+<div class="mitem" data-n="jevsoup: system-one routing for training-free lora composition"><span class="y">2026</span><a href="methods/jevsoup-system-one-routing-for-training-free-lora-compositio.html">JevSoup: System-One Routing for Training-Free LoRA Composition</a></div>
+<div class="mitem" data-n="jevspawn: adaptive agentic inference through compositional action spaces"><span class="y">2026</span><a href="methods/jevspawn-adaptive-agentic-inference-through-compositional-ac.html">JevSpawn: Adaptive Agentic Inference through Compositional Action Spaces</a></div>
+<div class="mitem" data-n="jevvla: jev-inspired energy-based adaptation for vision-language-action policies"><span class="y">2026</span><a href="methods/jevvla-jev-inspired-energy-based-adaptation-for-vision-langu.html">JevVLA: Jev-Inspired Energy-Based Adaptation for Vision-Language-Action Policies</a></div>
+<div class="mitem" data-n="jevvibe: efficient classification-guided secure code generation"><span class="y">2026</span><a href="methods/jevvibe-efficient-classification-guided-secure-code-generati.html">JevVibe: Efficient Classification-Guided Secure Code Generation</a></div>
+<div class="mitem" data-n="jeva: system one models from first principles"><span class="y">2026</span><a href="methods/jeva-system-one-models-from-first-principles.html">Jeva: System One Models from First Principles</a></div>
+<div class="mitem" data-n="jevify: qwen-agentworld-35b-a3b readout fine-tuning with coherence"><span class="y">2026</span><a href="methods/jevify-qwen-agentworld-35b-a3b-readout-fine-tuning-with-cohe.html">Jevify: Qwen-AgentWorld-35B-A3B Readout Fine-Tuning with Coherence</a></div>
+<div class="mitem" data-n="joint or per-option? compact encoders for closed-set decisions from 17 million to 1 billion parameters"><span class="y">2026</span><a href="methods/joint-or-per-option-compact-encoders-for-closed-set-decision.html">Joint or Per-Option? Compact Encoders for Closed-Set Decisions from 17 Million to 1 Billion Parameters</a></div>
+<div class="mitem" data-n="judges follow the reference: the derivation gap in verifying tool-call arguments"><span class="y">2026</span><a href="methods/judges-follow-the-reference-the-derivation-gap-in-verifying-.html">Judges Follow the Reference: The Derivation Gap in Verifying Tool-Call Arguments</a></div>
+<div class="mitem" data-n="kev: current 27b decision model"><span class="y">2026</span><a href="methods/kev-current-27b-decision-model.html">KEV: Current 27B Decision Model</a></div>
+<div class="mitem" data-n="kev"><span class="y">2026</span><a href="methods/kev.html">Kev</a></div>
+<div class="mitem" data-n="kev-4b (kev 1.0): official model card"><span class="y">2026</span><a href="methods/kev-4b-kev-1-0-official-model-card.html">Kev-4B (Kev 1.0): Official Model Card</a></div>
+<div class="mitem" data-n="knowline-31b-gen2"><span class="y">2026</span><a href="methods/knowline-31b-gen2.html">KnowLine-31B-Gen2</a></div>
+<div class="mitem" data-n="koa-decision: fast and consistent structured decision making with generative llms"><span class="y">2026</span><a href="methods/koa-decision-fast-and-consistent-structured-decision-making-.html">Koa-decision: Fast and Consistent Structured Decision Making with Generative LLMs</a></div>
+<div class="mitem" data-n="lavoir: teaching a single-pass decision encoder when and what to ask with amortized value of information"><span class="y">2026</span><a href="methods/lavoir-teaching-a-single-pass-decision-encoder-when-and-what.html">LAVOIR: Teaching a Single-Pass Decision Encoder When and What to Ask with Amortized Value of Information</a></div>
+<div class="mitem" data-n="lev: thinking fast and deep with looped decision models"><span class="y">2026</span><a href="methods/lev-thinking-fast-and-deep-with-looped-decision-models.html">LEV: Thinking Fast and Deep with Looped Decision Models</a></div>
+<div class="mitem" data-n="llm-as-jev: llms are already jev-style decision models – when and how to fine-tune them"><span class="y">2026</span><a href="methods/llm-as-jev-llms-are-already-jev-style-decision-models-when-a.html">LLM-as-Jev: LLMs Are Already Jev-Style Decision Models – When and How to Fine-Tune Them</a></div>
+<div class="mitem" data-n="labels override definitions in jev-style typed decision models"><span class="y">2026</span><a href="methods/labels-override-definitions-in-jev-style-typed-decision-mode.html">Labels Override Definitions in Jev-Style Typed Decision Models</a></div>
+<div class="mitem" data-n="laya"><span class="y">2026</span><a href="methods/laya.html">Laya</a></div>
+<div class="mitem" data-n="laya: official model card"><span class="y">2026</span><a href="methods/laya-official-model-card.html">Laya: Official Model Card</a></div>
+<div class="mitem" data-n="learning to formalize: bridging open-ended workloads and fast decision models"><span class="y">2026</span><a href="methods/learning-to-formalize-bridging-open-ended-workloads-and-fast.html">Learning to Formalize: Bridging Open-Ended Workloads and Fast Decision Models</a></div>
+<div class="mitem" data-n="logits-sigma-1"><span class="y">2026</span><a href="methods/logits-sigma-1.html">Logits-Sigma-1</a></div>
+<div class="mitem" data-n="mammoth-1 and elephant-1: frontier decision models"><span class="y">2026</span><a href="methods/mammoth-1-and-elephant-1-frontier-decision-models.html">Mammoth-1 and Elephant-1: Frontier decision models</a></div>
+<div class="mitem" data-n="masked self-distillation: internalizing the chain-of-thought in language models"><span class="y">2026</span><a href="methods/masked-self-distillation-internalizing-the-chain-of-thought-.html">Masked Self-Distillation: Internalizing the Chain-of-Thought in Language Models</a></div>
+<div class="mitem" data-n="medjev: evaluating zero-shot system-one decision making in medicine"><span class="y">2026</span><a href="methods/medjev-evaluating-zero-shot-system-one-decision-making-in-me.html">MedJev: Evaluating Zero-Shot System-One Decision Making in Medicine</a></div>
+<div class="mitem" data-n="memduet: learning dual-process memory for long-context reasoning"><span class="y">2026</span><a href="methods/memduet-learning-dual-process-memory-for-long-context-reason.html">MemDuet: Learning Dual-Process Memory for Long-Context Reasoning</a></div>
+<div class="mitem" data-n="metaencoder: exploring the limit of bi-encoders for multimodal system one decision making with natural language interface"><span class="y">2026</span><a href="methods/metaencoder-exploring-the-limit-of-bi-encoders-for-multimoda.html">MetaEncoder: Exploring the Limit of Bi-Encoders for Multimodal System One Decision Making with Natural Language Interface</a></div>
+<div class="mitem" data-n="metarsi / rsi2: a meta-recursive self-improving system for recursive self-improving systems themselves"><span class="y">2026</span><a href="methods/metarsi-rsi2-a-meta-recursive-self-improving-system-for-recu.html">MetaRSI / RSI2: A Meta-Recursive Self-Improving System for Recursive Self-Improving Systems Themselves</a></div>
+<div class="mitem" data-n="mimo-v2.6: scaling reinforcement learning towards self-improvement"><span class="y">2026</span><a href="methods/mimo-v2-6-scaling-reinforcement-learning-towards-self-improv.html">MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement</a></div>
+<div class="mitem" data-n="microsoft-decision-1"><span class="y">2026</span><a href="methods/microsoft-decision-1.html">Microsoft-Decision-1</a></div>
+<div class="mitem" data-n="microsoft-decision-1.1 is now generally available for fast, low-cost decision making"><span class="y">2026</span><a href="methods/microsoft-decision-1-1-is-now-generally-available-for-fast-l.html">Microsoft-Decision-1.1 is now generally available for fast, low-cost decision making</a></div>
+<div class="mitem" data-n="minimax m3.1 flash: redefining agent performance and cost"><span class="y">2026</span><a href="methods/minimax-m3-1-flash-redefining-agent-performance-and-cost.html">MiniMax M3.1 Flash: Redefining Agent Performance and Cost</a></div>
+<div class="mitem" data-n="mnemon: raw records, fast judgments, slow thoughts"><span class="y">2026</span><a href="methods/mnemon-raw-records-fast-judgments-slow-thoughts.html">Mnemon: Raw Records, Fast Judgments, Slow Thoughts</a></div>
+<div class="mitem" data-n="model card: nev-0.8b"><span class="y">2026</span><a href="methods/model-card-nev-0-8b.html">Model card: nev-0.8b</a></div>
+<div class="mitem" data-n="more choices, fewer decisions: ordinal-scale bias in jev-like direct-decision models"><span class="y">2026</span><a href="methods/more-choices-fewer-decisions-ordinal-scale-bias-in-jev-like-.html">More Choices, Fewer Decisions: Ordinal-Scale Bias in JEV-like Direct-Decision Models</a></div>
+<div class="mitem" data-n="more features are not more evidence: limits of training-free human activity recognition with jev"><span class="y">2026</span><a href="methods/more-features-are-not-more-evidence-limits-of-training-free-.html">More Features Are Not More Evidence: Limits of Training-Free Human Activity Recognition with Jev</a></div>
+<div class="mitem" data-n="nanojev—a nano replica of jev"><span class="y">2026</span><a href="methods/nanojev-a-nano-replica-of-jev.html">NanoJev—A nano replica of Jev</a></div>
+<div class="mitem" data-n="narrow decision models: a system-1 architecture for calibrated, typed decisions"><span class="y">2026</span><a href="methods/narrow-decision-models-a-system-1-architecture-for-calibrate.html">Narrow Decision Models: A System-1 Architecture for Calibrated, Typed Decisions</a></div>
+<div class="mitem" data-n="nimble"><span class="y">2026</span><a href="methods/nimble.html">Nimble</a></div>
+<div class="mitem" data-n="nimble-v4-max"><span class="y">2026</span><a href="methods/nimble-v4-max.html">Nimble-v4-max</a></div>
+<div class="mitem" data-n="onejev: open multimodal system one decision models"><span class="y">2026</span><a href="methods/onejev-open-multimodal-system-one-decision-models.html">OneJev: Open Multimodal System One Decision Models</a></div>
+<div class="mitem" data-n="open d1: edge decision models for text, vision, and audio"><span class="y">2026</span><a href="methods/open-d1-edge-decision-models-for-text-vision-and-audio.html">Open d1: Edge decision models for text, vision, and audio</a></div>
+<div class="mitem" data-n="open-jev: open decision models with candidate-wise scoring"><span class="y">2026</span><a href="methods/open-jev-open-decision-models-with-candidate-wise-scoring.html">Open-Jev: Open Decision Models with Candidate-Wise Scoring</a></div>
+<div class="mitem" data-n="openjev / semif: semantic if on-device"><span class="y">2026</span><a href="methods/openjev-semif-semantic-if-on-device.html">OpenJev / SemIf: Semantic If On-Device</a></div>
+<div class="mitem" data-n="optimized deferral for imbalanced settings"><span class="y">2026</span><a href="methods/optimized-deferral-for-imbalanced-settings.html">Optimized Deferral for Imbalanced Settings</a></div>
+<div class="mitem" data-n="our own jev: typed decisions in one forward pass, from an in-house judge to open lora models"><span class="y">2026</span><a href="methods/our-own-jev-typed-decisions-in-one-forward-pass-from-an-in-h.html">Our Own Jev: Typed Decisions in One Forward Pass, from an In-House Judge to Open LoRA Models</a></div>
+<div class="mitem" data-n="p(yes): 15 improvements via test-time scaling of decision models"><span class="y">2026</span><a href="methods/p-yes-15-improvements-via-test-time-scaling-of-decision-mode.html">P(Yes): 15 Improvements via Test-Time Scaling of Decision Models</a></div>
+<div class="mitem" data-n="prism: calibrating black-box judges with counterfactual probes"><span class="y">2026</span><a href="methods/prism-calibrating-black-box-judges-with-counterfactual-probe.html">PRISM: Calibrating Black-Box Judges with Counterfactual Probes</a></div>
+<div class="mitem" data-n="pathojev: efficient pathology decisions from shared visual context"><span class="y">2026</span><a href="methods/pathojev-efficient-pathology-decisions-from-shared-visual-co.html">PathoJev: Efficient Pathology Decisions from Shared Visual Context</a></div>
+<div class="mitem" data-n="piccolo: co-evolving decision models and data through recursive self-improvement"><span class="y">2026</span><a href="methods/piccolo-co-evolving-decision-models-and-data-through-recursi.html">Piccolo: Co-Evolving Decision Models and Data through Recursive Self-Improvement</a></div>
+<div class="mitem" data-n="prism-1: position- and rival-independent scoring for system one models"><span class="y">2026</span><a href="methods/prism-1-position-and-rival-independent-scoring-for-system-on.html">Prism-1: Position- and Rival-Independent Scoring for System One Models</a></div>
+<div class="mitem" data-n="proactive physical ai through continuous observation and timely intervention"><span class="y">2026</span><a href="methods/proactive-physical-ai-through-continuous-observation-and-tim.html">Proactive Physical AI through Continuous Observation and Timely Intervention</a></div>
+<div class="mitem" data-n="probabilistic relevance decisions for semantic retrieval"><span class="y">2026</span><a href="methods/probabilistic-relevance-decisions-for-semantic-retrieval.html">Probabilistic Relevance Decisions for Semantic Retrieval</a></div>
+<div class="mitem" data-n="prune first, decide fast: scalable semantic query processing with jevdb"><span class="y">2026</span><a href="methods/prune-first-decide-fast-scalable-semantic-query-processing-w.html">Prune First, Decide Fast: Scalable Semantic Query Processing with JEVDB</a></div>
+<div class="mitem" data-n="prune the summary, not the history: source-judged compaction for long-horizon agents"><span class="y">2026</span><a href="methods/prune-the-summary-not-the-history-source-judged-compaction-f.html">Prune the Summary, Not the History: Source-Judged Compaction for Long-Horizon Agents</a></div>
+<div class="mitem" data-n="qwen-audio-jev: a unified interface for audio decisions"><span class="y">2026</span><a href="methods/qwen-audio-jev-a-unified-interface-for-audio-decisions.html">Qwen-Audio-Jev: A Unified Interface for Audio Decisions</a></div>
+<div class="mitem" data-n="qwen3.5: towards native multimodal agents"><span class="y">2026</span><a href="methods/qwen3-5-towards-native-multimodal-agents.html">Qwen3.5: Towards Native Multimodal Agents</a></div>
+<div class="mitem" data-n="qwen3.8-27b"><span class="y">2026</span><a href="methods/qwen3-8-27b.html">Qwen3.8-27B</a></div>
+<div class="mitem" data-n="reax 1.3"><span class="y">2026</span><a href="methods/reax-1-3.html">REAX 1.3</a></div>
+<div class="mitem" data-n="rsi-jev v7.0-vl: multi-depth decision heads with retained knowledge"><span class="y">2026</span><a href="methods/rsi-jev-v7-0-vl-multi-depth-decision-heads-with-retained-kno.html">RSI-Jev v7.0-VL: Multi-Depth Decision Heads with Retained Knowledge</a></div>
+<div class="mitem" data-n="reading right, acting wrong: diagnosing decision failures of system one models in agent loops"><span class="y">2026</span><a href="methods/reading-right-acting-wrong-diagnosing-decision-failures-of-s.html">Reading Right, Acting Wrong: Diagnosing Decision Failures of System One Models in Agent Loops</a></div>
+<div class="mitem" data-n="real-time reasoning agents in evolving environments"><span class="y">2026</span><a href="methods/real-time-reasoning-agents-in-evolving-environments.html">Real-Time Reasoning Agents in Evolving Environments</a></div>
+<div class="mitem" data-n="releasing the inner jev: a simple recipe for open decision models"><span class="y">2026</span><a href="methods/releasing-the-inner-jev-a-simple-recipe-for-open-decision-mo.html">Releasing the Inner Jev: A Simple Recipe for Open Decision Models</a></div>
+<div class="mitem" data-n="rene-1-31b"><span class="y">2026</span><a href="methods/rene-1-31b.html">Rene-1-31B</a></div>
+<div class="mitem" data-n="replacing large language models with jev decision models for low-latency edge service orchestration"><span class="y">2026</span><a href="methods/replacing-large-language-models-with-jev-decision-models-for.html">Replacing Large Language Models with Jev Decision Models for Low-Latency Edge Service Orchestration</a></div>
+<div class="mitem" data-n="retijev: fast and source-grounded ophthalmic decision models"><span class="y">2026</span><a href="methods/retijev-fast-and-source-grounded-ophthalmic-decision-models.html">RetiJev: Fast and Source-Grounded Ophthalmic Decision Models</a></div>
+<div class="mitem" data-n="robojev: an open vision-language judge for robot success detection"><span class="y">2026</span><a href="methods/robojev-an-open-vision-language-judge-for-robot-success-dete.html">RoboJev: An Open Vision-Language Judge for Robot Success Detection</a></div>
+<div class="mitem" data-n="scx router: streaming zero-shot model selection with a decoder-kv classifier and a real-world task ontology"><span class="y">2026</span><a href="methods/scx-router-streaming-zero-shot-model-selection-with-a-decode.html">SCX Router: Streaming Zero-Shot Model Selection with a Decoder-KV Classifier and a Real-World Task Ontology</a></div>
+<div class="mitem" data-n="sii-decision"><span class="y">2026</span><a href="methods/sii-decision.html">SII-Decision</a></div>
+<div class="mitem" data-n="same scores, different decisions: evaluating jev and language models for legal document understanding"><span class="y">2026</span><a href="methods/same-scores-different-decisions-evaluating-jev-and-language-.html">Same Scores, Different Decisions: Evaluating JEV and Language Models for Legal Document Understanding</a></div>
+<div class="mitem" data-n="same-number citation swaps: stress-testing jev as a financial evidence judge"><span class="y">2026</span><a href="methods/same-number-citation-swaps-stress-testing-jev-as-a-financial.html">Same-Number Citation Swaps: Stress-Testing Jev as a Financial Evidence Judge</a></div>
+<div class="mitem" data-n="sansi: a looped typed decision model for system 1.5 thinking"><span class="y">2026</span><a href="methods/sansi-a-looped-typed-decision-model-for-system-1-5-thinking.html">SanSi: A Looped Typed Decision Model for System 1.5 Thinking</a></div>
+<div class="mitem" data-n="satops-decision: low-latency discriminative decisions for onboard satellite communication operations"><span class="y">2026</span><a href="methods/satops-decision-low-latency-discriminative-decisions-for-onb.html">SatOps-Decision: Low-Latency Discriminative Decisions for Onboard Satellite Communication Operations</a></div>
+<div class="mitem" data-n="sciencebuddy: recursive-in-recursive self-improvement for interactive scientific agents"><span class="y">2026</span><a href="methods/sciencebuddy-recursive-in-recursive-self-improvement-for-int.html">ScienceBuddy: Recursive-in-Recursive Self-Improvement for Interactive Scientific Agents</a></div>
+<div class="mitem" data-n="searchjev: a calibrated system-1 model for search agents"><span class="y">2026</span><a href="methods/searchjev-a-calibrated-system-1-model-for-search-agents.html">SearchJev: A Calibrated System-1 Model for Search Agents</a></div>
+<div class="mitem" data-n="secjev: bringing security expertise to system one decision models"><span class="y">2026</span><a href="methods/secjev-bringing-security-expertise-to-system-one-decision-mo.html">SecJev: Bringing Security Expertise to System One Decision Models</a></div>
+<div class="mitem" data-n="seeing the options: what should a visual candidate see?"><span class="y">2026</span><a href="methods/seeing-the-options-what-should-a-visual-candidate-see.html">Seeing the Options: What Should a Visual Candidate See?</a></div>
+<div class="mitem" data-n="selective reasoning for typed decision models: when to start, read, and stop"><span class="y">2026</span><a href="methods/selective-reasoning-for-typed-decision-models-when-to-start-.html">Selective Reasoning for Typed Decision Models: When to Start, Read, and Stop</a></div>
+<div class="mitem" data-n="self-distilled reasoner: on-policy self-distillation for large language models"><span class="y">2026</span><a href="methods/self-distilled-reasoner-on-policy-self-distillation-for-larg.html">Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models</a></div>
+<div class="mitem" data-n="self-improvement memory enables continual recursive self-improvement"><span class="y">2026</span><a href="methods/self-improvement-memory-enables-continual-recursive-self-imp.html">Self-Improvement Memory Enables Continual Recursive Self-Improvement</a></div>
+<div class="mitem" data-n="sharedkv-bt: node-local typed decisions for behavior-tree agents"><span class="y">2026</span><a href="methods/sharedkv-bt-node-local-typed-decisions-for-behavior-tree-age.html">SharedKV-BT: Node-Local Typed Decisions for Behavior-Tree Agents</a></div>
+<div class="mitem" data-n="sieve-31b-v3"><span class="y">2026</span><a href="methods/sieve-31b-v3.html">Sieve-31B-v3</a></div>
+<div class="mitem" data-n="standardone-8b"><span class="y">2026</span><a href="methods/standardone-8b.html">StandardOne-8B</a></div>
+<div class="mitem" data-n="startlux-decision-v1.1-4b-autothink: released model configuration"><span class="y">2026</span><a href="methods/startlux-decision-v1-1-4b-autothink-released-model-configura.html">StartLux-Decision-v1.1-4B-AutoThink: Released Model Configuration</a></div>
+<div class="mitem" data-n="startlux-decision: autothink decision models with reinforcement learning for calibrated deliberative decisions"><span class="y">2026</span><a href="methods/startlux-decision-autothink-decision-models-with-reinforceme.html">StartLux-Decision: AutoThink Decision Models with Reinforcement Learning for Calibrated Deliberative Decisions</a></div>
+<div class="mitem" data-n="strands decider: pointer and answer-code architectures"><span class="y">2026</span><a href="methods/strands-decider-pointer-and-answer-code-architectures.html">Strands Decider: Pointer and Answer-Code Architectures</a></div>
+<div class="mitem" data-n="suggested is not superseded: a pre-registered evaluation of a system-one model as a memory-retirement gate"><span class="y">2026</span><a href="methods/suggested-is-not-superseded-a-pre-registered-evaluation-of-a.html">Suggested Is Not Superseded: A Pre-Registered Evaluation of a System-One Model as a Memory-Retirement Gate</a></div>
+<div class="mitem" data-n="system 1&amp;2 synergy via dynamic model interpolation"><span class="y">2026</span><a href="methods/system-1-2-synergy-via-dynamic-model-interpolation.html">System 1&amp;2 Synergy via Dynamic Model Interpolation</a></div>
+<div class="mitem" data-n="system one decision models: a survey of the typed decision contract, its ecosystem and its evidence"><span class="y">2026</span><a href="methods/system-one-decision-models-a-survey-of-the-typed-decision-co.html">System One Decision Models: A Survey of the Typed Decision Contract, Its Ecosystem and Its Evidence</a></div>
+<div class="mitem" data-n="system one models for wireless decision-making:applications and performance evaluation"><span class="y">2026</span><a href="methods/system-one-models-for-wireless-decision-making-applications-.html">System One Models for Wireless Decision-Making:Applications and Performance Evaluation</a></div>
+<div class="mitem" data-n="system switch: when should a fast decision model stop and think?"><span class="y">2026</span><a href="methods/system-switch-when-should-a-fast-decision-model-stop-and-thi.html">System Switch: When Should a Fast Decision Model Stop and Think?</a></div>
+<div class="mitem" data-n="system x: an llm decision model that replies from its own kv cache"><span class="y">2026</span><a href="methods/system-x-an-llm-decision-model-that-replies-from-its-own-kv-.html">System X: An LLM Decision Model That Replies from Its Own KV Cache</a></div>
+<div class="mitem" data-n="t-decision-1: russian and english decision models"><span class="y">2026</span><a href="methods/t-decision-1-russian-and-english-decision-models.html">T-Decision-1: Russian and English Decision Models</a></div>
+<div class="mitem" data-n="tinr: exploring tool-internalized reasoning in large language models"><span class="y">2026</span><a href="methods/tinr-exploring-tool-internalized-reasoning-in-large-language.html">TInR: Exploring Tool-Internalized Reasoning in Large Language Models</a></div>
+<div class="mitem" data-n="tailoring the curriculum: student-centered reasoning distillation via dynamic data-model compatibility"><span class="y">2026</span><a href="methods/tailoring-the-curriculum-student-centered-reasoning-distilla.html">Tailoring the Curriculum: Student-Centered Reasoning Distillation via Dynamic Data-Model Compatibility</a></div>
+<div class="mitem" data-n="teacher supervision, fixed representations and calibration: exact risk calculations for candidate-scoring decision models"><span class="y">2026</span><a href="methods/teacher-supervision-fixed-representations-and-calibration-ex.html">Teacher Supervision, Fixed Representations and Calibration: Exact Risk Calculations for Candidate-Scoring Decision Models</a></div>
+<div class="mitem" data-n="tev1"><span class="y">2026</span><a href="methods/tev1.html">Tev1</a></div>
+<div class="mitem" data-n="the glide family: decision models from 0.4b to 27b"><span class="y">2026</span><a href="methods/the-glide-family-decision-models-from-0-4b-to-27b.html">The GLiDE Family: Decision Models from 0.4B to 27B</a></div>
+<div class="mitem" data-n="the hitchhiker&#x27;s guide to system 1 models: fast decision-making beyond llms"><span class="y">2026</span><a href="methods/the-hitchhiker-s-guide-to-system-1-models-fast-decision-maki.html">The Hitchhiker&#x27;s Guide to System 1 Models: Fast Decision-Making Beyond LLMs</a></div>
+<div class="mitem" data-n="think once, act fast: cost-effective recursive self-improvement for decision model harness"><span class="y">2026</span><a href="methods/think-once-act-fast-cost-effective-recursive-self-improvemen.html">Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness</a></div>
+<div class="mitem" data-n="timesjev: thinking fast on time series with system 1 sufficiency"><span class="y">2026</span><a href="methods/timesjev-thinking-fast-on-time-series-with-system-1-sufficie.html">TimesJev: Thinking Fast on Time Series with System 1 Sufficiency</a></div>
+<div class="mitem" data-n="token-efficient multi-agent collaboration via system one-guided computational division of labor"><span class="y">2026</span><a href="methods/token-efficient-multi-agent-collaboration-via-system-one-gui.html">Token-Efficient Multi-Agent Collaboration via System One-Guided Computational Division of Labor</a></div>
+<div class="mitem" data-n="tokens rose 37% in october"><span class="y">2026</span><a href="methods/tokens-rose-37-in-october.html">Tokens rose 37% in October</a></div>
+<div class="mitem" data-n="torchcast decision 12b"><span class="y">2026</span><a href="methods/torchcast-decision-12b.html">Torchcast Decision 12B</a></div>
+<div class="mitem" data-n="towards foundation decision models: drex"><span class="y">2026</span><a href="methods/towards-foundation-decision-models-drex.html">Towards Foundation Decision Models: Drex</a></div>
+<div class="mitem" data-n="valen-0.8b"><span class="y">2026</span><a href="methods/valen-0-8b.html">Valen-0.8B</a></div>
+<div class="mitem" data-n="valen-decision-1.5: block-bidirectional decision and grounding models"><span class="y">2026</span><a href="methods/valen-decision-1-5-block-bidirectional-decision-and-groundin.html">Valen-Decision-1.5: Block-Bidirectional Decision and Grounding Models</a></div>
+<div class="mitem" data-n="verdict: encode once, decide many"><span class="y">2026</span><a href="methods/verdict-encode-once-decide-many.html">Verdict: Encode Once, Decide Many</a></div>
+<div class="mitem" data-n="videojev: system one model for video understanding and interaction"><span class="y">2026</span><a href="methods/videojev-system-one-model-for-video-understanding-and-intera.html">VideoJev: System One Model for Video Understanding and Interaction</a></div>
+<div class="mitem" data-n="what can&#x27;t jev decide? probing the limits of one-pass decision models"><span class="y">2026</span><a href="methods/what-can-t-jev-decide-probing-the-limits-of-one-pass-decisio.html">What Can&#x27;t Jev Decide? Probing the Limits of One-Pass Decision Models</a></div>
+<div class="mitem" data-n="when multiple choices are correct: asymmetric probability allocation in jev and other decision models"><span class="y">2026</span><a href="methods/when-multiple-choices-are-correct-asymmetric-probability-all.html">When Multiple Choices Are Correct: Asymmetric Probability Allocation in Jev and Other Decision Models</a></div>
+<div class="mitem" data-n="zuse: a decision model for european languages"><span class="y">2026</span><a href="methods/zuse-a-decision-model-for-european-languages.html">Zuse: A Decision Model for European Languages</a></div>
+<div class="mitem" data-n="basal-omni-2.0-max"><span class="y">2026</span><a href="methods/basal-omni-2-0-max.html">basal-omni-2.0-max</a></div>
+<div class="mitem" data-n="d1-ultra: state-of-the-art decision model"><span class="y">2026</span><a href="methods/d1-ultra-state-of-the-art-decision-model.html">d1-ultra: State-of-the-Art Decision Model</a></div>
+<div class="mitem" data-n="d1.2: state-of-the-art omnimodal decision models"><span class="y">2026</span><a href="methods/d1-2-state-of-the-art-omnimodal-decision-models.html">d1.2: State-of-the-Art Omnimodal Decision Models</a></div>
+<div class="mitem" data-n="d3-turbo"><span class="y">2026</span><a href="methods/d3-turbo.html">d3-turbo</a></div>
+<div class="mitem" data-n="d3-ultra: a multimodal decision model"><span class="y">2026</span><a href="methods/d3-ultra-a-multimodal-decision-model.html">d3-ultra: A Multimodal Decision Model</a></div>
+<div class="mitem" data-n="groundhog-1: an open calibrated decision model"><span class="y">2026</span><a href="methods/groundhog-1-an-open-calibrated-decision-model.html">groundhog-1: An Open Calibrated Decision Model</a></div>
+<div class="mitem" data-n="mammoth-1 and elephant-1: frontier decision models"><span class="y">2026</span><a href="methods/mammoth-1-and-elephant-1-frontier-decision-models.html">mammoth-1 and elephant-1: Frontier Decision Models</a></div>
+<div class="mitem" data-n="pplx-decider-flash-v1.2"><span class="y">2026</span><a href="methods/pplx-decider-flash-v1-2.html">pplx-decider-flash-v1.2</a></div>
+<div class="mitem" data-n="pplx-decider-flash-v1.3"><span class="y">2026</span><a href="methods/pplx-decider-flash-v1-3.html">pplx-decider-flash-v1.3</a></div>
+<div class="mitem" data-n="pplx-decider-v1.2"><span class="y">2026</span><a href="methods/pplx-decider-v1-2.html">pplx-decider-v1.2</a></div>
+<div class="mitem" data-n="pplx-decider-v1.3"><span class="y">2026</span><a href="methods/pplx-decider-v1-3.html">pplx-decider-v1.3</a></div>
+<div class="mitem" data-n="codi: compressing chain-of-thought into continuous space via self-distillation"><span class="y">2025</span><a href="methods/codi-compressing-chain-of-thought-into-continuous-space-via-.html">CODI: Compressing Chain-of-Thought into Continuous Space via Self-Distillation</a></div>
+<div class="mitem" data-n="distilling reasoning ability from large language models with adaptive thinking"><span class="y">2025</span><a href="methods/distilling-reasoning-ability-from-large-language-models-with.html">Distilling Reasoning Ability from Large Language Models with Adaptive Thinking</a></div>
+<div class="mitem" data-n="from efficiency to adaptivity: a deeper look at adaptive reasoning in large language models"><span class="y">2025</span><a href="methods/from-efficiency-to-adaptivity-a-deeper-look-at-adaptive-reas.html">From Efficiency to Adaptivity: A Deeper Look at Adaptive Reasoning in Large Language Models</a></div>
+<div class="mitem" data-n="gliclass: generalist lightweight model for sequence classification tasks"><span class="y">2025</span><a href="methods/gliclass-generalist-lightweight-model-for-sequence-classific.html">GLiClass: Generalist Lightweight Model for Sequence Classification Tasks</a></div>
+<div class="mitem" data-n="implicit reasoning in large language models: a comprehensive survey"><span class="y">2025</span><a href="methods/implicit-reasoning-in-large-language-models-a-comprehensive-.html">Implicit Reasoning in Large Language Models: A Comprehensive Survey</a></div>
+<div class="mitem" data-n="qwen3 technical report"><span class="y">2025</span><a href="methods/qwen3-technical-report.html">Qwen3 Technical Report</a></div>
+<div class="mitem" data-n="routellm: learning to route llms from preference data"><span class="y">2025</span><a href="methods/routellm-learning-to-route-llms-from-preference-data.html">RouteLLM: Learning to Route LLMs from Preference Data</a></div>
+<div class="mitem" data-n="scaling llm test-time compute optimally can be more effective than scaling parameters for reasoning"><span class="y">2025</span><a href="methods/scaling-llm-test-time-compute-optimally-can-be-more-effectiv.html">Scaling LLM Test-Time Compute Optimally Can be More Effective than Scaling Parameters for Reasoning</a></div>
+<div class="mitem" data-n="scaling up test-time compute with latent reasoning: a recurrent depth approach"><span class="y">2025</span><a href="methods/scaling-up-test-time-compute-with-latent-reasoning-a-recurre.html">Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</a></div>
+<div class="mitem" data-n="softcot: soft chain-of-thought for efficient reasoning with llms"><span class="y">2025</span><a href="methods/softcot-soft-chain-of-thought-for-efficient-reasoning-with-l.html">SoftCoT: Soft Chain-of-Thought for Efficient Reasoning with LLMs</a></div>
+<div class="mitem" data-n="stop overthinking: a survey on efficient reasoning for large language models"><span class="y">2025</span><a href="methods/stop-overthinking-a-survey-on-efficient-reasoning-for-large-.html">Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models</a></div>
+<div class="mitem" data-n="system-1.x: learning to balance fast and slow planning with language models"><span class="y">2025</span><a href="methods/system-1-x-learning-to-balance-fast-and-slow-planning-with-l.html">System-1.x: Learning to Balance Fast and Slow Planning with Language Models</a></div>
+<div class="mitem" data-n="training large language models to reason in a continuous latent space"><span class="y">2025</span><a href="methods/training-large-language-models-to-reason-in-a-continuous-lat.html">Training Large Language Models to Reason in a Continuous Latent Space</a></div>
+<div class="mitem" data-n="adaptive-rag: learning to adapt retrieval-augmented large language models through question complexity"><span class="y">2024</span><a href="methods/adaptive-rag-learning-to-adapt-retrieval-augmented-large-lan.html">Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity</a></div>
+<div class="mitem" data-n="agents thinking fast and slow: a talker-reasoner architecture"><span class="y">2024</span><a href="methods/agents-thinking-fast-and-slow-a-talker-reasoner-architecture.html">Agents Thinking Fast and Slow: A Talker-Reasoner Architecture</a></div>
+<div class="mitem" data-n="distilling system 2 into system 1"><span class="y">2024</span><a href="methods/distilling-system-2-into-system-1.html">Distilling System 2 into System 1</a></div>
+<div class="mitem" data-n="from explicit cot to implicit cot: learning to internalize cot step by step"><span class="y">2024</span><a href="methods/from-explicit-cot-to-implicit-cot-learning-to-internalize-co.html">From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step</a></div>
+<div class="mitem" data-n="frugalgpt: how to use large language models while reducing cost and improving performance"><span class="y">2024</span><a href="methods/frugalgpt-how-to-use-large-language-models-while-reducing-co.html">FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance</a></div>
+<div class="mitem" data-n="introducing the next generation of claude"><span class="y">2024</span><a href="methods/introducing-the-next-generation-of-claude.html">Introducing the next generation of Claude</a></div>
+<div class="mitem" data-n="let&#x27;s verify step by step"><span class="y">2024</span><a href="methods/let-s-verify-step-by-step.html">Let&#x27;s Verify Step by Step</a></div>
+<div class="mitem" data-n="teaching small language models reasoning through counterfactual distillation"><span class="y">2024</span><a href="methods/teaching-small-language-models-reasoning-through-counterfact.html">Teaching Small Language Models Reasoning through Counterfactual Distillation</a></div>
+<div class="mitem" data-n="distilling reasoning capabilities into smaller language models"><span class="y">2023</span><a href="methods/distilling-reasoning-capabilities-into-smaller-language-mode.html">Distilling Reasoning Capabilities into Smaller Language Models</a></div>
+<div class="mitem" data-n="distilling step-by-step! outperforming larger language models with less training data and smaller model sizes"><span class="y">2023</span><a href="methods/distilling-step-by-step-outperforming-larger-language-models.html">Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes</a></div>
+<div class="mitem" data-n="efficient guided generation for large language models"><span class="y">2023</span><a href="methods/efficient-guided-generation-for-large-language-models.html">Efficient Guided Generation for Large Language Models</a></div>
+<div class="mitem" data-n="gpt-4 technical report"><span class="y">2023</span><a href="methods/gpt-4-technical-report.html">GPT-4 Technical Report</a></div>
+<div class="mitem" data-n="implicit chain of thought reasoning via knowledge distillation"><span class="y">2023</span><a href="methods/implicit-chain-of-thought-reasoning-via-knowledge-distillati.html">Implicit Chain of Thought Reasoning via Knowledge Distillation</a></div>
+<div class="mitem" data-n="large language models are reasoning teachers"><span class="y">2023</span><a href="methods/large-language-models-are-reasoning-teachers.html">Large Language Models Are Reasoning Teachers</a></div>
+<div class="mitem" data-n="react: synergizing reasoning and acting in language models"><span class="y">2023</span><a href="methods/react-synergizing-reasoning-and-acting-in-language-models.html">ReAct: Synergizing Reasoning and Acting in Language Models</a></div>
+<div class="mitem" data-n="reflexion: language agents with verbal reinforcement learning"><span class="y">2023</span><a href="methods/reflexion-language-agents-with-verbal-reinforcement-learning.html">Reflexion: Language Agents with Verbal Reinforcement Learning</a></div>
+<div class="mitem" data-n="chain-of-thought prompting elicits reasoning in large language models"><span class="y">2022</span><a href="methods/chain-of-thought-prompting-elicits-reasoning-in-large-langua.html">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a></div>
+<div class="mitem" data-n="star: bootstrapping reasoning with reasoning"><span class="y">2022</span><a href="methods/star-bootstrapping-reasoning-with-reasoning.html">STaR: Bootstrapping Reasoning With Reasoning</a></div>
+<div class="mitem" data-n="pondernet: learning to ponder"><span class="y">2021</span><a href="methods/pondernet-learning-to-ponder.html">PonderNet: Learning to Ponder</a></div>
+<div class="mitem" data-n="passage re-ranking with bert"><span class="y">2019</span><a href="methods/passage-re-ranking-with-bert.html">Passage Re-ranking with BERT</a></div>
+<div class="mitem" data-n="universal transformers"><span class="y">2019</span><a href="methods/universal-transformers.html">Universal Transformers</a></div>
+<div class="mitem" data-n="a general reinforcement learning algorithm that masters chess, shogi, and go through self-play"><span class="y">2018</span><a href="methods/a-general-reinforcement-learning-algorithm-that-masters-ches.html">A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play</a></div>
+<div class="mitem" data-n="predict responsibly: improving fairness and accuracy by learning to defer"><span class="y">2018</span><a href="methods/predict-responsibly-improving-fairness-and-accuracy-by-learn.html">Predict Responsibly: Improving Fairness and Accuracy by Learning to Defer</a></div>
+<div class="mitem" data-n="on calibration of modern neural networks"><span class="y">2017</span><a href="methods/on-calibration-of-modern-neural-networks.html">On Calibration of Modern Neural Networks</a></div>
+<div class="mitem" data-n="selective classification for deep neural networks"><span class="y">2017</span><a href="methods/selective-classification-for-deep-neural-networks.html">Selective Classification for Deep Neural Networks</a></div>
+<div class="mitem" data-n="thinking fast and slow with deep learning and tree search"><span class="y">2017</span><a href="methods/thinking-fast-and-slow-with-deep-learning-and-tree-search.html">Thinking Fast and Slow with Deep Learning and Tree Search</a></div>
+<div class="mitem" data-n="adaptive computation time for recurrent neural networks"><span class="y">2016</span><a href="methods/adaptive-computation-time-for-recurrent-neural-networks.html">Adaptive Computation Time for Recurrent Neural Networks</a></div>
+<div class="mitem" data-n="policy distillation"><span class="y">2016</span><a href="methods/policy-distillation.html">Policy Distillation</a></div>
+<div class="mitem" data-n="distilling the knowledge in a neural network"><span class="y">2015</span><a href="methods/distilling-the-knowledge-in-a-neural-network.html">Distilling the Knowledge in a Neural Network</a></div>
+<div class="mitem" data-n="a reduction of imitation learning and structured prediction to no-regret online learning"><span class="y">2011</span><a href="methods/a-reduction-of-imitation-learning-and-structured-prediction-.html">A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning</a></div>
+<div class="mitem" data-n="autoresearch feature discovery"><span class="y">—</span><a href="methods/autoresearch-feature-discovery.html">Autoresearch Feature Discovery</a></div>
+</div>
+<script>
+function f(v){v=v.toLowerCase();document.querySelectorAll('.mitem').forEach(function(e){
+e.style.display=e.dataset.n.indexOf(v)>=0?'':'none';});}
+</script>
+<h2 id="bench">数据与基准</h2><table><thead><tr><th>基准</th><th>年份</th><th>用途</th><th>链接</th></tr></thead><tbody>
+<tr><td>UniJev: Separating Accuracy from Calibration in Trimodal System One Decision Models</td><td>2026</td><td style="font-size:12.5px">Advantages and Limitations, Decision Readout, Discriminative</td><td><a href='https://arxiv.org/abs/2610.25784v1'>link</a></td></tr>
+<tr><td>RubriX: A Fast, Fine-Tunable Non-Autoregressive Rubric Judge</td><td>2026</td><td style="font-size:12.5px">Learning Methods, Representation Matching, Training Data and</td><td><a href='https://arxiv.org/abs/2610.34875v1'>link</a></td></tr>
+<tr><td>Visual Jev: Accurate and Efficient Decisions from Shared Visual Context</td><td>2026</td><td style="font-size:12.5px">Candidate / Query Structure, Decision Readout, Learning Meth</td><td><a href='https://arxiv.org/abs/2609.25845v1'>link</a></td></tr>
+<tr><td>General Decision Models: Benchmarking and Insights Beyond Jev</td><td>2026</td><td style="font-size:12.5px">Evaluation Benchmarks, Learning Methods, Training Data and S</td><td><a href='https://arxiv.org/abs/2610.03935v2'>link</a></td></tr>
+<tr><td>PACT: Pairwise-Anchored Calibrated Tuning for Single-Token Typed Decisions</td><td>2026</td><td style="font-size:12.5px">Learning Methods, Training Data and Supervision</td><td><a href='https://arxiv.org/abs/2609.35865'>link</a></td></tr>
+<tr><td>JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs</td><td>2026</td><td style="font-size:12.5px">Adaptive Collaboration, Evaluation Benchmarks, Learning Meth</td><td><a href='https://arxiv.org/abs/2610.21412v1'>link</a></td></tr>
+<tr><td>Truncated Reasoning Under a Budget: Evaluating System-1 Models as Decision-makers</td><td>2026</td><td style="font-size:12.5px">Computation and Reasoning Control, Evaluation Limitations an</td><td><a href='https://arxiv.org/abs/2610.25768v2'>link</a></td></tr>
+<tr><td>SOMA: Continuous Monitoring and Intervention for System Two Reasoning with System One Models</td><td>2026</td><td style="font-size:12.5px">Adaptive Collaboration, Computation and Reasoning Control, E</td><td><a href='https://arxiv.org/abs/2610.26793v1'>link</a></td></tr>
+<tr><td>When the Right Answer Is Missing: An Arithmetic-Dependent Rejection Bottleneck in Jev</td><td>2026</td><td style="font-size:12.5px">Advantages and Limitations, Evaluation Benchmarks, Expanding</td><td><a href='https://arxiv.org/abs/2609.39496v1'>link</a></td></tr>
+<tr><td>Understanding Jev-Style System One Models: Does Structure Reduce Selection Bias?</td><td>2026</td><td style="font-size:12.5px">Advantages and Limitations, Evaluation Benchmarks</td><td><a href='https://arxiv.org/abs/2610.35826v2'>link</a></td></tr>
+<tr><td>Jev thinks &quot;I don&#x27;t know&#x27;&#x27;, but doesn&#x27;t say it: Introducing Sys1Cal-v1 Dataset for Probability Calibration</td><td>2026</td><td style="font-size:12.5px">Advantages and Limitations, Evaluation Benchmarks</td><td><a href='https://arxiv.org/abs/2609.35342v1'>link</a></td></tr>
+<tr><td>Probability Contracts: Accuracy, Coherence, and Decisions Across LLM Interfaces</td><td>2026</td><td style="font-size:12.5px">Advantages and Limitations, Evaluation Benchmarks</td><td><a href='https://arxiv.org/abs/2609.37470v2'>link</a></td></tr>
+<tr><td>Confidence Is Not a Promise: A Reference Audit of Typed Decision Models</td><td>2026</td><td style="font-size:12.5px">Adaptive Collaboration, Advantages and Limitations, Evaluati</td><td><a href='https://arxiv.org/abs/2610.36311v1'>link</a></td></tr>
+<tr><td>SHIFT-JEV: Certified Abstention and Gain-Gated Continual Adaptation for LLM-Based Decision Models under Distribution Shift</td><td>2026</td><td style="font-size:12.5px">Adaptive Collaboration, Advantages and Limitations, Evaluati</td><td><a href='https://arxiv.org/abs/2610.34329v1'>link</a></td></tr>
+<tr><td>JevAdvBench: A Benchmark and Black-Box Attacks for Reinforcement Learning for Calibrated Decisions Models</td><td>2026</td><td style="font-size:12.5px">Advantages and Limitations, Evaluation Benchmarks</td><td><a href='https://arxiv.org/abs/2609.31142v2'>link</a></td></tr>
+<tr><td>tasksource-jev-typed-decisions</td><td>2026</td><td style="font-size:12.5px">Training Data and Supervision</td><td></td></tr>
+<tr><td>Valen-Training-General-100k</td><td>2026</td><td style="font-size:12.5px">Training Data and Supervision</td><td></td></tr>
+<tr><td>SO-Arena: Benchmarking the Capability Spectrum and Reliability of System One Models</td><td>2026</td><td style="font-size:12.5px">Evaluation Benchmarks</td><td><a href='https://arxiv.org/abs/2611.15777v1'>link</a></td></tr>
+<tr><td>JevBench: Decision Model Benchmark Methodology</td><td>2026</td><td style="font-size:12.5px">Evaluation Benchmarks</td><td><a href='https://benchmarkheaven.com/jev-models/methodology'>link</a></td></tr>
+<tr><td>Evaluating and Benchmarking the System One Model Jev</td><td>2026</td><td style="font-size:12.5px">Evaluation Benchmarks</td><td><a href='https://arxiv.org/abs/2609.37647v1'>link</a></td></tr>
+<tr><td>JevBench: Metamorphic Coherence Testing for Typed Probabilistic Decision Models</td><td>2026</td><td style="font-size:12.5px">Evaluation Benchmarks</td><td><a href='https://jevbench.github.io/'>link</a></td></tr>
+<tr><td>TypedBench: A Benchmark for Calibration, Framing Sensitivity, and Cost in System One Decision Models</td><td>2026</td><td style="font-size:12.5px">Evaluation Benchmarks</td><td><a href='https://arxiv.org/abs/2610.11392v2'>link</a></td></tr>
+<tr><td>DecisionPivot: A Diagnostic Benchmark for Decision Models in LLM Systems</td><td>2026</td><td style="font-size:12.5px">Evaluation Benchmarks, Reasoning Internalization and Co-Evol</td><td><a href='https://arxiv.org/abs/2610.28522v1'>link</a></td></tr>
+<tr><td>GraphDecisionBench: Benchmarking System One Models on Graph Tasks</td><td>2026</td><td style="font-size:12.5px">Evaluation Benchmarks</td><td><a href='https://arxiv.org/abs/2610.06354v3'>link</a></td></tr>
+<tr><td>DecisionRobust: Benchmarking Robustness for JEV Style Decision Models Across Text and Vision</td><td>2026</td><td style="font-size:12.5px">Evaluation Benchmarks</td><td><a href='https://arxiv.org/abs/2610.19118v1'>link</a></td></tr>
+<tr><td>VisualJevBench: A Benchmark and Black-Box Attacks for Visual Typed Decision Models</td><td>2026</td><td style="font-size:12.5px">Evaluation Benchmarks</td><td><a href='https://arxiv.org/abs/2611.25435v1'>link</a></td></tr>
+</tbody></table>
+<h2 id="issues">现有方法的问题</h2>
+<p style="color:var(--ink3);font-size:13.5px">以下结论基于本库入库的 114 个方法的四维统计（模态 / 实时性 / 全双工 / 灵活性），四维由摘要自动抽取后人工校正。</p>
+<table><thead><tr><th>维度</th><th>统计</th><th>解读</th></tr></thead><tbody>
+<tr><td><b>模态</b></td><td>纯文本 <b>99</b> / 图像 10 / 视频 4 / 音频 1</td><td><b>87% 是纯文本任务</b>——放射报告、临床试验、教育、安全、检索。Jev 生态目前几乎全在啃文本垂直领域。</td></tr>
+<tr><td><b>实时性</b></td><td>离线 <b>103</b> / 声明流式 9</td><td>且这 9 个多数是"低延迟"而非"流式输入"。真正支持流式读出的只有 <b>Qwen-Audio-Jev Tiny</b>。</td></tr>
+<tr><td><b>全双工</b></td><td><b>0</b></td><td>114 个方法里<b>没有一个**在论文层面**声称处理全双工输入</b>。最接近的是 Omni-JEV（段端点 + assistant_state）。</td></tr>
+<tr><td><b>灵活性</b></td><td>运行时声明多数 / 固定少数</td><td>接口层面已趋同（Choice/Score/Noul），瓶颈不在灵活性。</td></tr>
+</tbody></table>
+
+<div class="warnbox">
+<p><b>五个具体缺陷：</b></p>
+<ol>
+<li><b>模态割裂</b>：音频决策（AudioJev、Qwen-Audio-Jev）、视频决策（VideoJev）、三模态统一（UniJev）各自为战。
+<b>没有一个方法同时接收音频与视频。</b></li>
+<li><b>实时性停在"端点"或"低延迟"</b>：Omni-JEV 在 VAD 片段端点决策；VideoJev 是 2fps 离线；
+Qwen-Audio-Jev Tiny 虽支持流式，但只有音频。</li>
+<li><b>接口的结构性偏差刚被认识</b>：
+<code>More Choices, Fewer Decisions</code> 发现选项越多模型趋向更少的不同决策（序数尺度偏置）；
+<code>Labels Override Definitions</code> 发现换个叫法行为就变；
+<code>Judges Follow the Reference</code> 发现模型会附和提示里的参考答案。
+这三条都出自 2026-10 之后，说明<b>可靠性问题才刚开始被系统研究</b>。</li>
+<li><b>校准只有少数人做</b>：GLiDE 把校准误差压到 <b>2.0%</b>；AudioJev 用 order-calibration 解决选项顺序敏感；
+Omni-JEV 用 RLCD 优化 Brier。其余绝大多数只报准确率，<b>概率不可用于设阈值</b>。</li>
+<li><b>没有"误报"概念</b>：绝大多数决策基准只报准确率，不报误触发率——而这正是全双工场景最贵的错误
+（错判一次打断，用户体验比漏判一次更差）。</li>
+</ol>
+</div>
+<h2 id="outlook">未来方向</h2>
+<table><thead><tr><th>方向</th><th>为什么现在能做</th><th>已有基础</th></tr></thead><tbody>
+<tr><td><b>音视频联合决策</b></td>
+<td>音频侧（AudioJev、Qwen-Audio-Jev）与视频侧（VideoJev）的接口已同构，缺的是把两路残差拼进同一个决策头</td>
+<td>UniJev 已证明三模态统一可行，只差加入流式</td></tr>
+<tr><td><b>逐帧决策读出</b></td>
+<td>Qwen-Audio-Jev Tiny 已实现"音频到达即决策"，视频侧只需把 chunk 换成帧</td>
+<td>Qwen-Audio-Jev Tiny（流式）</td></tr>
+<tr><td><b>暖缓存 + 决策/生成共享状态</b></td>
+<td>System X 已实现"从决策的 KV cache 继续生成，免重复 prefill"；Verdict 证明共享状态几乎不掉点（0.9–3.5 分）</td>
+<td>System X、Verdict</td></tr>
+<tr><td><b>误报协议</b></td>
+<td>现有决策基准零负样本；全双工基准（FDB、SOVBench）不测开放事件。<b>两者合起来就是新基准</b></td>
+<td>PaSBench 的负样本 split 设计</td></tr>
+<tr><td><b>校准 × 延迟的工作曲线</b></td>
+<td>没人扫过阈值 θ 与容差 τ 的联合影响；GLiDE 提供了 2% ECE 的参照点</td>
+<td>GLiDE（校准）、JEV-as-a-Judge（置信度升级）</td></tr>
+<tr><td><b>置信度驱动的级联</b></td>
+<td>JEV-as-a-Judge 的 "Accept When Confident, Escalate When Unsure" 已在判决场景验证</td>
+<td>JEV-as-a-Judge、System Switch</td></tr>
+</tbody></table>
+
+<div class="verdict">
+<p><b>一句话定位这个领域：</b>Jev 已经把"决策接口"这一层标准化了（Choice/Score/Noul 三原语、单次前向、可校准），
+但<b>多模态、流式、全双工三者还没汇合</b>。谁先把这三者拼到一个模型里，并且用误报协议评测，谁就占了那个空位。</p>
+</div>
+<footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
+</div></body></html>

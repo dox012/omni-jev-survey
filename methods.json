@@ -1,0 +1,3737 @@
+[
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "FCS",
+  "year": 2027,
+  "name": "Fast, slow, and tool-augmented thinking for LLMs: a review",
+  "links": {
+   "link": "https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-51673-0"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Scientific, Legal, and Social Analysis",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "A System One Approach to General Protein Evolution",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.05396v1"
+  },
+  "sections": [
+   "Scientific, Legal, and Social Analysis"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Information and Memory Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "A general-purpose System One decision model for clinical records",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.27099v1"
+  },
+  "sections": [
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Industry and Infrastructure",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "AgriJev: Efficient Agricultural Candidate Scoring with Multi-Scale Adapted Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.19478"
+  },
+  "sections": [
+   "Industry and Infrastructure"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "AnyJev Tacitus 31B",
+  "links": {
+   "model": "https://huggingface.co/morriszjm/AnyJev-Tacitus-31B"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "LM Probability Readout",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "AnyJev Technical Report",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.00831v1",
+   "code": "https://github.com/nokia-applied-research/AnyJev"
+  },
+  "sections": [
+   "Decision Readout",
+   "LM Probability Readout",
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "AudioJev: Direct Audio Decisions with Order-Calibrated Probabilities",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.01293v1",
+   "code": "https://github.com/SihanLv/AudioJev-Inference"
+  },
+  "sections": [
+   "Advantages and Limitations",
+   "Embodied and Multimodal Decisions",
+   "Learning Methods"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Backtracking When It Strays: Mitigating Dual Exposure Biases in LLM Reasoning Distillation",
+  "links": {
+   "paper": "https://arxiv.org/abs/2605.19433v1",
+   "code": "https://github.com/wangbing1416/MOTAB"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Batched Speech Decisions Without Decoding: Single-Token Supervision Lets a Frozen LLM Hear Beyond the Transcript",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.02638v1",
+   "code": "https://github.com/adventists-ai/duplexjev"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Embodied and Multimodal Decisions",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Benchmarking System One Models for Time-Series Decision Making: A Case Study of Jev",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.33410"
+  },
+  "sections": [
+   "Embodied and Multimodal Decisions"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Verification and Review",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Benchmarking System One Models in Online Moderation",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.07953v1"
+  },
+  "sections": [
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Benchmarking candidate coverage and rejection policy transfer in typed decision models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.03387v2",
+   "code": "https://github.com/luckykevvv/Decision_Model_Benchmark"
+  },
+  "sections": [
+   "Advantages and Limitations",
+   "Expanding Decision Spaces"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Beyond Answer Confidence: A Controlled Audit of Self-Knowledge in a Black-Box Decision Model",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.01006v1",
+   "code": "https://github.com/Syntheme/beyond-answer-confidence"
+  },
+  "sections": [
+   "Advantages and Limitations"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Industry and Infrastructure",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Beyond CLIP: Calibrated (Few-Shot) Defect Detection With System One Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.41199"
+  },
+  "sections": [
+   "Industry and Infrastructure"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Beyond Calibration: Do a Typed-Decision Model's Probabilities Obey the Probability Axioms?",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.33209v1",
+   "code": "https://github.com/bro789/typed-decision-coherence"
+  },
+  "sections": [
+   "Advantages and Limitations"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Beyond Outcome Rewards: Post-Rationale Distribution Optimization for Selective Prediction in Reasoning Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.38850",
+   "code": "https://github.com/ZimmyGao/openjev-rlcd"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Bobcat Flash 1.2",
+  "links": {
+   "model": "https://huggingface.co/sanghwa-na/bobcat-flash-1.2"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "CIRF: Tokenizing Chain-of-Thoughts into Reusable Functional Units for Efficient Latent Reasoning in Large Language Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2605.28292v1"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Information and Memory Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Calibrated Decisions at Scale: Converting Police Crash Narratives into Probabilistic Crash Variables with a System One Model (Jev)",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.24052"
+  },
+  "sections": [
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Can JEV Support Clinical Trial Criteria Assessment?",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.35721v1"
+  },
+  "sections": [
+   "Advantages and Limitations",
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Information and Memory Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Can Jev Improve Demonstration Retrieval for In-Context Learning?",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.00737"
+  },
+  "sections": [
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Verification and Review",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Can Jev Judge Radiology Reports? Evaluating a System One Model for Clinical Factuality",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.27607"
+  },
+  "sections": [
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Can Jev be Your Q or Policy in Reinforcement Learning?",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.11692v1"
+  },
+  "sections": [
+   "Decision-Guided System Improvement",
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Healthcare and Education",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Can a System-One LLM Perform Knowledge Tracing When Few or No Learners Are Logged?",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.11135"
+  },
+  "sections": [
+   "Healthcare and Education"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Scientific, Legal, and Social Analysis",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "CausalGrade: Evidence-Guided Causal Graph Scoring with Jev",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.40692"
+  },
+  "sections": [
+   "Scientific, Legal, and Social Analysis"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Cerno 27B v1.1",
+  "links": {
+   "model": "https://huggingface.co/apertixai/cerno-27b-v1.1"
+  },
+  "sections": [
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Chinese-Jev: Bringing System One Model to Chinese-Language Tasks",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.36965v1",
+   "code": "https://github.com/gulucaptain/Chinese-Jev"
+  },
+  "sections": [
+   "Discriminative Prediction"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Candidate / Query Structure",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Clef",
+  "links": {
+   "model": "https://huggingface.co/Cloudflare/clef"
+  },
+  "sections": [
+   "Candidate / Query Structure"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Clef-Flash",
+  "links": {
+   "model": "https://huggingface.co/Cloudflare/clef-flash"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Clef-Omni",
+  "links": {
+   "model": "https://huggingface.co/Cloudflare/clef-omni"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Co-Evolving Harnesses and Models: On-Policy Correction Helps Weaker Models Catch Up Where Imitation Fails",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.09134v1"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Code Owns the Simulation, Jev Owns the Evaluation",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.01834v2"
+  },
+  "sections": [
+   "Action Selection",
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Consider, Then Choose: Order-Invariant Decisions in System One Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.18233v1"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Representation Matching",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "Contrastive Language Models (CLM)",
+  "links": {
+   "code": "https://github.com/Contrastive-LM/CLM"
+  },
+  "sections": [
+   "Representation Matching"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Copernicus 57B",
+  "links": {
+   "model": "https://huggingface.co/Poindexter-Labs/Copernicus-57B"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Recommendation and Data Matching",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Correspondences as Decisions: JevNexus for Decision-Centric Schema Matching",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.09487"
+  },
+  "sections": [
+   "Recommendation and Data Matching"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Information and Memory Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Counting the Uncounted: Population-Level Surveillance of Documented Pregnancy and Fetal Harm in Police Crash Narratives with a System One Model (Jev)",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.00213"
+  },
+  "sections": [
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Security",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Cyber-JEV: Matched Contrastive Fine-Tuning of Language Models for Fast Source-Code Vulnerability Triage",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.02957"
+  },
+  "sections": [
+   "Security"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Language and Speech",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Decide, Don't Generate: Competitive Dimensional ABSA with Jev's Typed Decisions",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.35293v1",
+   "code": "https://github.com/ZhangYiqun018/jev-dimabsa"
+  },
+  "sections": [
+   "Language and Speech"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "LM Probability Readout",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "Decider",
+  "links": {
+   "code": "https://github.com/Mapika/decider"
+  },
+  "sections": [
+   "LM Probability Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Decider-31B",
+  "links": {
+   "model": "https://huggingface.co/Mapika/decider-31b"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Verification and Review",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Decision language models as affordable and rapid alternatives to LLM judges of clinical generative AI",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.28826v1"
+  },
+  "sections": [
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Recommendation and Data Matching",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Decision-Oriented Recommendation Reranking: An Empirical Study of Its Promise and Limitations",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.40241"
+  },
+  "sections": [
+   "Recommendation and Data Matching"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Recommendation and Data Matching",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Decision4Rec: A Jev-Inspired Framework of Decision Models on Knowledge and Active Graphs for Multi-Agent Recommender Systems",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.26035"
+  },
+  "sections": [
+   "Recommendation and Data Matching"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "Decisions",
+  "links": {
+   "link": "https://developers.openai.com/api/docs/guides/decisions"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression",
+  "links": {
+   "model": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
+  "links": {
+   "paper": "https://arxiv.org/abs/2606.19348"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Does a Hosted Decision Model Respect Irrelevant Alternatives? A Pre-Registered Test of Option-Set Dependence in Jev",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.16655v1"
+  },
+  "sections": [
+   "Advantages and Limitations",
+   "Expanding Decision Spaces"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision-Guided System Improvement",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Dream-RSI: Recursive Self-Improvement through Evolving Worlds",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.14858v2"
+  },
+  "sections": [
+   "Decision-Guided System Improvement"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Runtime Coordination",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "DualWAM: Dual-System World Action Models for Asynchronous Global Planning and Local Refinement",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.24868v1"
+  },
+  "sections": [
+   "Runtime Coordination"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "DuplexJev-32B-Para",
+  "links": {
+   "model": "https://huggingface.co/adventists-ai/DuplexJev-32B-Para"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Representation Matching",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Dyad: Extending Large Language Models with Native Typed Decision-Making",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.36116"
+  },
+  "sections": [
+   "Decision Readout",
+   "Learning Methods",
+   "Representation Matching"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Healthcare and Education",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "EDU-Jev Training System-One Decision Models for Education",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.41079"
+  },
+  "sections": [
+   "Healthcare and Education"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "EKLAV: Elicited Key CoT Learning via Answer only superVision",
+  "links": {
+   "paper": "https://arxiv.org/abs/2607.25182v2"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Industry and Infrastructure",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "EO-Jev: Decision Model for Earth Observation",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.03371"
+  },
+  "sections": [
+   "Industry and Infrastructure"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Computation and Reasoning Control",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "EditJev: System One Routing for Image Editing Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.32635"
+  },
+  "sections": [
+   "Computation and Reasoning Control"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Language and Speech",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Emo-Jev: Probabilistic Reasoning for Emotion Classification with Jev",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.08829"
+  },
+  "sections": [
+   "Language and Speech"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Verification and Review",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Evaluating System One Models for Agent Security Decisions: Reliability, Calibration, and Selective Automation",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.33401v3"
+  },
+  "sections": [
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Representation Matching",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Every Pixel Is an Option: A System One Model for Medical Ultrasound Biometry",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.03360"
+  },
+  "sections": [
+   "Representation Matching"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "EvoIn: Bridging Evolution and Internalization for Agent Fine-Tuning",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.35290v1"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Iterative / Adaptive Computation",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Extending Reasoning in Typed Decision Models via Looping",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.07736"
+  },
+  "sections": [
+   "Iterative / Adaptive Computation"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Candidate / Query Structure",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "FRIDA-Decisions",
+  "links": {
+   "code": "https://github.com/ai-forever/FRIDA-Decisions"
+  },
+  "sections": [
+   "Candidate / Query Structure"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "FRIDA-Decisions-V2-1.8B",
+  "links": {
+   "model": "https://huggingface.co/ai-forever/FRIDA-Decisions-V2-1.8B"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "EMNLP",
+  "year": 2026,
+  "name": "Fast-Slow Thinking RM: Efficient Integration of Scalar and Generative Reward Models",
+  "links": {
+   "paper": "https://aclanthology.org/2026.emnlp-main.1526/"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "FlexDM-LoRA 2.1",
+  "links": {
+   "model": "https://huggingface.co/1000luca/FlexDM-LoRA-v2.1"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "From Probabilities to Decisions: Search and Multi-Teacher Distillation with Jev",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.09188v1"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "TPAMI",
+  "year": 2026,
+  "name": "From System 1 to System 2: A Survey of Reasoning Large Language Models",
+  "links": {
+   "paper": "https://doi.org/10.1109/TPAMI.2025.3637037"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "From Text Decisions to Pixels: An Study of Jev-Style Visual Choice Model",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.29283v1"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "FunDM: Cheap & Label-Free Decision Models from Frozen Language Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.17175v1"
+  },
+  "sections": [
+   "Discriminative Prediction",
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Iterative / Adaptive Computation",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "GEV-26B-Decide",
+  "links": {
+   "model": "https://huggingface.co/autotrust/GEV-26B-Decide"
+  },
+  "sections": [
+   "Iterative / Adaptive Computation"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "GLM-5.3-Flash",
+  "links": {
+   "model": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teachers",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.26509v2"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "GLiNER2.5-Decide",
+  "links": {
+   "model": "https://huggingface.co/fastino/GLiNER2.5-Decide"
+  },
+  "sections": [
+   "Discriminative Prediction"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "Gemini Decision 1",
+  "links": {
+   "link": "https://aistudio.google.com/docs/models/gemini-decision-1"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "H2O Lightning Bolt 74B",
+  "links": {
+   "model": "https://huggingface.co/h2oai/h2o-lightning-bolt-74b"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Runtime Coordination",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "HarnessMM: Recursive Self-Improvement for Harness Token Efficiency",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.32813v1"
+  },
+  "sections": [
+   "Decision-Guided System Improvement",
+   "Runtime Coordination"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "HeyGen Decision 1: Fast, Calibrated Judgments for all Your Decisions",
+  "links": {
+   "link": "https://www.heygen.com/research/heygen-decision-1"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Hy3",
+  "links": {
+   "model": "https://huggingface.co/tencent/Hy3"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Hy4",
+  "links": {
+   "model": "https://huggingface.co/tencent/Hy4"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Hy4-flash",
+  "links": {
+   "model": "https://huggingface.co/tencent/Hy4-flash"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Industry and Infrastructure",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "HydroJEV: A one-second, training-free screen for cyber-attack and fault attribution in water distribution networks",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.02048",
+   "code": "https://github.com/mutianwei521/hydrojev"
+  },
+  "sections": [
+   "Industry and Infrastructure"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "IJCAI",
+  "year": 2026,
+  "name": "I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation",
+  "links": {
+   "paper": "https://www.ijcai.org/proceedings/2026/11"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "INTACT: Inducing Latent Reasoning on a Frozen Backbone",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.19568v1"
+  },
+  "sections": [
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Intern-Decision: Efficient Multimodal Decision Making with Autoregressive Masked Language Modeling",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.22131v1",
+   "code": "https://github.com/InternLM/Intern-Decision"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "SIGIR",
+  "year": 2026,
+  "name": "Internalizing Explicit Reasoning into Latent Space for Dense Retrieval",
+  "links": {
+   "paper": "https://doi.org/10.1145/3805712.3809575",
+   "code": "https://github.com/RUC-NLPIR/LaSER"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Internalizing LLM Reasoning via Discovery and Replay of Latent Actions",
+  "links": {
+   "paper": "https://arxiv.org/abs/2602.04925v1",
+   "code": "https://github.com/sZnnzs/LLM-Latent-Action"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "Introducing System One Models & Jev",
+  "links": {
+   "link": "https://typesafe.ai/blog/introducing-system-one-models-and-jev"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "Introduction and TypeSafe primitives",
+  "links": {
+   "link": "https://docs.typesafe.ai/introduction"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Scientific, Legal, and Social Analysis",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JEV versus LLMs: Accuracy, Cost and Calibration on Seven Political Science Replications",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.06625v2"
+  },
+  "sections": [
+   "Scientific, Legal, and Social Analysis"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "JEV-27B: Detachable Decision and Generation Blocks",
+  "links": {
+   "model": "https://huggingface.co/autotrust/JEV-27B"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Runtime Coordination",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JEV-Star: Fast, Low-Cost StarCraft II Control with Language-Model Planning",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.27331v1",
+   "code": "https://github.com/SC2musa/Jev_Star"
+  },
+  "sections": [
+   "Runtime Coordination"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Verification and Review",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JEV-as-a-Judge: Accept When Confident, Escalate When Unsure",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.26550v5"
+  },
+  "sections": [
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Embodied and Multimodal Decisions",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JEVQA - Video Quality from Metadata, Bitstream, and Pixel Features with a General-Purpose Decision Model",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.24395"
+  },
+  "sections": [
+   "Embodied and Multimodal Decisions"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Runtime Coordination",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Jarvis: Coordination Deserves a Brain of Its Own in Agentic Interactive Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.23804v1"
+  },
+  "sections": [
+   "Runtime Coordination"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "Jeeves: Reasoning Improves Jev-like Decisions",
+  "links": {
+   "code": "https://github.com/PostHog/jeeves"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Language and Speech",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.33538"
+  },
+  "sections": [
+   "Language and Speech"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "Jev and Typed Decision Models: An Empirical Survey of Calibration, Selective Control, and Open Implementations",
+  "links": {
+   "code": "https://github.com/Eurekaleo/awesome-jev-survey"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Action Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Jev for Scientific Decisions: Evaluating Semantic Choices and Their Consequences",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.24965v4",
+   "code": "https://github.com/bydeng01/scientific-decision-eval"
+  },
+  "sections": [
+   "Action Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Action Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Jev with Foresight: Safe Language-Guided Autonomous Driving via a Language World Model",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.05448"
+  },
+  "sections": [
+   "Action Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Jev-DLC: Decision-Level Continual Learning from Typed Feedback",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.31521v1"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Verification and Review",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Jev-Guard: Fast Routing and Auditing Agent Actions over Editable Policy Trees",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.18326v1",
+   "code": "https://github.com/HKUST-KnowComp/jev-guardrail"
+  },
+  "sections": [
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Computation and Reasoning Control",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Jev-LiteMAS: Separating Decisions from Generation in Multi-Agent Workflows",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.21411v2"
+  },
+  "sections": [
+   "Computation and Reasoning Control",
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Information and Memory Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.23986v1",
+   "code": "https://github.com/libingzheren/Jev-Mem"
+  },
+  "sections": [
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Runtime Coordination",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Jev-Mobile: Jev as an Executor for Mobile GUI Agents",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.30186v1"
+  },
+  "sections": [
+   "Runtime Coordination"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Verification and Review",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Jev-as-a-Judge for RAG Claim Verification: Confidence-Gated Cascading Between a Non-Generative Verifier and a Frontier LLM",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.20634v1",
+   "code": "https://github.com/adorosario/jev-rag-claim-verification"
+  },
+  "sections": [
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "Jev: For the builders AND dreamers",
+  "links": {
+   "link": "https://typesafe.ai/blog/jev-1-14"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Verification and Review",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevBreak: Your Model, Their Decision",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.03759"
+  },
+  "sections": [
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Iterative / Adaptive Computation",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevCascade: Readout Stability and Inference-Time Compute Allocation for Prefill-Only Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.07716v2",
+   "code": "https://github.com/rlisml/jev-cascade"
+  },
+  "sections": [
+   "Iterative / Adaptive Computation"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Action Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevCoder: When Does Decision Delegation Pay Off in Code Repair?",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.19596"
+  },
+  "sections": [
+   "Action Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Representation Matching",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "JevEmbed",
+  "links": {
+   "code": "https://github.com/HITsz-TMG/JevEmbed"
+  },
+  "sections": [
+   "Representation Matching"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Computation and Reasoning Control",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevForest: Path Voting for Budgeted Feature Acquisition",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.10615"
+  },
+  "sections": [
+   "Computation and Reasoning Control"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Runtime Coordination",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevGPT: Thinking Fast and Slow in Autonomous Research",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.18272v1"
+  },
+  "sections": [
+   "Runtime Coordination"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevOut: Natural Context Can Flip Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.30243v2",
+   "code": "https://github.com/XZX34/JevOut"
+  },
+  "sections": [
+   "Advantages and Limitations"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevRec: Linguistic Encoding with Jev-like Decision Modeling for LLM-based Generative Recommendation",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.36937"
+  },
+  "sections": [
+   "Decision Readout",
+   "Recommendation and Data Matching"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Computation and Reasoning Control",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevSoup: System-One Routing for Training-Free LoRA Composition",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.30922"
+  },
+  "sections": [
+   "Computation and Reasoning Control"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Action Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevSpawn: Adaptive Agentic Inference through Compositional Action Spaces",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.00437v1",
+   "code": "https://github.com/Hoyant-Su/JevSpawn"
+  },
+  "sections": [
+   "Action Selection",
+   "Expanding Decision Spaces"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Action Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevVLA: Jev-Inspired Energy-Based Adaptation for Vision-Language-Action Policies",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.35010v1"
+  },
+  "sections": [
+   "Action Selection"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Verification and Review",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "JevVibe: Efficient Classification-Guided Secure Code Generation",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.34963"
+  },
+  "sections": [
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Representation Matching",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Jeva: System One Models from First Principles",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.18773v2",
+   "code": "https://github.com/LiQiiiii/Jeva"
+  },
+  "sections": [
+   "Decision Readout",
+   "Representation Matching"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Jevify: Qwen-AgentWorld-35B-A3B Readout Fine-Tuning with Coherence",
+  "links": {
+   "model": "https://huggingface.co/Praveenrajus/jevify-qwen-agentworld-35b-a3b-readout-coh"
+  },
+  "sections": [
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Joint or Per-Option? Compact Encoders for Closed-Set Decisions from 17 Million to 1 Billion Parameters",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.30970v1",
+   "code": "https://github.com/tardellirs/CrivO-decision-encoders"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Judges Follow the Reference: The Derivation Gap in Verifying Tool-Call Arguments",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.18497v1"
+  },
+  "sections": [
+   "Advantages and Limitations",
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "KEV: Current 27B Decision Model",
+  "links": {
+   "model": "https://huggingface.co/jaredpalmer/kev-27b"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "Kev",
+  "links": {
+   "code": "https://github.com/jaredpalmer/kev"
+  },
+  "sections": [
+   "Discriminative Prediction"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Kev-4B (Kev 1.0): Official Model Card",
+  "links": {
+   "model": "https://huggingface.co/jaredpalmer/kev-4b"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "KnowLine-31B-Gen2",
+  "links": {
+   "model": "https://huggingface.co/PelaAI/KnowLine-31B-Gen2"
+  },
+  "sections": [
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "LM Probability Readout",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Koa-decision: Fast and Consistent Structured Decision Making with Generative LLMs",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.36115v2"
+  },
+  "sections": [
+   "Decision Readout",
+   "LM Probability Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Computation and Reasoning Control",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "LAVOIR: Teaching a Single-Pass Decision Encoder When and What to Ask with Amortized Value of Information",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.30706v1",
+   "code": "https://github.com/moganai/lavoir"
+  },
+  "sections": [
+   "Adaptive Collaboration",
+   "Computation and Reasoning Control"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Iterative / Adaptive Computation",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "LEV: Thinking Fast and Deep with Looped Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.20951"
+  },
+  "sections": [
+   "Iterative / Adaptive Computation"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "LM Probability Readout",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "LLM-as-Jev: LLMs Are Already Jev-Style Decision Models – When and How to Fine-Tune Them",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.02076v3"
+  },
+  "sections": [
+   "Decision Readout",
+   "Inference Strategies",
+   "LM Probability Readout",
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Labels Override Definitions in Jev-Style Typed Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.02586v1"
+  },
+  "sections": [
+   "Advantages and Limitations"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "Laya",
+  "links": {
+   "code": "https://github.com/NandhaKishorM/laya"
+  },
+  "sections": [
+   "Discriminative Prediction"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Laya: Official Model Card",
+  "links": {
+   "model": "https://huggingface.co/convaiinnovations/laya"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Action Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Learning to Formalize: Bridging Open-Ended Workloads and Fast Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.36595v1"
+  },
+  "sections": [
+   "Action Selection",
+   "Expanding Decision Spaces"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Logits-Sigma-1",
+  "links": {
+   "model": "https://huggingface.co/logitshq/Logits-Sigma-1"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Candidate / Query Structure",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "Mammoth-1 and Elephant-1: Frontier decision models",
+  "links": {
+   "link": "https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models"
+  },
+  "sections": [
+   "Candidate / Query Structure"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Masked Self-Distillation: Internalizing the Chain-of-Thought in Language Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2607.22629v3"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Healthcare and Education",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "MedJev: Evaluating Zero-Shot System-One Decision Making in Medicine",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.36006"
+  },
+  "sections": [
+   "Healthcare and Education"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Runtime Coordination",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "MemDuet: Learning Dual-Process Memory for Long-Context Reasoning",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.19928v1",
+   "code": "https://github.com/jiangchengsong/MemDuet"
+  },
+  "sections": [
+   "Runtime Coordination"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Representation Matching",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "MetaEncoder: Exploring the Limit of Bi-Encoders for Multimodal System One Decision Making with Natural Language Interface",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.11316v1",
+   "code": "https://github.com/facebook/meta-encoder-eval"
+  },
+  "sections": [
+   "Decision Readout",
+   "Representation Matching"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Decision-Guided System Improvement",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "MetaRSI / RSI2: A Meta-Recursive Self-Improving System for Recursive Self-Improving Systems Themselves",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.06396v2"
+  },
+  "sections": [
+   "Decision-Guided System Improvement"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.11959"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "Microsoft-Decision-1",
+  "links": {
+   "link": "https://labs.ai.azure.com/innovations/microsoft-decision-1/"
+  },
+  "sections": [
+   "Discriminative Prediction"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "Microsoft-Decision-1.1 is now generally available for fast, low-cost decision making",
+  "links": {
+   "link": "https://commandline.microsoft.com/microsoft-decision-model-ga/"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "MiniMax M3.1 Flash: Redefining Agent Performance and Cost",
+  "links": {
+   "link": "https://www.minimax.io/blog/minimax-m31f"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Information and Memory Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Mnemon: Raw Records, Fast Judgments, Slow Thoughts",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.36059v1",
+   "code": "https://github.com/Grivn/mnemon-memory-agent"
+  },
+  "sections": [
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Model card: nev-0.8b",
+  "links": {
+   "model": "https://huggingface.co/VictorNanka/nev-0.8b"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "More Choices, Fewer Decisions: Ordinal-Scale Bias in JEV-like Direct-Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.38827v2"
+  },
+  "sections": [
+   "Advantages and Limitations"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Embodied and Multimodal Decisions",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "More Features Are Not More Evidence: Limits of Training-Free Human Activity Recognition with Jev",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.36154"
+  },
+  "sections": [
+   "Embodied and Multimodal Decisions"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "NanoJev—A nano replica of Jev",
+  "links": {
+   "model": "https://huggingface.co/C-Tianyu/NanoJev"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Candidate / Query Structure",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Narrow Decision Models: A System-1 Architecture for Calibrated, Typed Decisions",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.25553v1"
+  },
+  "sections": [
+   "Candidate / Query Structure"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "LM Probability Readout",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "Nimble",
+  "links": {
+   "code": "https://github.com/bespokelabsai/nimble"
+  },
+  "sections": [
+   "LM Probability Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Nimble-v4-max",
+  "links": {
+   "model": "https://huggingface.co/bespokelabs/Nimble-v4-max"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "OneJev: Open Multimodal System One Decision Models",
+  "links": {
+   "code": "https://github.com/OmniJev/OneJev"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "Open d1: Edge decision models for text, vision, and audio",
+  "links": {
+   "link": "https://www.liquid.ai/blog/d1-open"
+  },
+  "sections": [
+   "Discriminative Prediction"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "Open-Jev: Open Decision Models with Candidate-Wise Scoring",
+  "links": {
+   "code": "https://github.com/Zefan-Cai/Open-Jev"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "LM Probability Readout",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "OpenJev / SemIf: Semantic If On-Device",
+  "links": {
+   "link": "https://openjev.com/"
+  },
+  "sections": [
+   "LM Probability Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Computation and Reasoning Control",
+  "kind": "ICML",
+  "year": 2026,
+  "name": "Optimized Deferral for Imbalanced Settings",
+  "links": {
+   "paper": "https://proceedings.mlr.press/v306/cortes26b.html"
+  },
+  "sections": [
+   "Computation and Reasoning Control"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Our Own Jev: Typed Decisions in One Forward Pass, from an In-House Judge to Open LoRA Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.29052v1"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Iterative / Adaptive Computation",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "P(Yes): 15 Improvements via Test-Time Scaling of Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.25474v1",
+   "code": "https://github.com/tear-labs/pyes-search"
+  },
+  "sections": [
+   "Iterative / Adaptive Computation",
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Verification and Review",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "PRISM: Calibrating Black-Box Judges with Counterfactual Probes",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.18389v1"
+  },
+  "sections": [
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Healthcare and Education",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "PathoJev: Efficient Pathology Decisions from Shared Visual Context",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.40752"
+  },
+  "sections": [
+   "Healthcare and Education"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Decision-Guided System Improvement",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "Piccolo: Co-Evolving Decision Models and Data through Recursive Self-Improvement",
+  "links": {
+   "link": "https://decisionplayground.agentscope.io/blog/assets/piccolo-technical-report.pdf"
+  },
+  "sections": [
+   "Decision-Guided System Improvement"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Candidate / Query Structure",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Prism-1: Position- and Rival-Independent Scoring for System One Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.22066v2"
+  },
+  "sections": [
+   "Candidate / Query Structure",
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Embodied and Multimodal Decisions",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Proactive Physical AI through Continuous Observation and Timely Intervention",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.16967"
+  },
+  "sections": [
+   "Embodied and Multimodal Decisions"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Information and Memory Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Probabilistic Relevance Decisions for Semantic Retrieval",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.08014"
+  },
+  "sections": [
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Information and Memory Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Prune First, Decide Fast: Scalable Semantic Query Processing with JEVDB",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.02046",
+   "code": "https://github.com/PDAIS/JEVDB"
+  },
+  "sections": [
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Information and Memory Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Prune the Summary, Not the History: Source-Judged Compaction for Long-Horizon Agents",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.20927v1"
+  },
+  "sections": [
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Qwen-Audio-Jev: A Unified Interface for Audio Decisions",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.21614v2"
+  },
+  "sections": [
+   "Discriminative Prediction",
+   "Embodied and Multimodal Decisions"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "Qwen3.5: Towards Native Multimodal Agents",
+  "links": {
+   "link": "https://qwen.ai/blog?id=qwen3.5"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Qwen3.8-27B",
+  "links": {
+   "model": "https://huggingface.co/Qwen/Qwen3.8-27B"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "REAX 1.3",
+  "links": {
+   "model": "https://huggingface.co/decisionmodels/REAX-1.3"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "RSI-Jev v7.0-VL: Multi-Depth Decision Heads with Retained Knowledge",
+  "links": {
+   "model": "https://huggingface.co/shgao/rsi-jev-v7.0-vl-4b"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Reading Right, Acting Wrong: Diagnosing Decision Failures of System One Models in Agent Loops",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.18579v1"
+  },
+  "sections": [
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Runtime Coordination",
+  "kind": "ICLR",
+  "year": 2026,
+  "name": "Real-Time Reasoning Agents in Evolving Environments",
+  "links": {
+   "paper": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ccbe16043125599293b01dd467c260f3-Abstract-Conference.html",
+   "code": "https://github.com/SALT-NLP/RealtimeGym"
+  },
+  "sections": [
+   "Runtime Coordination"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "LM Probability Readout",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Releasing the Inner Jev: A Simple Recipe for Open Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.17205v1"
+  },
+  "sections": [
+   "LM Probability Readout",
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Rene-1-31B",
+  "links": {
+   "model": "https://huggingface.co/salfatigroup/rene-1-31b-fp8"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Action Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Replacing Large Language Models with Jev Decision Models for Low-Latency Edge Service Orchestration",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.22753v2"
+  },
+  "sections": [
+   "Action Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Healthcare and Education",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "RetiJev: Fast and Source-Grounded Ophthalmic Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.30947"
+  },
+  "sections": [
+   "Healthcare and Education"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Embodied and Multimodal Decisions",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "RoboJev: An Open Vision-Language Judge for Robot Success Detection",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.33718"
+  },
+  "sections": [
+   "Embodied and Multimodal Decisions"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Computation and Reasoning Control",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "SCX Router: Streaming Zero-Shot Model Selection with a Decoder-KV Classifier and a Real-World Task Ontology",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.02292v1"
+  },
+  "sections": [
+   "Computation and Reasoning Control"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "SII-Decision",
+  "links": {
+   "code": "https://github.com/amazingljy1206/SII-Decision"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Scientific, Legal, and Social Analysis",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Same Scores, Different Decisions: Evaluating JEV and Language Models for Legal Document Understanding",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.27678v2"
+  },
+  "sections": [
+   "Scientific, Legal, and Social Analysis"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Scientific, Legal, and Social Analysis",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Same-Number Citation Swaps: Stress-Testing Jev as a Financial Evidence Judge",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.08675"
+  },
+  "sections": [
+   "Scientific, Legal, and Social Analysis"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Iterative / Adaptive Computation",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "SanSi: A Looped Typed Decision Model for System 1.5 Thinking",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.07730v2"
+  },
+  "sections": [
+   "Inference Strategies",
+   "Iterative / Adaptive Computation"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "SatOps-Decision: Low-Latency Discriminative Decisions for Onboard Satellite Communication Operations",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.38697"
+  },
+  "sections": [
+   "Discriminative Prediction"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision-Guided System Improvement",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "ScienceBuddy: Recursive-in-Recursive Self-Improvement for Interactive Scientific Agents",
+  "links": {
+   "paper": "https://arxiv.org/abs/2609.17523v1"
+  },
+  "sections": [
+   "Decision-Guided System Improvement"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Information and Memory Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "SearchJev: A Calibrated System-1 Model for Search Agents",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.05107",
+   "code": "https://github.com/EvoScientist/SearchJev"
+  },
+  "sections": [
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Security",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "SecJev: Bringing Security Expertise to System One Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.03073v2",
+   "code": "https://github.com/UESTC1010/SecJev"
+  },
+  "sections": [
+   "Security"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Seeing the Options: What Should a Visual Candidate See?",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.33702"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Selective Reasoning for Typed Decision Models: When to Start, Read, and Stop",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.19644v1",
+   "code": "https://github.com/binzheng-joey/selective-reasoning"
+  },
+  "sections": [
+   "Computation and Reasoning Control",
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "ICML",
+  "year": 2026,
+  "name": "Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models",
+  "links": {
+   "paper": "https://proceedings.mlr.press/v306/zhao26be.html",
+   "code": "https://github.com/siyan-zhao/OPSD"
+  },
+  "sections": [
+   "Learning Methods",
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.18856v2"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Runtime Coordination",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "SharedKV-BT: Node-Local Typed Decisions for Behavior-Tree Agents",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.07327"
+  },
+  "sections": [
+   "Runtime Coordination"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Sieve-31B-v3",
+  "links": {
+   "model": "https://huggingface.co/sthanika-ai/Sieve-31B-v3"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "StandardOne-8B",
+  "links": {
+   "model": "https://huggingface.co/StandardThinking/StandardOne-8B"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "StartLux-Decision-v1.1-4B-AutoThink: Released Model Configuration",
+  "links": {
+   "model": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-AutoThink/blob/main/config.json"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Iterative / Adaptive Computation",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "StartLux-Decision: AutoThink Decision Models with Reinforcement Learning for Calibrated Deliberative Decisions",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.17309v2",
+   "code": "https://github.com/StartLuxLabs/StartLux-Prism"
+  },
+  "sections": [
+   "Computation and Reasoning Control",
+   "Inference Strategies",
+   "Iterative / Adaptive Computation",
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "Strands Decider: Pointer and Answer-Code Architectures",
+  "links": {
+   "code": "https://github.com/strands-labs/strands-decider/blob/main/designs/architecture.md"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Information and Memory Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Suggested Is Not Superseded: A Pre-Registered Evaluation of a System-One Model as a Memory-Retirement Gate",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.15710"
+  },
+  "sections": [
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "System 1&2 Synergy via Dynamic Model Interpolation",
+  "links": {
+   "paper": "https://www.ijcai.org/proceedings/2026/668"
+  },
+  "sections": [
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "System One Decision Models: A Survey of the Typed Decision Contract, Its Ecosystem and Its Evidence",
+  "links": {
+   "link": "https://pozapas.github.io/system-one-models-survey/"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Action Selection",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "System One Models for Wireless Decision-Making:Applications and Performance Evaluation",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.04345v1"
+  },
+  "sections": [
+   "Action Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Iterative / Adaptive Computation",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "System Switch: When Should a Fast Decision Model Stop and Think?",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.09683v1",
+   "code": "https://github.com/dexmac221/system-switch"
+  },
+  "sections": [
+   "Iterative / Adaptive Computation",
+   "Runtime Coordination"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Iterative / Adaptive Computation",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "System X: An LLM Decision Model That Replies from Its Own KV Cache",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.25456v1"
+  },
+  "sections": [
+   "Decision Readout",
+   "Iterative / Adaptive Computation"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "T-Decision-1: Russian and English Decision Models",
+  "links": {
+   "model": "https://huggingface.co/t-tech/T-Decision-1-27B"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "ACL",
+  "year": 2026,
+  "name": "TInR: Exploring Tool-Internalized Reasoning in Large Language Models",
+  "links": {
+   "paper": "https://aclanthology.org/2026.acl-long.2077/"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Tailoring the Curriculum: Student-Centered Reasoning Distillation via Dynamic Data-Model Compatibility",
+  "links": {
+   "paper": "https://arxiv.org/abs/2605.29229v1"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Teacher Supervision, Fixed Representations and Calibration: Exact Risk Calculations for Candidate-Scoring Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.26797v1"
+  },
+  "sections": [
+   "Advantages and Limitations"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "LM Probability Readout",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "Tev1",
+  "links": {
+   "code": "https://github.com/togethercomputer/tev1"
+  },
+  "sections": [
+   "LM Probability Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "The GLiDE Family: Decision Models from 0.4B to 27B",
+  "links": {
+   "link": "https://fastino.ai/blog/glide-decision-model-family"
+  },
+  "sections": [
+   "Discriminative Prediction",
+   "Iterative / Adaptive Computation"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "The Hitchhiker's Guide to System 1 Models: Fast Decision-Making Beyond LLMs",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.33775v2"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision-Guided System Improvement",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.22432v3"
+  },
+  "sections": [
+   "Decision-Guided System Improvement"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "TimesJev: Thinking Fast on Time Series with System 1 Sufficiency",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.26002v1"
+  },
+  "sections": [
+   "Decision Readout",
+   "Embodied and Multimodal Decisions"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Computation and Reasoning Control",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Token-Efficient Multi-Agent Collaboration via System One-Guided Computational Division of Labor",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.08155"
+  },
+  "sections": [
+   "Computation and Reasoning Control"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "Tokens rose 37% in October",
+  "links": {
+   "link": "https://openrouter.ai/data/october-2026"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "GitHub",
+  "year": 2026,
+  "name": "Torchcast Decision 12B",
+  "links": {
+   "code": "https://github.com/Torchcast-AI/torchcast-decision-12b"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Towards Foundation Decision Models: Drex",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.07854"
+  },
+  "sections": [
+   "Discriminative Prediction"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Valen-0.8B",
+  "links": {
+   "model": "https://huggingface.co/Valen-Team/Valen-0.8B"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "Valen-Decision-1.5: Block-Bidirectional Decision and Grounding Models",
+  "links": {
+   "model": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-4B"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Candidate / Query Structure",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Verdict: Encode Once, Decide Many",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.20778v1"
+  },
+  "sections": [
+   "Candidate / Query Structure",
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Candidate / Query Structure",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "VideoJev: System One Model for Video Understanding and Interaction",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.18615v1",
+   "code": "https://github.com/MCG-NJU/VideoJev"
+  },
+  "sections": [
+   "Candidate / Query Structure",
+   "Decision Readout",
+   "Embodied and Multimodal Decisions"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "What Can't Jev Decide? Probing the Limits of One-Pass Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.24929v1"
+  },
+  "sections": [
+   "Advantages and Limitations"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "When Multiple Choices Are Correct: Asymmetric Probability Allocation in Jev and Other Decision Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.29217v1"
+  },
+  "sections": [
+   "Advantages and Limitations",
+   "Verification and Review"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "arXiv",
+  "year": 2026,
+  "name": "Zuse: A Decision Model for European Languages",
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.06238"
+  },
+  "sections": [
+   "Discriminative Prediction"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "basal-omni-2.0-max",
+  "links": {
+   "model": "https://huggingface.co/Remek/basal-omni-2.0-max"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "d1-ultra: State-of-the-Art Decision Model",
+  "links": {
+   "link": "https://www.liquid.ai/blog/d1-ultra"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Resource",
+  "year": 2026,
+  "name": "d1.2: State-of-the-Art Omnimodal Decision Models",
+  "links": {
+   "link": "https://www.liquid.ai/blog/d1-2"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Candidate / Query Structure",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "d3-turbo",
+  "links": {
+   "model": "https://huggingface.co/vllm-sr/d3-turbo"
+  },
+  "sections": [
+   "Candidate / Query Structure"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "d3-ultra: A Multimodal Decision Model",
+  "links": {
+   "model": "https://huggingface.co/vllm-sr/d3-ultra"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": true
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "groundhog-1: An Open Calibrated Decision Model",
+  "links": {
+   "model": "https://huggingface.co/baselabs/groundhog-1"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "mammoth-1 and elephant-1: Frontier Decision Models",
+  "links": {
+   "model": "https://huggingface.co/baselabs/mammoth-1"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "pplx-decider-flash-v1.2",
+  "links": {
+   "model": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "pplx-decider-flash-v1.3",
+  "links": {
+   "model": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "pplx-decider-v1.2",
+  "links": {
+   "model": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2"
+  },
+  "sections": [
+   "<img src=\"../assets/jevlimit_logo.png\" height=\"24\" alt=\"JevLimit logo\"/> JevLimit: Capabilities and Limits"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision Readout",
+  "kind": "Hugging",
+  "year": 2026,
+  "name": "pplx-decider-v1.3",
+  "links": {
+   "model": "https://huggingface.co/perplexity-ai/pplx-decider-v1.3"
+  },
+  "sections": [
+   "Decision Readout"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "EMNLP",
+  "year": 2025,
+  "name": "CODI: Compressing Chain-of-Thought into Continuous Space via Self-Distillation",
+  "links": {
+   "paper": "https://aclanthology.org/2025.emnlp-main.36/",
+   "code": "https://github.com/zhenyi4/codi"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "TNNLS",
+  "year": 2025,
+  "name": "Distilling Reasoning Ability from Large Language Models with Adaptive Thinking",
+  "links": {
+   "paper": "https://doi.org/10.1109/TNNLS.2025.3591266"
+  },
+  "sections": [
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "arXiv",
+  "year": 2025,
+  "name": "From Efficiency to Adaptivity: A Deeper Look at Adaptive Reasoning in Large Language Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2511.10788v3"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Discriminative Prediction",
+  "kind": "arXiv",
+  "year": 2025,
+  "name": "GLiClass: Generalist Lightweight Model for Sequence Classification Tasks",
+  "links": {
+   "paper": "https://arxiv.org/abs/2508.07662"
+  },
+  "sections": [
+   "Decision Readout",
+   "Discriminative Prediction"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "arXiv",
+  "year": 2025,
+  "name": "Implicit Reasoning in Large Language Models: A Comprehensive Survey",
+  "links": {
+   "paper": "https://arxiv.org/abs/2509.02350v1"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "arXiv",
+  "year": 2025,
+  "name": "Qwen3 Technical Report",
+  "links": {
+   "paper": "https://arxiv.org/abs/2505.09388v1",
+   "code": "https://github.com/QwenLM/Qwen3"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Computation and Reasoning Control",
+  "kind": "ICLR",
+  "year": 2025,
+  "name": "RouteLLM: Learning to Route LLMs from Preference Data",
+  "links": {
+   "paper": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html",
+   "code": "https://github.com/lm-sys/RouteLLM"
+  },
+  "sections": [
+   "Computation and Reasoning Control"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "ICLR",
+  "year": 2025,
+  "name": "Scaling LLM Test-Time Compute Optimally Can be More Effective than Scaling Parameters for Reasoning",
+  "links": {
+   "paper": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/1b623663fd9b874366f3ce019fdfdd44-Abstract-Conference.html"
+  },
+  "sections": [
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "NeurIPS",
+  "year": 2025,
+  "name": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach",
+  "links": {
+   "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html"
+  },
+  "sections": [
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "ACL",
+  "year": 2025,
+  "name": "SoftCoT: Soft Chain-of-Thought for Efficient Reasoning with LLMs",
+  "links": {
+   "paper": "https://aclanthology.org/2025.acl-long.1137/",
+   "code": "https://github.com/xuyige/SoftCoT"
+  },
+  "sections": [
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "TMLR",
+  "year": 2025,
+  "name": "Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models",
+  "links": {
+   "paper": "https://openreview.net/forum?id=HvoG8SxggZ"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Runtime Coordination",
+  "kind": "ICLR",
+  "year": 2025,
+  "name": "System-1.x: Learning to Balance Fast and Slow Planning with Language Models",
+  "links": {
+   "paper": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/605e59e78284907aa4fce5280838def3-Abstract-Conference.html",
+   "code": "https://github.com/swarnaHub/System-1.X"
+  },
+  "sections": [
+   "Runtime Coordination"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Inference Strategies",
+  "kind": "COLM",
+  "year": 2025,
+  "name": "Training Large Language Models to Reason in a Continuous Latent Space",
+  "links": {
+   "paper": "https://proceedings.colm.cc/paper_files/paper/2025/hash/ed032b08a8822c3635cdcd961012ce60-Abstract-Conference.html",
+   "code": "https://github.com/facebookresearch/coconut"
+  },
+  "sections": [
+   "Inference Strategies"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Information and Memory Selection",
+  "kind": "NAACL",
+  "year": 2024,
+  "name": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+  "links": {
+   "paper": "https://aclanthology.org/2024.naacl-long.389/"
+  },
+  "sections": [
+   "Information and Memory Selection"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Runtime Coordination",
+  "kind": "arXiv",
+  "year": 2024,
+  "name": "Agents Thinking Fast and Slow: A Talker-Reasoner Architecture",
+  "links": {
+   "paper": "https://arxiv.org/abs/2410.08328v1"
+  },
+  "sections": [
+   "Runtime Coordination"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2024,
+  "name": "Distilling System 2 into System 1",
+  "links": {
+   "paper": "https://arxiv.org/abs/2407.06023v3"
+  },
+  "sections": [
+   "Learning Methods",
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2024,
+  "name": "From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step",
+  "links": {
+   "paper": "https://arxiv.org/abs/2405.14838v1",
+   "code": "https://github.com/da03/Internalize_CoT_Step_by_Step"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Computation and Reasoning Control",
+  "kind": "TMLR",
+  "year": 2024,
+  "name": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance",
+  "links": {
+   "paper": "https://openreview.net/forum?id=cSimKw5p6R",
+   "code": "https://github.com/stanford-futuredata/FrugalGPT"
+  },
+  "sections": [
+   "Computation and Reasoning Control"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "Resource",
+  "year": 2024,
+  "name": "Introducing the next generation of Claude",
+  "links": {
+   "link": "https://www.anthropic.com/news/claude-3-family"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "ICLR",
+  "year": 2024,
+  "name": "Let's Verify Step by Step",
+  "links": {
+   "paper": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/aca97732e30bcf1303bc22ac3924fd16-Abstract-Conference.html"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "EMNLP",
+  "year": 2024,
+  "name": "Teaching Small Language Models Reasoning through Counterfactual Distillation",
+  "links": {
+   "paper": "https://aclanthology.org/2024.emnlp-main.333/"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "ACL",
+  "year": 2023,
+  "name": "Distilling Reasoning Capabilities into Smaller Language Models",
+  "links": {
+   "paper": "https://aclanthology.org/2023.findings-acl.441/"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "ACL",
+  "year": 2023,
+  "name": "Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes",
+  "links": {
+   "paper": "https://aclanthology.org/2023.findings-acl.507/",
+   "code": "https://github.com/google-research/distilling-step-by-step"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "arXiv",
+  "year": 2023,
+  "name": "Efficient Guided Generation for Large Language Models",
+  "links": {
+   "paper": "https://arxiv.org/abs/2307.09702v4"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "arXiv",
+  "year": 2023,
+  "name": "GPT-4 Technical Report",
+  "links": {
+   "paper": "https://arxiv.org/abs/2303.08774"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2023,
+  "name": "Implicit Chain of Thought Reasoning via Knowledge Distillation",
+  "links": {
+   "paper": "https://arxiv.org/abs/2311.01460v1"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "ACL",
+  "year": 2023,
+  "name": "Large Language Models Are Reasoning Teachers",
+  "links": {
+   "paper": "https://aclanthology.org/2023.acl-long.830/"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "ICLR",
+  "year": 2023,
+  "name": "ReAct: Synergizing Reasoning and Acting in Language Models",
+  "links": {
+   "paper": "https://openreview.net/forum?id=WE_vluYUL-X"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "NeurIPS",
+  "year": 2023,
+  "name": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+  "links": {
+   "paper": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "NeurIPS",
+  "year": 2022,
+  "name": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+  "links": {
+   "paper": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/9d5609613524ecf4f15af0f7b31abca4-Abstract-Conference.html"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "NeurIPS",
+  "year": 2022,
+  "name": "STaR: Bootstrapping Reasoning With Reasoning",
+  "links": {
+   "paper": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Iterative / Adaptive Computation",
+  "kind": "arXiv",
+  "year": 2021,
+  "name": "PonderNet: Learning to Ponder",
+  "links": {
+   "paper": "https://arxiv.org/abs/2107.05407v2"
+  },
+  "sections": [
+   "Iterative / Adaptive Computation"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "arXiv",
+  "year": 2019,
+  "name": "Passage Re-ranking with BERT",
+  "links": {
+   "paper": "https://arxiv.org/abs/1901.04085v5"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Iterative / Adaptive Computation",
+  "kind": "ICLR",
+  "year": 2019,
+  "name": "Universal Transformers",
+  "links": {
+   "paper": "https://openreview.net/forum?id=HyzdRiR9Y7"
+  },
+  "sections": [
+   "Iterative / Adaptive Computation"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Reasoning Internalization and Co-Evolution",
+  "kind": "Science",
+  "year": 2018,
+  "name": "A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play",
+  "links": {
+   "paper": "https://doi.org/10.1126/science.aar6404"
+  },
+  "sections": [
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Computation and Reasoning Control",
+  "kind": "NeurIPS",
+  "year": 2018,
+  "name": "Predict Responsibly: Improving Fairness and Accuracy by Learning to Defer",
+  "links": {
+   "paper": "https://papers.neurips.cc/paper_files/paper/2018/hash/09d37c08f7b129e96277388757530c72-Abstract.html"
+  },
+  "sections": [
+   "Adaptive Collaboration",
+   "Computation and Reasoning Control"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "ICML",
+  "year": 2017,
+  "name": "On Calibration of Modern Neural Networks",
+  "links": {
+   "paper": "https://proceedings.mlr.press/v70/guo17a.html"
+  },
+  "sections": [
+   "Advantages and Limitations"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Advantages and Limitations",
+  "kind": "NeurIPS",
+  "year": 2017,
+  "name": "Selective Classification for Deep Neural Networks",
+  "links": {
+   "paper": "https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html"
+  },
+  "sections": [
+   "Advantages and Limitations"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "NeurIPS",
+  "year": 2017,
+  "name": "Thinking Fast and Slow with Deep Learning and Tree Search",
+  "links": {
+   "paper": "https://proceedings.neurips.cc/paper/2017/hash/d8e1344e27a5b08cdfd5d027d9b8d6de-Abstract.html"
+  },
+  "sections": [
+   "Learning Methods",
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Iterative / Adaptive Computation",
+  "kind": "arXiv",
+  "year": 2016,
+  "name": "Adaptive Computation Time for Recurrent Neural Networks",
+  "links": {
+   "paper": "https://arxiv.org/abs/1603.08983v6"
+  },
+  "sections": [
+   "Iterative / Adaptive Computation"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "ICLR",
+  "year": 2016,
+  "name": "Policy Distillation",
+  "links": {
+   "paper": "https://arxiv.org/abs/1511.06295"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "arXiv",
+  "year": 2015,
+  "name": "Distilling the Knowledge in a Neural Network",
+  "links": {
+   "paper": "https://arxiv.org/abs/1503.02531v1"
+  },
+  "sections": [
+   "Learning Methods"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Learning Methods",
+  "kind": "AISTATS",
+  "year": 2011,
+  "name": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+  "links": {
+   "paper": "https://proceedings.mlr.press/v15/ross11a.html"
+  },
+  "sections": [
+   "Learning Methods",
+   "Reasoning Internalization and Co-Evolution"
+  ],
+  "modality_hint": false
+ },
+ {
+  "section": "Decision-Guided System Improvement",
+  "kind": "Resource",
+  "year": null,
+  "name": "Autoresearch Feature Discovery",
+  "links": {
+   "link": "https://docs.typesafe.ai/cookbooks/autoresearch_feature_discovery"
+  },
+  "sections": [
+   "Decision-Guided System Improvement"
+  ],
+  "modality_hint": false
+ }
+]

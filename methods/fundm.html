@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FunDM</title>
+<link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
+<nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
+<h1>FunDM</h1>
+<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<div class='card'><table><tbody>
+<tr><th style='width:96px'>模态</th><td>文本</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
+<tr><th style='width:96px'>全双工</th><td>否</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+</tbody></table></div>
+<h2>一句话</h2><p>Decision models such as Jev score candidate answers or actions.</p>
+<h2>具体做法</h2><ul>
+<li>Decision models such as Jev score candidate answers or actions. A small decision head trained label-free can recover about 99% of a frozen language model's multiple-choice accuracy while using only two-thirds of its transformer layers. It learns the full model's answer probabilities with KL divergence, without correct-answer labels for training. One backbone pass reads the question and all options together; the head returns probabilities for every option. We call this model FunDM (Fun Decision Model). Using 24 of Qwen3-8B's 36 layers and skipping the LM head, its +1T variant reaches 75.0% mean</li>
+</ul>
+<h2>结果</h2><p>见原文</p>
+<h2>评价</h2><div class='verdict'>四维由摘要自动推断，尚未人工核对</div>
+<h2>链接</h2><p><a href='https://arxiv.org/abs/2610.17175'>论文</a></p>
+<footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
+</div></body></html>
