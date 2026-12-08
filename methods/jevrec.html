@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>JevRec</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>固定</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（三数据集离线训练与整候选集批量评测，仅报训练/推理时间）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>否（固定训练任务：下一物品推荐，长度头与内容头联合训练）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Generative recommendation (GR) represents items as semantic identifiers (SIDs) and autoregressively generates the next item&#x27;s SID from interaction his</p>
 <h2>具体做法</h2><ul>
 <li>Generative recommendation (GR) represents items as semantic identifiers (SIDs) and autoregressively generates the next item's SID from interaction history. However, most methods assign the same SID length to all items despite highly unequal interaction frequencies. This uniform design repeatedly incurs the cost of fine-grained codes for popular items, while shortening codes to reduce this cost also compresses the semantic representations of long-tail items. Inspired by the compact forms of frequent expressions in natural language, we propose JevRec to encode items as variable-length words and </li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>Amazon Reviews 三数据集 12/12 最优，平均相对提升 6.52%（R@5）</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.3 Each item has a text description and frequency f(v)；realtime: p.6 T5-style encoder–decoder, 200 epochs on each dataset；duplex: p.1-7 无打断、同时输入输出或轮次表述</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.36937'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

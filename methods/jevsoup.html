@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>JevSoup</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>固定</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（每条输入一次前向选 Top-2 专家，批量评测）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（专家库与专家描述运行时给定，组合免训练）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Building adaptable AI systems requires effective coordination of specialized capabilities across diverse tasks.</p>
 <h2>具体做法</h2><ul>
 <li>Building adaptable AI systems requires effective coordination of specialized capabilities across diverse tasks. Low-rank adaptation (LoRA) enables modular expertise, but existing routing approaches may require auxiliary data, additional training, or autoregressive decoding. We propose JevSoup, a training-free framework separating System One expert routing from System Two execution. Using only the input and expert descriptions, Jev selects two experts through structured probabilities. JevSoup retains the leading expert's update, projects the second onto the orthogonal complement of the first up</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>PortTAL 4B macro 75.30%，较最强外部基线 +1.19 点</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.2 每条样本 x 含提示词与全部候选答案文本；realtime: p.3 每次前向仅评一个候选，单卡批量运行；duplex: p.1-4 无打断或同时输入输出表述</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2609.30922'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

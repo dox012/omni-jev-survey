@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>SanSi</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（单次前向，仅报延迟/算力成本）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（调用方声明选项集）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Typed decision models answer a declared question without generating text: a decision head returns a probability for each of the declared options in a </p>
 <h2>具体做法</h2><ul>
 <li>Typed decision models answer a declared question without generating text: a decision head returns a probability for each of the declared options in a single forward pass. A single pass is fast, intuitive System 1 thinking. We study what lies between one pass and generated reasoning: looping, in which the same layers are recursively applied several times before one typed readout. Each loop lets the model revise its hidden state before it commits to an answer, without generating a token; we call this System 1.5 thinking. We propose SanSi, which turns a pre-trained looped language model into a ty</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>72.0% vs 58.4%（+13.5，10,027 题）</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.1 a typed decision is a call with three parts: a state (a passage, a set of rules or records)；realtime: p.5 inference takes 7.7x the GPU time of the one-loop model；duplex: p.1-6 全文无 simultaneous/barge-in/打断 表述</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.07730'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

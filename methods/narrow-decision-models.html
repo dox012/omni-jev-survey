@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Narrow Decision Models</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（每请求状态编码一次，单次前向批量打包）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（选项与组织架构以自然语言在请求中给出，可免重训更换）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>System One models, introduced with TypeSafe&#x27;s Jev, answer typed questions about a state with calibrated probabilities instead of generated text: choos</p>
 <h2>具体做法</h2><ul>
 <li>System One models, introduced with TypeSafe's Jev, answer typed questions about a state with calibrated probabilities instead of generated text: choosing among options described in natural language (Choice), placing the state on an ordered scale (Score), or judging a yes/no statement (Noul). Jev is general-purpose: one set of weights, served as an API and adapted to a domain only through the request. We study the other end of the design space. A Narrow Decision Model (NDM) offers the same interface but is trained for the decisions of one organization, is small enough to run on its own infrastr</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>留出法律文书上与生产 LLM 分类器一致率 91%</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.4 状态 s 为任意文本或结构化记录；realtime: p.3 单次前向回答全部问题，状态仅编码一次；duplex: p.1-7 无打断或同时输入输出表述</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.25553'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

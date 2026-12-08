@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>JevGPT</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>固定</td></tr>
+<tr><th style='width:96px'>实时性</th><td>在线闭环（检索-判断交替，局部判断回灌下一步）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（每个判断可选 Noul/Choice/Score 输出）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Autonomous research agents must acquire and reason over evidence within a limited budget.</p>
 <h2>具体做法</h2><ul>
 <li>Autonomous research agents must acquire and reason over evidence within a limited budget. Yet relevant sources can remain uninspected or unused, leaving a gap between retrieval coverage and the evidence that informs research. The challenge is to align fast local judgments with changing evidence needs and feed their findings back into research decisions. We introduce JevGPT, a dual-system architecture for autonomous research that couples fast evidence processing with deliberative research planning. System Two sets evidence objectives and integrates findings, while System One locates support, as</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>BrowseComp-Plus 准确率 90.48%，NeuCLIR nDCG@20 0.5390</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.3 agent gathers evidence from a fixed corpus；realtime: p.4 decisions depend on the findings already located；duplex: p.1-6 未提打断或同时输入输出</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.18272'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

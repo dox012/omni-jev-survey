@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Jev-as-a-Judge for RAG Claim Verification</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（批量并发调用，未做延迟比较）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>固定（二元 SUPPORTED/NOT_SUPPORTED）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Retrieval-augmented generation asks one question at volume: does this evidence support this claim?</p>
 <h2>具体做法</h2><ul>
 <li>Retrieval-augmented generation asks one question at volume: does this evidence support this claim? The answer is one bit, yet most pipelines obtain it from a text generator and pay generation prices for the prose wrapped around it. We compare a non-generative decision model, which returns a typed value from a declared enumeration together with a native probability and no text, against a frontier LLM configured as an engineer would deploy it for binary classification. Both answer the same 495 human-labelled claims from LLM-AggreFact, so every comparison is within-item. We report three things. F</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>LLM-AggreFact 495 条上 73.27% vs GPT-6-Astra 73.83%，成本低 187×</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.4 请求以命名状态键携带声明与证据；realtime: p.7 两次批量都靠客户端并发，未报延迟对比；duplex: p.1-9 未提及 duplex/barge-in/打断</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.20634'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

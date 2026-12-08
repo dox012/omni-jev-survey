@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Reading Right, Acting Wrong</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>固定</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（批量 accuracy 运行，另设 163 条延迟面板单独计时）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（每个状态的动作候选与事实探针在推理时给定）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>System One models choose an agent&#x27;s next action by scoring a supplied set of options in a single pass.</p>
 <h2>具体做法</h2><ul>
 <li>System One models choose an agent's next action by scoring a supplied set of options in a single pass. This makes them fast and cheap, but when they choose wrongly there is nothing to inspect: did the model misread what the agent has seen, or read it correctly and still act wrongly? We answer behaviorally. On a frozen benchmark of agent decision states from simulated environments, customer-service policies, tool use, web navigation and coding, we pair every next-action question with factual probes about the same state, each answered independently. Across seventeen fast systems and a reasoning </li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>JEV 决策准确率 0.763，最佳开源 Gemma-4-31B 0.811，GPT-6.1 0.884</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.2 Each admissible action is placed in context with its name and a description；realtime: p.4 Accuracy runs batch requests, so we time a separate latency panel of 163 test items；duplex: p.1-6 无打断或同时输入输出表述</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.18579'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Decision language models as affordable and rapid alternatives to LLM j</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（逐条 API 批量评判，仅报告每请求中位延迟，无 chunk 级机制）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（问题、评分标尺与候选选项随请求传入 Jev API）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Automated judges of clinical artificial intelligence (AI) outputs are necessary, but large language model (LLM) judges are costly and slow at scale.</p>
 <h2>具体做法</h2><ul>
 <li>Automated judges of clinical artificial intelligence (AI) outputs are necessary, but large language model (LLM) judges are costly and slow at scale. We compared Jev, a decision language model that returns structured judgments, with frontier and open-weight LLM judges in four use cases. On 118 pediatric answers, Jev's agreement with physicians' ordinal quality ratings (Gwet's AC2 0.50; expected score 0.53) matched or exceeded that of seven of 12 LLM judges, including frontier models, Claude Opus 5.5 (0.49) and GPT-6 (0.38). On physician-graded binary HealthBench criteria, Jev matched or exceede</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>Gwet AC2 0.53 vs Claude Opus 5.5 0.49（118 份儿科答案）</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.2 Jev 返回分类选择或序数评分及置信度；realtime: p.5 每请求中位 0.12–0.55 s；duplex: p.1-5 无同时输入输出、打断或 barge-in 表述</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.28826'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

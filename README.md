@@ -6,30 +6,39 @@
 
 - 主页面：`index.html`
 - 方法子页：`methods/`（120 个）
-- 数据源：`key_methods.json`（114 条四维标注，其中 21 条已读全文核对）、`methods.json`（280 条原始条目）
+- 数据源：`key_methods.json`（114 条四维标注，全部 source=pdf）、`methods.json`（280 条原始条目）
 
-## 核心结论（120 个方法，其中 22 个已读全文）
+## 核心结论（120 个方法，全部读过全文）
 
 | 维度 | 统计 | 含义 |
 |---|---|---|
-| 模态 | 纯文本 104 / 图像 10 / 音频 5 / 视频 4 | 87% 是纯文本任务 |
-| 实时性 | 声称流式 2（**全文确认 1**）/ 在线闭环 3 / 离线 115 | 被自动标成流式的 9 篇，读完正文 8 篇其实是离线 |
-| 全双工 | 正文显式建模 **2** / 22 | Omni-JEV、Jev with Foresight |
+| 模态 | 纯文本 98（82%）/ 图像 16 / 音频 6 / 视频 6 | 82% 是纯文本任务 |
+| 实时性 | 逐 chunk 流式 **2** / 在线闭环 23 / 离线 95 | 「快」≠「流式」：9 个摘要标成流式的，读正文后 8 个是离线 |
+| 全双工 | 正文显式建模 **2** / 120 | Omni-JEV、Jev with Foresight |
 | 灵活性 | 多为运行时声明 | 接口已趋同（Choice/Score/Noul） |
 
 **结论**：Jev 已经把「决策接口」标准化了，但**多模态、流式、全双工三者尚未汇合**——
 四个角各自有人，正中间是空的。
 
-### 全文核对推翻的三条早期结论
+### 全文核对推翻的结论
+
+120 条里有 **98 条**四维标注是错的。三类系统性误标：
 
 1. **「0/114 全双工」是错的。** Omni-JEV 在正文里显式建模全双工：双流音频（用户轨 + assistant 参考轨）、
    5 动作含 `stop`（打断进行中的回复）/ `recover`（打断后恢复）、输入含 `assistant_state`。
    Jev with Foresight 也做了命令级 barge-in。更准确的说法是「有两个，但都没测延迟」。
 2. **「9 个声明流式」几乎全是误标。** 逐篇读方法章节后，Chinese-Jev、Jev-Mem、MetaEncoder、
    Intern-Decision、EditJev、PathoJev、Jev-Guard、Jev for Scientific Decisions 全是离线——
-   「15–60 ms 很快」被当成了「流式」。只有 Qwen-Audio-Jev Tiny 是真逐 chunk（且只是回放模拟）。
-3. **多个模态标签是错的。** JEVQA、Jev with Foresight、Counting the Uncounted、JEV-Star、
-   语音 NER 都被标成视频/图像/音频，正文里其实只吃文本（JEVQA 读的是 JSON 状态而不是像素）。
+   「15–60 ms 很快」被当成了「流式」。真正的逐 chunk 只有 Qwen-Audio-Jev Tiny（160 ms 网格，回放模拟）
+   与 SCX Router（按 chunk/token 数/滑窗触发，持久 KV）。
+   这一条有旁证：`2609.36154` 原文写着 *“median API latency alone does not establish a real-time recognizer”*。
+3. **多个模态标签是错的。** JEVQA 读的是 JSON 状态而不是像素；Jev with Foresight、Counting the Uncounted、
+   JEV-Star、语音 NER 正文里只吃文本；UniJev 的「三模态」是文本+图像+视频，**不含音频**。
+
+### 旁证
+
+Hitchhiker's Guide（系统一综述，106 页）全文检索无 `streaming` / `duplex` / `turn-taking` / `barge-in`
+词条，也没有流式或全双工章节——这个空白连旗舰级综述自己都没覆盖。
 
 
 ## 目录

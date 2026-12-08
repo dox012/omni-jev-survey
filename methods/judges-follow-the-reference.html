@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Judges Follow the Reference</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（固定基准上逐条离线评判并做 bootstrap 置信区间）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（每个参数候选、历史与 schema 运行时给定，判据为正确性）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Tool-call judges evaluate argument values proposed by LLM agents.</p>
 <h2>具体做法</h2><ul>
 <li>Tool-call judges evaluate argument values proposed by LLM agents. We find that they accept a correct value less often when their input holds no reference for it, that is, no text that says what the value should be. This happens when the value is a default value from the function schema that the user did not mention, when it has to be inferred, or when the text it comes from was cut from the judge input. We call this drop in acceptance the derivation gap. It appears across all seven judges we evaluate, including System One models CLM and Jev. The gap is not only a truncation artifact: correct d</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>DeREF 在 12 组 judge×benchmark 上 AUROC 提升 1.44–22.14 点</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.3 judge checks one value using a context X built from history H；realtime: p.4 每个 judge 在离线基准上算 AUROC 与 1,000 次 bootstrap；duplex: p.1-7 未出现打断或同时输入输出</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.18497'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

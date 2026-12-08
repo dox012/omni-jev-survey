@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>More Features Are Not More Evidence</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>固定</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（冻结点级基准批量 API 请求；明确延迟不等于实时识别）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（固定任务指令与候选活动集在推理时给定，模型不训练）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>General-purpose models promise sensor-based decisions without training a task-specific classifier, which could reduce the dependence of Human Activity</p>
 <h2>具体做法</h2><ul>
 <li>General-purpose models promise sensor-based decisions without training a task-specific classifier, which could reduce the dependence of Human Activity Recognition (HAR) on labeled data. Yet it remains unclear whether such models can directly interpret deterministic descriptions of physical sensor signals well enough to replace or complement trained HAR models. We study this question using Jev, a fixed general-purpose probabilistic decision model, on 1,800 class-balanced accelerometer windows from WISDM, UCI341, and PAMAP2. Jev receives no labeled examples, retrieval context, or HAR-specific pa</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>Jev R3 WISDM macro-F1 0.038，监督基线 0.907</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.5 The actual input to both general-purpose models is R3 = S(R2)；realtime: p.11 median API latency alone does not establish a real-time recognizer；duplex: p.1-11 无打断、同时输入输出或双工表述</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2609.36154'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

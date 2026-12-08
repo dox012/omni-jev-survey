@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Evaluating System One Models for Agent Security Decisions</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（对 WAInjectBench、R-Judge、AgentHarm 逐条批量判定并离线选阈值，无流式或在线决策机制）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>运行时指定（开发者按请求给出任务问题与允许答案格式/取值，复用同一类型化接口）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Agentic software connects language models to tools that modify files and interact with external services.</p>
 <h2>具体做法</h2><ul>
 <li>Agentic software connects language models to tools that modify files and interact with external services. Developers use model-based security checks to screen external content and user requests before agents act. System One models answer developer-defined questions with probabilities over predefined answers such as safe or unsafe, but classification accuracy alone does not establish whether these probabilities support reliable automation. We evaluate Jev, Laya, Decider, and Bespoke Nimble against specialized classifiers and language-model judges across prompt-injection detection, interaction-r</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>AgentHarm：Jev Macro-F1 0.840、FNR 0.080（352 条测试输入）</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.2 developers supply a tool response and ask whether it is unsafe；realtime: p.2 We evaluate judgments and policies offline on WAInjectBench, R-Judge, and AgentHarm；duplex: p.2 全文无同时输入输出或打断（barge-in）机制描述，检查在 agent 行动前完成</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2609.33401'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

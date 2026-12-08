@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>AnyJev Technical Report</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（每次决策单次 prefill 批量服务，无 chunk 级因果机制）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（调用方提供 state 与 K 个选项，选项集随查询变化）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>A typed decision is a choice among a fixed set of options, returned as a probability rather than as text.</p>
 <h2>具体做法</h2><ul>
 <li>A typed decision is a choice among a fixed set of options, returned as a probability rather than as text. Systems that need typed decisions today use models trained for that purpose. This report describes AnyJev, which reads a typed decision from one prefill of a pretrained instruction-tuned language model. The readout restricts the next-token distribution at the answer position to the option tokens. It has two defects: the model assigns higher probability to some labels whatever the input, and to some positions in the option list. AnyJev corrects both with no gradient steps and no parameter c</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>banking20 准确率 0.665→0.752（11 个模型）</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.3 提示 x(s,π) 放入固定指令与状态；realtime: p.9 批式旋转轮次达到 22.1 决策/秒；duplex: p.1-9 未出现 simultaneous/barge-in/interruption</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.00831'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

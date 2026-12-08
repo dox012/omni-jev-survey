@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Emo-Jev</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>固定</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（training-free 批量查询，250 ms 仅为延迟报告）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（任务专属问题清单与标签定义运行时给定）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Jev offers an alternative interface for language understanding: given an input and predefined questions, it returns probabilistic decisions rather tha</p>
 <h2>具体做法</h2><ul>
 <li>Jev offers an alternative interface for language understanding: given an input and predefined questions, it returns probabilistic decisions rather than free-form responses. Whether this interface can support effective reasoning for text classification against leading LLMs remains an open questions. We introduce Emo-Jev, a training-free framework with two complementary implementations. Emo-Jev-D decomposes classification into task-specific atomic judgments and composes their probabilities into a final prediction. Emo-Jev-SC constructs multiple judgment paths from complementary perspectives and </li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>标准 Jev 平均 macro-F1 62.93%，推理成本低 96.41%</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.2 输入为文本 x 与预定义标签集；realtime: p.2 中位延迟 250 ms，但未降低 token 用量；duplex: p.1-6 离线分类评测，未提 barge-in 或轮次</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.08829'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

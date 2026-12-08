@@ -1,0 +1,82 @@
+[
+  {
+    "arxiv": "2610.30947",
+    "name": "RetiJev",
+    "modality": "文本",
+    "realtime": "离线（单病例一次前向打分，133–158 ms/病例，非流式）",
+    "duplex": "未提及",
+    "flex": "否（固定眼科六类决策任务与评分量表任务，仅候选集可变）",
+    "readout": "Choice（共享 pointer head 对候选打分后 softmax）；backbone 冻结，仅训练 LoRA 与 pointer head",
+    "results": "指南分级任务较 27B LLM 与 Jev 1.13 提升 10.4–23.0 分；单例 158 ms",
+    "evidence": {
+      "modality": "p.5 A case consists of a patient state s and K questions",
+      "realtime": "p.2 133–158 ms inference per case on one GPU",
+      "duplex": "未提及（全文无同时输入输出、打断或 barge-in 描述）"
+    },
+    "pages_read": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+    "arxiv": "2611.22432",
+    "name": "JevRSI",
+    "modality": "文本",
+    "realtime": "在线闭环（每步由 System-1 选动作、环境反馈，System-2 异步诊断并更新 harness）",
+    "duplex": "未提及",
+    "flex": "否（ALFWorld/BabyAI/TextCraft 固定任务，仅 harness 运行时自适应）",
+    "readout": "Score（决策模型对候选动作给置信度并 argmax）；决策 backbone 冻结，仅 harness/System-2 更新",
+    "results": "TextCraft OOD 成功率 70.66% vs 62.66%（vanilla），+8.0 分",
+    "evidence": {
+      "modality": "p.2 a query summarizes the task goal, observation, and candidate actions",
+      "realtime": "p.3 System-2 develops harness asynchronously while System-1 continues to interact",
+      "duplex": "未提及（全文无同时输入输出、打断或 barge-in 描述）"
+    },
+    "pages_read": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+    "arxiv": "2611.06238",
+    "name": "Zuse",
+    "modality": "文本",
+    "realtime": "离线（整文档一次打分，缓存后两问请求约 230 ms）",
+    "duplex": "未提及",
+    "flex": "是（文档、问题与选项由调用方在推理时给定，跨 27 语言/多任务）",
+    "readout": "Choice（pointer head 对 K 个选项打分并 softmax）；backbone 冻结，仅训练 LoRA adapter 与 head",
+    "results": "European suite 87.5% 准确率，ECE 0.016（Zuse-27B）",
+    "evidence": {
+      "modality": "p.1 Decision models read a document and return a probability for each option",
+      "realtime": "p.5 a two-question request took about 230 ms on a cached document",
+      "duplex": "未提及（全文无同时输入输出、打断或 barge-in 描述）"
+    },
+    "pages_read": [1, 2, 3, 4, 5, 6]
+  },
+  {
+    "arxiv": "2611.02957",
+    "name": "Cyber-JEV",
+    "modality": "文本",
+    "realtime": "离线（单函数单次前向打分，无分块因果机制）",
+    "duplex": "未提及",
+    "flex": "否（固定源码漏洞分级目标：二分类 + 组内排序）",
+    "readout": "Score（单 logit 漏洞分，二分类头 + 组内对比排序）；backbone 冻结，LoRA 微调",
+    "results": "7,270 函数主基准 AUROC 0.814，对比 Jev 1.13 的 0.743",
+    "evidence": {
+      "modality": "p.1 given a candidate function, the model outputs a calibrated vulnerability probability",
+      "realtime": "p.1 a single forward pass, allowing automated pipelines to prioritize high-risk functions",
+      "duplex": "未提及（全文无同时输入输出、打断或 barge-in 描述）"
+    },
+    "pages_read": [1, 2, 3, 4, 5, 6]
+  },
+  {
+    "arxiv": "2610.25456",
+    "name": "System X",
+    "modality": "文本",
+    "realtime": "离线（一次 prefill + 批量后缀打分，复用 KV 缓存省一次 prefill）",
+    "duplex": "未提及",
+    "flex": "是（选项列表含 REPLY_WITH_TEXT 由请求推理时给出）",
+    "readout": "Choice（选项后缀 log-prob softmax；选中回复项时从同一 KV 缓存续写文本）；backbone 冻结，仅 LoRA",
+    "results": "Bittext 路由准确率 98.3%；KV 复用省 15–37% 延迟（Apple M4 Pro）",
+    "evidence": {
+      "modality": "p.3 Given a State s and options, the user message lists the State",
+      "realtime": "p.1 Cache reuse saves 15–37% of latency on an Apple M4 Pro",
+      "duplex": "未提及（全文无同时输入输出、打断或 barge-in 描述）"
+    },
+    "pages_read": [1, 2, 3, 4, 5, 6]
+  }
+]

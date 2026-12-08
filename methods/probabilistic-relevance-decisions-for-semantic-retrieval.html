@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Probabilistic Relevance Decisions for Semantic Retrieval</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（逐对批量 API 打分重排，仅报 3.13 s 中位延迟）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（claim/文档与相关性问题按请求给定，jev-relevance-v1 规范冻结）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Dense similarity supplies reusable corpus representations, while probabilistic relevance decisions offer query-dependent document scoring.</p>
 <h2>具体做法</h2><ul>
 <li>Dense similarity supplies reusable corpus representations, while probabilistic relevance decisions offer query-dependent document scoring. We compare dense-only BGE-M3 with TypeSafe Jev Noul and OpenAI Decisions Predicate scores on the official BEIR SciFact test benchmark. The study evaluates 300 official test queries using identical positive-enriched 100-document pools and full-corpus dense retrieval followed by reranking at candidate depths of 50 and 100. Unlike the controlled pools, neither dense prefix receives positive injection. Jev has the highest observed Recall@5 and nDCG@10 under the</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>BEIR SciFact Top-50 nDCG@10 0.7805 vs BGE-M3 0.6413</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.4 claim 与文档标题、正文作为 state；realtime: p.2 中位重排延迟 3.130931 秒；duplex: p.1-6 无打断或同时输入输出表述</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2611.08014'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

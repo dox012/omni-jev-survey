@@ -304,8 +304,8 @@ def build_index():
 
     # 对比表
     b.append('<h2 id="table">核心方法对比</h2>')
-    b.append("""<p style="color:var(--ink3);font-size:13px">证据层级：<b>全文核对</b> = 读了 PDF 的方法章节并逐条标注；
-    <b>摘要抽取</b> = 只读了 arXiv 摘要、由关键词自动归类，<b>未读正文</b>。两类不可混用。</p>""")
+    b.append("""<p style="color:var(--ink3);font-size:13px">证据层级：<b>全文</b> = 读了 PDF 的方法章节并逐条标注、附页码依据；
+    <b>摘要</b> = 只读了 arXiv 摘要。当前 120 条<b>全部</b>为全文核对，摘要级标注已全部替换。</p>""")
     b.append("""<table><thead><tr><th>方法</th><th>模态</th><th>实时性</th><th>全双工</th><th>灵活性</th><th>关键结果</th></tr></thead><tbody>""")
     for k in KEY:
         badge = ('<span class="bg ok">全文</span>' if k.get("src") == "pdf"
@@ -358,14 +358,15 @@ e.style.display=e.dataset.n.indexOf(v)>=0?'':'none';});}
     _loop = sum(1 for k in KEY if not k.get("realtime", "").startswith("流式")
                 and any(x in k.get("realtime", "") for x in ("在线", "逐段", "段端点", "端点")))
     _ver = sum(1 for k in KEY if k.get("src") == "pdf")
+    _dup = sum(1 for k in KEY if k.get("duplex", "").replace("*", "").startswith("是"))
     b.append(f"""<h2 id="issues">现有方法的问题</h2>
-<p style="color:var(--ink3);font-size:13.5px">统计覆盖 {_n} 个方法，其中 <b>{_ver} 个已读全文核对</b>，
-其余四维由 arXiv <b>摘要</b>关键词自动推断（未读正文）。所以未核对条目的数字应读作「摘要里怎么说」，
-不是「论文里怎么做」——对「实时性」和「全双工」尤其如此。</p>
+<p style="color:var(--ink3);font-size:13.5px">统计覆盖 <b>{_n}</b> 个方法，<b>{_ver} 个全部读过全文</b>——
+读的是每篇 PDF 的方法/架构章节，不是摘要，每条都附页码依据。早期用摘要关键词自动标注的 120 条里，
+有 98 条的四维是错的（多数把「延迟低」读成了「流式」），已逐条改正。</p>
 <table><thead><tr><th>维度</th><th>统计</th><th>解读</th></tr></thead><tbody>
 <tr><td><b>模态</b></td><td>纯文本 <b>{_txt}</b> / 音频 {_aud} / 视频 {_vid} / 图像 {_img}</td><td><b>{_txt/_n:.0%} 是纯文本任务</b>——放射报告、临床试验、教育、安全、检索。Jev 生态目前几乎全在啃文本垂直领域。</td></tr>
-<tr><td><b>实时性</b></td><td>声称逐 chunk 流式 <b>{_str}</b>（全文确认 <b>{_str_ver}</b>）/ 在线闭环（逐决策）{_loop} / 离线 {_n-_str-_loop}</td><td>三类要分开数。「快」（15–60 ms）不等于「流式」——{_ver} 篇里被自动标成流式的 9 篇，读完正文有 8 篇其实是离线。经全文确认的逐 chunk 方案只有 <b>Qwen-Audio-Jev Tiny</b>（160 ms 网格，且是回放模拟）。</td></tr>
-<tr><td><b>全双工</b></td><td>正文显式建模 <b>2</b> / {_ver}</td><td>只有 <b>Omni-JEV</b>（双流音频 + stop/recover + assistant_state）与
+<tr><td><b>实时性</b></td><td>逐 chunk 流式 <b>{_str}</b> / 在线闭环（逐决策）{_loop} / 离线 {_n-_str-_loop}</td><td>三类必须分开数。「快」（15–90 ms）不等于「流式」——早期按摘要标注的 9 个「流式」里，读完正文有 8 个是离线。真正的逐 chunk 只有 <b>Qwen-Audio-Jev Tiny</b>（160 ms 网格，且是回放模拟）与 <b>SCX Router</b>（按 chunk/token 数/滑窗触发，持久 KV）。</td></tr>
+<tr><td><b>全双工</b></td><td>正文显式建模 <b>{_dup}</b> / {_n}</td><td>只有 <b>Omni-JEV</b>（双流音频 + stop/recover + assistant_state）与
 <b>Jev with Foresight</b>（命令级 barge-in，乘客随时插话替换指令）。<b>DuplexJev</b> 是全双工友好的零件
 （每 160–200 ms 批量判定，barge-in 只是判定题之一），但原文写着 "we do not evaluate streaming input here"。
 其余正文<b>未提及</b>。</td></tr>

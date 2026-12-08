@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Towards Foundation Decision Models</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>模态</th><td>文本+图像</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（每请求单次前向，183 ms/请求，无流式因果机制）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（请求时给定 K≤255 个选项，choice/noul/score 三类）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Autoregressive approaches with large language models, such as long chain-of-thought reasoning, have become the default for new AI applications because</p>
 <h2>具体做法</h2><ul>
 <li>Autoregressive approaches with large language models, such as long chain-of-thought reasoning, have become the default for new AI applications because they reach higher accuracy on a wide range of tasks. In production, however, they give inconsistent answers, require parsing of outputs, and add cost and latency. Decision models address this: given a question and a set of options supplied by the user, they return a probability distribution over the options without autoregressive decoding. We present Drex, a family of four open decision models with 8B (DLM), 9B (v1.5), 35B with 3B active (v2.0),</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>Decision Index 0.4.1 67.52 vs Jev 1.14.0 60.70</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.1 state ... optionally with images；realtime: p.1 Max answers a typical request in 183 ms；duplex: p.1-16 未提及同时输入输出或打断</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2611.07854'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

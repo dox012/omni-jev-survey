@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>System Switch</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>模态</th><td>文本+图像</td></tr>
+<tr><th style='width:96px'>实时性</th><td>在线闭环（每 0.5 s 游戏时间一次决策，推理期间世界继续运行）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（零样本 typed-decision 模型，任意 Doom 问题与选项）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Dual-process agents pair a fast policy with a slow deliberative model.</p>
 <h2>具体做法</h2><ul>
 <li>Dual-process agents pair a fast policy with a slow deliberative model. In real-time settings the slow model usually runs continuously; in turn-based agents and robot planners it is invoked on events such as uncertainty or a detected failure. We study a fast learned actor that takes every decision and hands control to a reasoning vision-language model only when a gate opens, while the game keeps running. We use closed-loop Doom and the new open "System One" typed-decision models, served through a common llama.cpp interface. On 900 held-out questions, (i) zero-shot decision models from 0.15B to </li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>命令准确率 0.56→0.75（30% 延迟给 thinker，600 题 Doom）</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.3 thinker 同时接收当前画面帧；realtime: p.3 每 0.5 s 游戏时间请求一次决策，游戏不停；duplex: p.1-9 未提及同时输入输出或 barge-in</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.09683'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

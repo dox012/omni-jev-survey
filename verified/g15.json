@@ -1,0 +1,82 @@
+[
+ {
+  "arxiv": "2610.08675",
+  "name": "Same-Number Citation Swaps: Stress-Testing Jev as a Financial Evidence Judge",
+  "modality": "文本",
+  "realtime": "离线（批量 trace 回测，无流式/在线机制）",
+  "duplex": "未提及",
+  "flex": "是（每次调用指定 Choice 或 Noul 目标）",
+  "readout": "Choice+Noul（概率输出）；backbone 冻结（GPT-4.1-mini 服务别名，未训练）",
+  "results": "Brier 0.0338 / AUROC 0.9859（190 条自然 FinQA 标签）",
+  "evidence": {
+   "modality": "p.2 The initial verifier input includes the complete source table, visible row/column indices",
+   "realtime": "p.3 evaluates a new probability target retrospectively on known records",
+   "duplex": "p.1-8 全文无 simultaneous/barge-in/打断 表述"
+  },
+  "pages_read": [1, 2, 3, 4, 5, 6, 7, 8]
+ },
+ {
+  "arxiv": "2609.24052",
+  "name": "Calibrated Decisions at Scale: Converting Police Crash Narratives into Probabilistic Crash Variables with a System One Model (Jev)",
+  "modality": "文本",
+  "realtime": "离线（批量编码叙事；仅报中位延迟 0.20s）",
+  "duplex": "未提及",
+  "flex": "是（分析师在运行时给定 27 题 schema 与选项）",
+  "readout": "Choice+Score+Noul（每题概率）；backbone 冻结（fixed and never trained）",
+  "results": "F1 0.908、κ 0.906（2,416 人工标签）；0.8% 复核预算达 90% 精度",
+  "evidence": {
+   "modality": "p.8 The corpus is the crash-level narrative file of the Texas Crash Records Information System",
+   "realtime": "p.14 The median latency was 0.20 seconds",
+   "duplex": "p.1-19 全文无 simultaneous/barge-in/打断 表述"
+  },
+  "pages_read": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+ },
+ {
+  "arxiv": "2610.07730",
+  "name": "SanSi: A Looped Typed Decision Model for System 1.5 Thinking",
+  "modality": "文本",
+  "realtime": "离线（单次前向，仅报延迟/算力成本）",
+  "duplex": "未提及",
+  "flex": "是（调用方声明选项集）",
+  "readout": "Choice（K 选项概率）；backbone 冻结，仅训 LoRA+readout（61M）",
+  "results": "72.0% vs 58.4%（+13.5，10,027 题）",
+  "evidence": {
+   "modality": "p.1 a typed decision is a call with three parts: a state (a passage, a set of rules or records)",
+   "realtime": "p.5 inference takes 7.7x the GPU time of the one-loop model",
+   "duplex": "p.1-6 全文无 simultaneous/barge-in/打断 表述"
+  },
+  "pages_read": [1, 2, 3, 4, 5, 6]
+ },
+ {
+  "arxiv": "2610.20927",
+  "name": "Prune the Summary, Not the History: Source-Judged Compaction for Long-Horizon Agents",
+  "modality": "文本",
+  "realtime": "在线闭环（每个压缩边界判定一次，结果回灌后续执行）",
+  "duplex": "未提及",
+  "flex": "否（固定出处判定问题）",
+  "readout": "Choice（yes/no 概率）；backbone 冻结（training-free）",
+  "results": "Pass^3 +8.9%（AppWorld，GPT-5.6 Luna）",
+  "evidence": {
+   "modality": "p.5 SJC splits the candidate summary into entries",
+   "realtime": "p.5 SJC applies this gate at every boundary rather than once",
+   "duplex": "p.1-6 全文无 simultaneous/barge-in/打断 表述"
+  },
+  "pages_read": [1, 2, 3, 4, 5, 6]
+ },
+ {
+  "arxiv": "2610.26002",
+  "name": "TimesJev: Thinking Fast on Time Series with System 1 Sufficiency",
+  "modality": "文本（时间序列数值以 value token 注入）",
+  "realtime": "离线（单次前向；仅报 62.9% 延迟下降）",
+  "duplex": "未提及",
+  "flex": "否（固定 TSQA 任务与候选答案集）",
+  "readout": "Choice（候选答案概率）；backbone 冻结（只训压缩编码器）",
+  "results": "准确率 +62%、延迟 −62.9%（TSQA 13 数据集）",
+  "evidence": {
+   "modality": "p.6 we retain its name and numerical text and append a value token",
+   "realtime": "p.1 62.9% less inference time than their fine-tuned versions",
+   "duplex": "p.1-6 全文无 simultaneous/barge-in/打断 表述"
+  },
+  "pages_read": [1, 2, 3, 4, 5, 6]
+ }
+]

@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>EDU-Jev Training System-One Decision Models for Education</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
 <tr><th style='width:96px'>模态</th><td>文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（单次前向批量打分，150 决策/秒为批量吞吐）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（题型、选项与评分档在请求中以文本给定）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Many automated decisions in education involve choosing from a fixed set of options: assigning a rubric score, checking whether an answer meets a marki</p>
 <h2>具体做法</h2><ul>
 <li>Many automated decisions in education involve choosing from a fixed set of options: assigning a rubric score, checking whether an answer meets a marking criterion, or identifying the first wrong step in a solution. Generative language models are increasingly used to make these decisions, but their responses require parsing, longer outputs increase inference costs, and confidence expressed in words does not necessarily reflect the probability of being correct. We present EDU-Jev, a family of single-pass ("System One") decision models at 0.8B, 2B and 4B parameters. Given an assessment context an</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要关键词自动推断，未读正文</div>
+<h2>结果</h2><p>教育十二基准平均 67.6%，超最强商用 API 9.4 个百分点</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.3 状态 s 为命名文本字段，问题 u 与选项 O 均为文本；realtime: p.1 2B 模型单张 H100 每秒约 150 次决策；duplex: p.1-7 无 barge-in、打断或同时输入输出表述</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.41079'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>
