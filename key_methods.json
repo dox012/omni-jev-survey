@@ -4,13 +4,31 @@
   "name": "RoboJev",
   "title": "RoboJev: An Open Vision-Language Judge for Robot Success Detection",
   "year": 2026,
-  "modality": "视频+文本",
-  "realtime": "离线",
-  "duplex": "否",
-  "flex": "固定",
+  "modality": "视频（主相机 10 帧等间隔 + 辅助相机末帧）+ 文本指令",
+  "realtime": "离线（整段 episode 采样 10 帧后一次前向；H100 中位 0.257 s/episode）",
+  "duplex": "未提及",
+  "flex": "否（固定任务，只输出 success/failure 两 token 概率；指令可运行时给但决策目标不可指定）",
   "one": "Many robot manipulation videos do not indicate whether the task was successfully completed.",
   "abstract": "Many robot manipulation videos do not indicate whether the task was successfully completed. RoboJev-27B is an open-weight vision-language model that takes a task instruction, 10 frames of a manipulation attempt, and (if available) final frames from auxiliary cameras and predicts whether the robot accomplished the task. RoboJev-27B is a variant of JEV-27B-VL, trained with a rank-32 LoRA adapter on the language model only (keeping the vision encoder frozen) using 52,598 episode records. It also uses a source-specific KL penalty that applies only to research data, anchoring predictions closer to the original model on those sources. It uses a calibrated two-token readout that outputs success/failure probabilities in a single forward pass. On 268 held-out episodes of the same robot model (SO-101), RoboJev-27B attains 95.2% balanced accuracy and 0.993 AUROC. It also generalises to episodes collected by unseen labs/robots (AUROC = 0.890 over 459 episodes) as well as to clearly labelled community-collected episodes (accuracy = 93.3% over 135 episodes), where the base model attains an AUROC = 0.900 on the unseen-lab/robot subset with the same inputs. It takes 0.26 seconds per episode (median, serial) to infer on a single H100, which is about \\$0.19 per 1,000 success predictions at \\$2.69 per GPU-hour (not including media processing and serving costs). RoboJev-27B is released together with its inference code, along with a transparent evaluation: 20,628 predictions organized into 29 model/protocol entries are made available to facilitate browsing and to enable reproducible benchmarking of success detection. We also compare against strong API-based frontier VLMs, which take in fewer input frames (4 images from the primary camera only); note that this comparison is not strictly like-for-like because RoboJev-27B is given more frames at inference.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Score（false/true 两 token logits 温度 T=0.9 softmax）；vision encoder+merger 冻结，LM rank-32 LoRA",
+  "results": "SO-101 268 留出 episode：95.2% balanced accuracy，AUROC 0.993，ECE 0.032",
+  "evidence": {
+   "modality": "p.2 §3.1 采样 K=10 帧 + 各辅助相机末帧",
+   "realtime": "p.2 §3.1 一次前向消费全部信息；p.6 H100 中位 0.257 s",
+   "flex": "p.2 只对 true/false 两 token 打分，不生成解释",
+   "readout": "p.3 §3.3 冻结 vision encoder 与 merger，LM 上 rank-32 LoRA"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
  },
  {
   "arxiv": "2609.35293",
@@ -30,13 +48,37 @@
   "name": "JEV-Star",
   "title": "JEV-Star: Fast, Low-Cost StarCraft II Control with Language-Model Planning",
   "year": 2026,
-  "modality": "视频",
-  "realtime": "离线",
-  "duplex": "否",
-  "flex": "固定",
+  "modality": "文本（结构化游戏状态）",
+  "realtime": "在线闭环，逐决策因果；≤1 请求/秒，中位 0.406s",
+  "duplex": "未提及",
+  "flex": "部分（候选集运行时构造，决策类型固定）",
   "one": "We present JEV-Star, a StarCraft II controller that defeats the strongest non-cheating built-in AI, Lv7, by combining fast JEV action selection with p",
   "abstract": "We present JEV-Star, a StarCraft II controller that defeats the strongest non-cheating built-in AI, Lv7, by combining fast JEV action selection with persistent GPT-6 planning. The combined system wins four full games at Lv5--Lv7, including two Lv7 victories with different seeds, while retaining a median JEV response time of 0.422 seconds. Mean estimated model cost across these games is USD~3.71 per game: USD~0.15 for JEV and USD~3.56 for GPT-6. We compare this system with an initial JEV-only controller in full-game macro control and multi-unit micromanagement. The standalone controller reaches a 20-minute limit against Lv2 without expanding. Across 35 battle maps with three episodes per map and controller, the combined system raises mean enemy elimination from 16.50\\% to 37.69\\% and wins from 3 to 7 out of 105. Replay frames and decision logs document resource reservation, persistent economic goals, and stable army objectives in successful full games. The results demonstrate a practical division between inexpensive, subsecond decisions and longer-horizon planning. The comparison evaluates complete systems; concurrent interface improvements mean that planning's contribution is not isolated by a controlled ablation. Code is available at https://github.com/sc2musa/Jev_Star",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Choice；backbone 冻结",
+  "results": "完整对局 4/4 胜 Lv5–Lv7；SMAC-Hard 消灭率 16.50%→37.69%",
+  "evidence": {
+   "modality": "p.4 控制器作用于结构化观测而非图像",
+   "realtime": "p.3 异步实时对局，请求限速 1/s；p.12 中位延迟 0.406s",
+   "flex": "p.2 适配器在决策时构造观测与候选集",
+   "readout": "p.4 不微调 JEV 与 GPT-6"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ]
  },
  {
   "arxiv": "2609.36965",
@@ -44,38 +86,94 @@
   "title": "Chinese-Jev: Bringing System One Model to Chinese-Language Tasks",
   "year": 2026,
   "modality": "文本",
-  "realtime": "流式/在线",
-  "duplex": "否",
-  "flex": "运行时声明",
+  "realtime": "离线（双向 mmBERT 编码，仅低延迟 15ms）",
+  "duplex": "未提及",
+  "flex": "是（choice/noul/score 运行时指定）",
   "one": "System One models such as Jev offer an efficient alternative to generative language models for tasks that require decisions rather than open-ended res",
   "abstract": "System One models such as Jev offer an efficient alternative to generative language models for tasks that require decisions rather than open-ended responses. However, existing Jev models exhibit limited Chinese-language decision accuracy, restricting their utility in both general and specialized settings. In this paper, we introduce Chinese-Jev, a System One model that addresses this gap through a unified data processing and training pipeline. Our data processing protocol converts heterogeneous Chinese-language annotations into probability targets over candidate options, enabling a shared training formulation across domains and question formats. To enable efficient inference, Chinese-Jev adopts a lightweight encoder-only backbone for text encoding and learns to score candidate answers through decision-oriented training. To address the misalignment between the pre-training distribution and downstream Chinese-language scenarios, we first train the model on a general-purpose corpus of 10 million examples, then fine-tune it separately for the medical, legal, and financial domains. To evaluate decision accuracy and calibration in both general and domain-specific Chinese-language settings, we introduce Chinese-Jev Bench (CJ-Bench). After first-stage pre-training, Chinese-Jev exceeds the accuracy of the closed-source Jev model by 1.24% on general-domain tasks while achieving a 20.3x speedup. Subsequent domain-specific fine-tuning yields a 4.0% accuracy improvement over Jev in medicine and achieves 92% of Jev's average accuracy across specialized domains, with a 17x speedup and an average latency of only 15 ms per example. We further demonstrate on-device deployment of an INT8-quantized model on mobile devices, achieving an inference latency of approximately 1.0 second per decision. The project is available at https://gulucaptain.github.io/Chinese-Jev/.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Score；backbone 微调",
+  "results": "CJ-Bench 通用子集 69.20%，15 ms/决策",
+  "evidence": {
+   "modality": "p.6 双向 mmBERT 联合编码输入与候选",
+   "realtime": "p.6 双向编码器；p.1 平均 15 ms/条",
+   "flex": "p.4 决策由 (x,u,t,C) 四元组定义",
+   "readout": "p.6 共享 MLP 对候选打分 + softmax"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
  },
  {
   "arxiv": "2609.33538",
   "name": "Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring",
   "title": "Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring",
   "year": 2026,
-  "modality": "音频+文本",
-  "realtime": "流式/在线",
-  "duplex": "否",
-  "flex": "运行时声明",
+  "modality": "文本（上游解码器给出 100-best 候选句）",
+  "realtime": "离线（整句候选列表一次性打分，262ms 延迟但无流式）",
+  "duplex": "未提及",
+  "flex": "部分（候选列表运行时构造，类型固定 choice）",
   "one": "A speech neuroprosthesis decodes attempted speech from brain activity and ends by rescoring the decoder's candidate sentences with a language model of",
   "abstract": "A speech neuroprosthesis decodes attempted speech from brain activity and ends by rescoring the decoder's candidate sentences with a language model of several billion parameters, the only component that needs a GPU. Replacing that model with a cheaper one is hard: general language models asked to pick one sentence from a list answer from where a label sits in the list rather than from the sentence itself. We pose rescoring as a single typed decision, one call that returns a probability for every candidate, served by Jev, a hosted model trained for calibrated decisions, and combine it with the decoder's own score. On 978 held-out sentences from a participant with ALS, where the published decoder alone reaches 8.1% word error, Jev reaches 7.5% against 7.8% for both OPT-6.7b and Qwen2.5-7B; with the decoder's weight re-tuned, 6.9% against 7.2% and 7.4%. Jev is ahead in all four comparisons and at most 0.2 points behind at the 95% bound. It costs 0.07 USD per thousand sentences and needs no GPU; a dedicated GPU running a 7B model is cheaper per sentence only above 43% utilisation, far beyond what one user generates. End-to-end latency over the internet is 262 ms, of which 62 ms is spent at the provider, the same order as a 7B model on a local GPU (27 ms) but not faster.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Choice；backbone 冻结",
+  "results": "T15 词错率 7.46%，优于 OPT-6.7b 7.80% / Qwen2.5-7B 7.75%",
+  "evidence": {
+   "modality": "p.3 Kaldi 解码器产出 100-best 列表后再打分",
+   "realtime": "p.3 一次性接收整个候选列表；p.1 端到端 262ms",
+   "readout": "p.3 所有 arm 均未微调"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
  },
  {
   "arxiv": "2610.11316",
   "name": "MetaEncoder",
   "title": "MetaEncoder: Exploring the Limit of Bi-Encoders for Multimodal System One Decision Making with Natural Language Interface",
   "year": 2026,
-  "modality": "视频+图像+文本",
-  "realtime": "流式/在线",
-  "duplex": "否",
-  "flex": "运行时声明",
+  "modality": "文本 + 图像 + 视频",
+  "realtime": "离线（双塔编码 + 打分，候选嵌入可预计算；只有近常数延迟曲线，无帧率/分块机制）",
+  "duplex": "未提及",
+  "flex": "是（候选集 C 运行时由 prompt 指定，闭集与开集检索共用同一模型）",
   "one": "System One models prioritize fast, low-latency decision-making and calibrated probability distributions over token generation.",
   "abstract": "System One models prioritize fast, low-latency decision-making and calibrated probability distributions over token generation. While prevailing systems rely on structured schemas and typed outputs, candidate-scoring trade-offs remain poorly understood. We systematically investigate the scaling dynamics, accuracy, and inference efficiency of three scoring architectures adapted from a pre-trained decoder: bi-encoders, cross-encoders, and constrained decoders. Experiments show clear performance scaling with model size across all three architectures. Cross-encoders consistently achieve the highest accuracy across model sizes, while bi-encoders and constrained decoders perform similarly as training tokens scale. Efficiency-wise, bi-encoders maintain near-constant inference latency as candidate pools grow because candidate embeddings can be cached offline, whereas cross-encoder and constrained-decoder costs scale quadratically with candidate size. This efficiency advantage makes bi-encoders uniquely suited to bridge small closed-set decisions and massive open-set retrieval. For closed-set tasks, including all candidate options in the request prompt is critical for bi-encoder competitiveness. Guided by these insights, we introduce MetaEncoder, a multimodal encoder fine-tuned from a Muse-Glimmer decoder via unidirectional contrastive learning to match requests and candidates. We present packed contrastive training to maximize efficiency for dynamically allocated negative candidates, enabling memory-efficient full fine-tuning of a 30B decoder into an encoder. Evaluated across 12 benchmark suites spanning closed-set decision-making, multimodal understanding, and open-set retrieval, MetaEncoder outperforms state-of-the-art multimodal embedding baselines on decision tasks and MMEB-v3 image/video retrieval, while scaling to open candidate spaces far too large for current decision models.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Score（last-token 表示余弦相似度 + softmax）；backbone 全参数微调（v0 为 LoRA）",
+  "results": "MMMU-Pro 0.671 vs Jev-Omni 0.552；14 个基准中 11 个最高",
+  "evidence": {
+   "modality": "p.6 §4.2 同一 backbone 编码请求与候选，图像/视频走原生 vision tower",
+   "realtime": "p.5 双塔随候选池大小保持近常数延迟（对比交叉编码器二次增长）",
+   "flex": "p.6 §4.1 闭集决策与开集检索由 prompt 设计统一",
+   "readout": "p.6 §4.2 余弦相似度 + 温度 softmax；p.8 §5.2 v1 全参数微调"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
  },
  {
   "arxiv": "2610.03387",
@@ -95,26 +193,60 @@
   "name": "EditJev",
   "title": "EditJev: System One Routing for Image Editing Models",
   "year": 2026,
-  "modality": "图像",
-  "realtime": "流式/在线",
-  "duplex": "否",
-  "flex": "运行时声明",
+  "modality": "图像 + 文本（源图 + 编辑指令）",
+  "realtime": "离线（每条请求单次前向路由，94 ms；无流式/增量）",
+  "duplex": "未提及",
+  "flex": "是（推理时给定候选编辑模型列表，β 可免训练调整）",
   "one": "Instruction-based image editing models exhibit pronounced sample-specific performance variation: different models can produce substantially different ",
   "abstract": "Instruction-based image editing models exhibit pronounced sample-specific performance variation: different models can produce substantially different results for the same source image and editing instruction, and the best-performing model often varies across requests. These models also differ substantially in inference latency, making fixed-model deployment inefficient. We therefore study image editing model routing, which dynamically selects an editor from a candidate pool given an input image and editing instruction. We introduce EditJev, a System One routing model that directly predicts sample-level preference scores over candidate image editing models in a single forward pass. A lightweight preference head on a vision-language backbone produces a fixed-dimensional score vector without autoregressive model-name generation or response parsing. To train EditJev, we construct pairwise preferences from offline candidate outputs and optimize a pairwise ranking objective to learn relative model suitability. At inference time, EditJev combines the predicted preference scores with model-level speed scores to balance editing quality and generation latency. Experiments on ImgEdit and GEdit-En show that EditJev improves aggregate quality over the strongest fixed editor, from 4.540 to 4.592 and from 8.194 to 8.255, respectively, while reducing estimated end-to-end latency by 60.8% and 31.7%. These results demonstrate the effectiveness of direct, structured model routing for efficient image editing.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Score（偏好分向量 argmax）；backbone 冻结，仅 LoRA + 线性头",
+  "results": "ImgEdit Overall 4.592（基线 Qwen-Image-Edit 4.540），端到端延迟降 60.8%",
+  "evidence": {
+   "modality": "p.3 源图 X + 编辑指令 C",
+   "realtime": "p.2 单次前向产出固定维偏好分，路由 94 ms",
+   "flex": "p.4 候选模型列表 M=(M1..MK) 运行时给定",
+   "readout": "p.5 冻结预训练参数，只优化 LoRA 与线性偏好头"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
  },
  {
   "arxiv": "2610.40752",
   "name": "PathoJev",
   "title": "PathoJev: Efficient Pathology Decisions from Shared Visual Context",
   "year": 2026,
-  "modality": "图像",
-  "realtime": "流式/在线",
-  "duplex": "否",
-  "flex": "固定",
+  "modality": "图像 + 文本（WSI/ROI 病理图 + 问题与选项）",
+  "realtime": "离线（整张切片编码一次，多问题批处理，0.039 s/问）",
+  "duplex": "未提及",
+  "flex": "是（同一图像可运行时给 N 个问题，每题带输出类型与有序选项集）",
   "one": "Pathology workflows require multiple visual judgments about the same slide, from identifying tumor type to assessing grade and invasion.",
   "abstract": "Pathology workflows require multiple visual judgments about the same slide, from identifying tumor type to assessing grade and invasion. Generating and parsing a separate textual response for each structured question adds latency between visual evidence and usable decisions. Building on the System One paradigm, we introduce PathoJev, a pathology model that directly predicts answer probabilities for whole-slide and region-level assessment. PathoJev encodes each slide once and evaluates independent question suffixes in batches over the shared visual context. Reusing the hybrid backbone's recurrent states further limits the computation that grows with slide-context length for each additional question. Across three whole-slide benchmarks, the 9B and 27B models achieve mean accuracies of 77.2% and 78.1%, exceeding SlideChat by 5.4 and 6.3 percentage points. Both scales also maintain competitive accuracy on five ROI benchmarks. On WSI-Bench, the 9B model runs 9.1x faster than SlideChat. Shared context accelerates eight-question workloads by 6.9x and 5.9x over separate prefix encoding, rising to 11.2x and 8.9x for 64 questions. These results provide a reusable probabilistic interface for combining multiple visual judgments in whole-slide and local tissue assessment. Code: https://github.com/ChyaZhang/PathoJev.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Choice（typed decision head 取 argmax）；backbone 冻结，仅 LoRA + 预测头",
+  "results": "三全切片基准平均 77.2%（9B）/78.1%（27B），比 SlideChat 快 9.1×",
+  "evidence": {
+   "modality": "p.3 病理图 X 上 N 个问题",
+   "realtime": "p.4 各行可批处理，问题从共享前缀独立分支",
+   "flex": "p.3 每题指定输出类型 ti 与有序答案集 Oi",
+   "readout": "p.5 语言主干与视觉编码器两阶段均冻结"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
  },
  {
   "arxiv": "2609.24965",
@@ -122,12 +254,28 @@
   "title": "Jev for Scientific Decisions: Evaluating Semantic Choices and Their Consequences",
   "year": 2026,
   "modality": "文本",
-  "realtime": "流式/在线",
-  "duplex": "否",
-  "flex": "运行时声明",
+  "realtime": "离线（同步 API 逐请求作答，中位 0.442 s，无流式/增量）",
+  "duplex": "未提及",
+  "flex": "是（每请求给定一个 Choice 及固定候选列表）",
   "one": "Scientific workflows often require choosing among known relations before a deterministic calculation can proceed.",
   "abstract": "Scientific workflows often require choosing among known relations before a deterministic calculation can proceed. Whether observations share a culture, treatment or reference standard can change the scientific meaning of the resulting count or comparison. Once the evidence is prepared and the calculation is written as code, this decision reduces to selecting one of the listed candidates. We evaluate Jev on this step, using a harness that follows its documented guidance. The study compares twelve model configurations on ten scientific cases built from published sources. Each case contains two Choices, which are questions with listed candidates. Each case is repeated five times per configuration. We measure selections, downstream outputs and final labels separately. Jev tied with five other configurations at complete semantic correctness and achieved the lowest median latency and mean cost. On one Choice, whether samples came from one culture, three comparison configurations made seven wrong selections that changed downstream counts while preserving the correct final label. These results support using Jev to select relations when the evidence and candidates are prepared in advance. They also show that evaluating it requires checking the selections and downstream outputs that a workflow will reuse.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Choice；未微调（TypeSafe Jev API 黑盒，不生成文本）",
+  "results": "50 个请求全部正确，中位延迟 0.442 s",
+  "evidence": {
+   "modality": "p.2 十二个配置接收相同证据段落、记录、问题与候选",
+   "realtime": "p.3 p95 0.442 s，从发请求到收到完整响应计时",
+   "flex": "p.1 决策归结为一个带固定候选列表的 Choice",
+   "readout": "p.2 走 Choice 题类型；不报 reasoning tokens"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
  },
  {
   "arxiv": "2609.33209",
@@ -147,13 +295,35 @@
   "name": "Intern-Decision",
   "title": "Intern-Decision: Efficient Multimodal Decision Making with Autoregressive Masked Language Modeling",
   "year": 2026,
-  "modality": "图像+文本",
-  "realtime": "流式/在线",
-  "duplex": "否",
-  "flex": "运行时声明",
+  "modality": "文本 + 可选图像",
+  "realtime": "离线（完整请求一次前向读出全部字段；论文明确 44ms 文本时延不代表视觉控制帧率）",
+  "duplex": "未提及",
+  "flex": "是（运行时给 state + 有序问题 + 每字段候选集；choice/score/noul，最多 16 字段 62 候选）",
   "one": "Interactive agents repeatedly choose among a finite set of actions, labels, or ordinal outcomes.",
   "abstract": "Interactive agents repeatedly choose among a finite set of actions, labels, or ordinal outcomes. Generating a free-form response for each choice adds latency and complicates the interface between a model and its environment. We present Intern-Decision, a family of 0.8B, 2B, and 4B multimodal decision models that return structured choices and candidate probabilities from text and optional images. Our autoregressive masked language modeling objective places one decision placeholder per field in a complete assistant JSON skeleton. Ground-truth symbols appear only in supervision, while all fields are evaluated in a single causal forward pass using the backbone's native language-model head. The 4B model achieves a 90.02% unweighted average accuracy across seven evaluation suites, compared with 88.74% for Jev v1.13.0. For a fixed 289-token request with three fields on one RTX 4090, mean latency is 44.16 ms for the 4B model and approximately 33--34 ms for the smaller models. On a separate 96-case known-distribution pilot, temperature scaling reduces expected multiclass Brier from 0.628 to 0.550 and expected calibration error from 0.213 to 0.089. A confidence-based handoff study on 111 public Jevbench-Hard items improves accuracy from 82/111 (73.87%) to 97/111 (87.39%) by routing 42 items to Atria-Dawn-Preview. We also describe qualitative game, visual interface, and browser demonstrations. These results support compact decision models as a practical component of larger agent systems.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Choice（只对合法候选 logits 归一化）；LM backbone 微调，vision tower 与 projector 冻结",
+  "results": "七套件未加权平均 90.02%（Jev 88.74%）；4B 单 4090 均值 44.16 ms",
+  "evidence": {
+   "modality": "p.3 §3.1 请求 x=(s,I,Q)，I 为可选有序图像",
+   "realtime": "p.9 §5.3 所有字段一次前向回答；p.11 §6.2 文本时延不构成视觉控制帧率",
+   "flex": "p.3 §3.1 每问带字段标识、指令、有序候选集",
+   "readout": "p.3 §3.2 原生 LM head；p.4 §3.4 仅合法候选归一化"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
  },
  {
   "arxiv": "2610.00437",
@@ -187,25 +357,64 @@
   "title": "Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents",
   "year": 2026,
   "modality": "文本",
-  "realtime": "流式/在线",
-  "duplex": "否",
-  "flex": "运行时声明",
+  "realtime": "离线（长时程记忆检索，0.93 s/查询）",
+  "duplex": "未提及",
+  "flex": "是（noul/score/choice，运行时声明）",
   "one": "Agentic memory is becoming essential for long-horizon AI agents, yet many existing systems rely on autoregressive LLMs to control how memories are org",
   "abstract": "Agentic memory is becoming essential for long-horizon AI agents, yet many existing systems rely on autoregressive LLMs to control how memories are organized, retrieved, and used, placing expensive generation on the critical path of memory operations. We introduce \\textbf{\\method}, a new agentic memory architecture inspired by System-One/System-Two cognition. System One captures fast, lightweight decision-making, whereas System Two performs slower, deliberative reasoning. Jev-Mem brings this division of labor to agentic memory through a dedicated System-One control plane, a structured multi-relational memory plane, and a System-Two reasoning plane. The System-One controller governs memory typing and relational organization during construction, and dynamically performs query routing, retrieval-budget allocation, graph traversal, candidate scoring, and adaptive stopping during retrieval. System Two is invoked only for complex reasoning and answer synthesis. This design improves both memory effectiveness and system efficiency: on LoCoMo Jev-Mem achieves an overall LLM-as-a-Judge score of 0.777, an 11.0\\% relative improvement over the strongest baseline, while reducing memory construction time to 158\\,s, a 6.6$\\times$ speedup over the fastest competing memory system, and lowering average query latency to 0.93\\,s, a 36.7\\% reduction.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Score/Choice；typed 概率决策",
+  "results": "LoCoMo 0.777（最强基线 0.700），建库 158 s",
+  "evidence": {
+   "modality": "p.8 LoCoMo 多会话对话",
+   "realtime": "p.9 平均 0.93 s/查询，建库 158 s",
+   "flex": "p.4 控制器输出独立命题概率或互斥选项分布",
+   "readout": "p.6 Jev 以 typed probabilistic decisions 方式调用，无自回归生成"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
  },
  {
   "arxiv": "2609.24395",
   "name": "JEVQA - Video Quality from Metadata, Bitstream, and Pixel Features wit",
   "title": "JEVQA - Video Quality from Metadata, Bitstream, and Pixel Features with a General-Purpose Decision Model",
   "year": 2026,
-  "modality": "视频+图像",
-  "realtime": "离线",
-  "duplex": "否",
-  "flex": "固定",
+  "modality": "文本（JSON 状态：编码元数据/码流统计/解码帧数值，不消费像素）",
+  "realtime": "离线（按 PVS 批量打分，1,936 个 PVS 用 39 s）",
+  "duplex": "未提及",
+  "flex": "是（输出标尺在提示中给定，如 10 个 VMAF 分箱）",
   "one": "Instrumental quality models for video quality prediction are usually trained for a fixed set of codecs or other input features, and every new input va",
   "abstract": "Instrumental quality models for video quality prediction are usually trained for a fixed set of codecs or other input features, and every new input variable requires retraining. Novel, general-purpose decision models can answer questions without task-specific training, but it is unclear whether they can judge video quality. We evaluate Jev, a commercial ``System One'' model that returns probability distributions over a provided answer scale, as a zero-shot video quality model. We call the resulting method JEVQA. In a first study on 1,936 AV1, H.264, HEVC, and VP9 encodes of 22 sources, scored against VMAF as ground truth, using encoding metadata only, JEVQA reached a Pearson correlation of 0.737, on par with the standardized ITU-T P.1204.1 model (0.733). Giving the model bitstream data raised the accuracy to 0.797, and combined pixel-based and bitstream features raised it to 0.824. A pixel-only variant failed in our tests. In a second study, using H.264, HEVC, and VP9 encodes in the AVT-VQDB-UHD-1 database, the metadata-only model reached a correlation of 0.879 with MOS, close to P.1204.1 (0.898). Bitstream statistics did not help there. Our results show that trained models on the same features remain clearly ahead in both studies, but that zero-shot classifiers are promising.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Score（有序标尺概率分布取期望）；未微调（商业 API）",
+  "results": "对 VMAF：PLCC 0.824 / SROCC 0.840（AOM CTC，1,936 PVs）",
+  "evidence": {
+   "modality": "p.4 像素层只有解码帧的数值测量，无编解码器/码率/QP",
+   "realtime": "p.7 全部 1,936 PVS 的 Mode 0 跑完 39 s",
+   "flex": "p.4 十个 VMAF 分箱作为输出标尺，无需任务特定训练",
+   "readout": "p.4 使用 score 题类型；未训练也未微调，只构造输入"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
  },
  {
   "arxiv": "2610.00831",
@@ -225,26 +434,60 @@
   "name": "Jev-Guard",
   "title": "Jev-Guard: Fast Routing and Auditing Agent Actions over Editable Policy Trees",
   "year": 2026,
-  "modality": "文本",
-  "realtime": "流式/在线",
-  "duplex": "否",
-  "flex": "固定",
+  "modality": "文本（序列化 agent 动作/工具参数/审计上下文）",
+  "realtime": "离线（逐动作单次分类，均值 58 ms，全流程 240 ms）",
+  "duplex": "未提及",
+  "flex": "是（策略树与候选标签可运行时增删，无需重训）",
   "one": "Agent harnesses require a low-latency guardrail model together with customizable audit policies.",
   "abstract": "Agent harnesses require a low-latency guardrail model together with customizable audit policies. However, deploying an auto-regressive guardrail model remains challenging: such models incur high inference latency and are often poorly aligned with customized policies. To address these problems, we present Jev-Guard, a unified model for safety classification and policy routing. We further construct a policy tree over which Jev-Guard performs routing, spanning diverse domains including content moderation, cybersecurity, privacy, and legal compliance. Specifically, Jev-Guard first navigates the policy tree to select the applicable audit policy given the caller's audit context, and then performs safety classification conditioned on the retrieved policies. On 7,033 evaluation cases, Jev-Guard achieves 93.72\\% safety accuracy, a mean latency of 58ms, and 93.10\\% hierarchical routing accuracy. The full routing-and-classification pipeline averages 240ms. Furthermore, we integrate Jev-Guard into the Hermes harness framework. Across agent trajectories, its separate permission gate cuts mean review time per task from 4.80s for an SFT-LLM judge to 1.33s, with no policy violations are observed for either guard.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Choice（候选 softmax 取最大）+ 安全二分类头；backbone 非冻结（Qwen3.5-2B + rank-8 LoRA）",
+  "results": "7,033 例安全准确率 93.72%，路由准确率 93.10%，58 ms",
+  "evidence": {
+   "modality": "p.3 序列化策略-证据输入 q 的最后未掩码隐状态",
+   "realtime": "p.4 每个树层级一次前向 + 一次复核",
+   "flex": "p.1 运维可查看修改策略树而无需重训",
+   "readout": "p.5 训练 rank-8 LoRA 与预测头"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
  },
  {
   "arxiv": "2609.29283",
   "name": "From Text Decisions to Pixels",
   "title": "From Text Decisions to Pixels: An Study of Jev-Style Visual Choice Model",
   "year": 2026,
-  "modality": "图像",
-  "realtime": "离线",
-  "duplex": "否",
-  "flex": "运行时声明",
+  "modality": "图像 + 文本（RGB 图 + 指令 + 候选标签）",
+  "realtime": "离线（每请求一次 image+question+schema→choice，无流式）",
+  "duplex": "未提及",
+  "flex": "是（caller 运行时提供候选决策空间，返回标识与条件分数）",
   "one": "Visual software often needs a decision over supplied alternatives rather than a generated explanation.",
   "abstract": "Visual software often needs a decision over supplied alternatives rather than a generated explanation. We present PixelJev, a native-image decision interface that maps an image, a task instruction, and a runtime candidate set to a structured choice and candidate-conditioned probabilities using small open multimodal models. Its initial realization unifies recognition and multiplechoice visual question answering through an existing language-model readout, with separately evaluated options for frozen inference, language-side adaptation, and held-out calibration. Across seven benchmark evaluations, 64-shot source adaptation raises Pets accuracy from 60.13% to 92.40% across optimization seeds and transfers to natural resampling, new texture labels, and A-OKVQA without target fitting, while frozen inference already supports both VQA tasks. A matched prompt-only follow-up on Pets and ScienceQA attributes the large Pets gain to adaptation and identifies a narrower output validity benefit of candidate readout in adapted VQA. Specialist DINOv2 probes remain stronger on source recognition, frozen 4B is stronger than adapted 2B on DTD and ScienceQA, and accuracy gains do not ensure calibrated target probabilities. These findings establish a working starting point for general-purpose visual decision models and identify the remaining requirements: schema robustness, cross-family transfer, and reliable use of visual evidence.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Choice（候选条件概率 argmax）；backbone 冻结，仅训 LoRA 注意力投影",
+  "results": "Oxford-IIIT Pets 64-shot 适配 92.40±0.26%（冻结 2B 为 60.13%）",
+  "evidence": {
+   "modality": "p.3 请求 = RGB 图 x + 指令 q + 有序候选 schema C",
+   "realtime": "p.6 普通生成耗时是直接请求的 1.32–1.44 倍",
+   "flex": "p.1 caller 在运行时提供决策空间",
+   "readout": "p.3 仅更新语言注意力投影，其余参数冻结"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
  },
  {
   "arxiv": "2609.30243",
@@ -624,13 +867,32 @@
   "name": "Beyond CLIP",
   "title": "Beyond CLIP: Calibrated (Few-Shot) Defect Detection With System One Decision Models",
   "year": 2026,
-  "modality": "图像+文本",
-  "realtime": "离线",
-  "duplex": "否",
-  "flex": "运行时声明",
+  "modality": "图像 + 文本（检测图 + 用户给的类别描述）",
+  "realtime": "离线（逐图质检批处理，单图中位 175–290 ms）",
+  "duplex": "未提及",
+  "flex": "是（每次推理用 Choice 问题 + 类别描述 + k 张参考图定义任务，不重训）",
   "one": "Cameras and vision sensors are widely used for product and process inspection in manufacturing environments.",
   "abstract": "Cameras and vision sensors are widely used for product and process inspection in manufacturing environments. Traditionally, this process required thousands of images of both nominal and defective products to train such models. Recent research shows that vision transformer (ViT) models, such as CLIP, can reduce this requirement to 50-100 images per nominal and defective class. However, collecting even 50 defective images can be difficult in high-yield or low-volume manufacturing processes. In this paper, we examine the utility of two recently proposed structured decision models (Jev and Clef-Flash) in applications using as few as k=2 reference images per class at inference. In the process, we provide three main contributions: (a) a framework for k-shot learning of these models for image classification/inspection applications; (b) an agentic approach for automatically refining the text descriptions that guide image classification in these decision models; and (c) an approach to calibrate the resulting defect probabilities to improve their reliability for inspection decisions. We test these contributions in five manufacturing case studies. Using two reference images per class, both Jev and Clef-Flash outperform CLIP's test accuracies with the same references (0.75-1.00 [Jev] and 0.71-0.99 [Clef-Flash] vs 0.67-0.84 [CLIP]). Furthermore, we show that our agentic refinement of text descriptions significantly improves accuracy across 6 of 8 model-application combinations, and our calibration approach reduces the Brier score in 13 of the 15 model-application configurations. To support the reproducibility of our work, we provide our replication code and have created the R \"decisions\" package for evaluating additional models. We also provide a publicly available web app that allows practitioners to inspect their own images with no code.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Choice（nominal/defective 二分类）；backbone 冻结",
+  "results": "k=2 参考图下五个质检案例准确率 0.750–1.000",
+  "evidence": {
+   "modality": "p.2 输入图像 + 用户文本描述，对用户给定选项赋概率",
+   "realtime": "p.8 中位推理 175–290 ms（CLIP 10–13 ms），无流式机制",
+   "flex": "p.2 用 Choice 问题 + 类别描述 + 少量样本图定义任务",
+   "readout": "p.3 不重训决策模型，参数保持不变"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
  },
  {
   "arxiv": "2610.06625",
@@ -1041,13 +1303,33 @@
   "name": "Jev with Foresight",
   "title": "Jev with Foresight: Safe Language-Guided Autonomous Driving via a Language World Model",
   "year": 2026,
-  "modality": "图像+文本",
-  "realtime": "离线",
-  "duplex": "否",
-  "flex": "运行时声明",
+  "modality": "文本（场景状态以文本描述输入，乘客指令为文本）",
+  "realtime": "在线闭环（每 0.5 s 一次决策，因果滚动重规划；单次调用约 0.13 s）",
+  "duplex": "是（命令级 barge-in：行驶中乘客可随时说话，新话语替换当前指令）",
+  "flex": "是（每步在给定候选动作集 A_t 上作答）",
   "one": "Large language models understand passengers' driving commands, but as driving agents they reason in generated text for seconds and must infer each act",
   "abstract": "Large language models understand passengers' driving commands, but as driving agents they reason in generated text for seconds and must infer each action's consequences implicitly from the scene. We present Jev-AD, which pairs Jev, a typed decision model that answers predefined questions with probabilities, not generated text, with a language world model that predicts for every candidate action how nearby vehicles move over the next two seconds. Code turns these predictions into foreseen consequences, which Jev compares instead of inferring them from coordinates. In simulated highway merging (500 car-episodes), this foresight lowers the same decision model's collision rate from 26.0% to 2.4% at 0.25 seconds per decision, and Jev-AD achieves the passenger's intent in 93% of free-form command trials. In 500 replayed real-world NGSIM episodes, foresight lowers the collision rate from 48.2% to 2.8%, and the world model, learned from this traffic, foresees 93% of dangerous actions. Project page: https://ys-qu.github.io/jev-ad-website.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Choice（驾驶动作）+ Yes/No + Score；未微调（jev-1.3.0 HTTP API，黑盒）",
+  "results": "KoMA 汇入场景碰撞率 26.0%→2.4%；真实车流回放 48.2%→2.8%",
+  "evidence": {
+   "modality": "p.3 语言世界模型：把场景当文本读入",
+   "realtime": "p.3 单次调用约 0.13 s，在 0.5 s 决策周期内",
+   "duplex": "p.3 所有 AV 同时决策，乘客可随时说话；p.4 新话语替换当前指令",
+   "flex": "p.3 每 0.5 s 从 A_t ⊆ {LEFT,IDLE,RIGHT,FASTER,SLOWER} 选一个",
+   "readout": "p.3 一次调用问四个问题；p.5 走 jev-1.3.0 HTTP API"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
  },
  {
   "arxiv": "2610.18272",
@@ -1175,13 +1457,40 @@
   "name": "Counting the Uncounted",
   "title": "Counting the Uncounted: Population-Level Surveillance of Documented Pregnancy and Fetal Harm in Police Crash Narratives with a System One Model (Jev)",
   "year": 2026,
-  "modality": "图像+文本",
-  "realtime": "离线",
-  "duplex": "否",
-  "flex": "固定",
+  "modality": "文本（警方车祸叙述）",
+  "realtime": "离线（全州 5,018,079 条批量筛查，未报延迟）",
+  "duplex": "未提及",
+  "flex": "是（分析者定义的八问 schema 作提示，模型不训练）",
   "one": "Motor-vehicle crashes are a leading cause of traumatic fetal death in the United States, yet no crash database records pregnancy.",
   "abstract": "Motor-vehicle crashes are a leading cause of traumatic fetal death in the United States, yet no crash database records pregnancy. Existing estimates come from national investigation samples with wide intervals, trauma registries seeing only the injured, or record linkage in a few states. Police narratives record pregnancy whenever it matters at the scene, and no study has read them at population scale. We read every police crash narrative in Texas from 2017 through 2025, 5,018,079 in total. A regular-expression screen flags 6,840 candidates, which Jev, a calibrated System One decision model, reads under an eight-question schema, returning probabilities and no text. It confirms 5,333 as documenting a pregnant person involved in the crash, with role, stage and post-crash condition. The same model reads 499,306 of the remainder under the presence question, to estimate what the screen missed. Blind human adjudication of a probability-stratified sample gives weighted sensitivity 0.999 and specificity 1.000, from which the Rogan-Gladen estimator and a bootstrap give 5,467 crashes with a documented pregnancy, with a 95% interval of 5,306 to 5,577, including 58 crashes documenting fetal harm. Person-level records give a rate of 1.13 to 1.45 per 1,000 female drivers aged 15 to 49. Measured against a live-birth expectation from vital statistics, narratives document 2.56% to 3.09% of expected pregnant drivers, and documented-case status is most strongly associated with the driver's own recorded injury, at an odds ratio of 21.7.",
-  "auto": true
+  "auto": false,
+  "source": "pdf",
+  "readout": "Noul 为主 + Choice + Score；未微调（jev-1.13.0 商业 API）",
+  "results": "加权敏感度 0.999 / 特异度 1.000；识别 5,467 起孕妇车祸",
+  "evidence": {
+   "modality": "p.2 读取德州九年全部警方叙述",
+   "realtime": "p.9 Stage B 把 6,840 条命中送 Jev 走八问 schema；无延迟报告",
+   "flex": "p.2 模型不生成文本，答案空间在读取前固定",
+   "readout": "p.27 八问三类：noul/choice/score；p.25 模型封闭且锁版本"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   7,
+   8,
+   9,
+   10,
+   18,
+   19,
+   20,
+   21,
+   25,
+   26,
+   27,
+   28
+  ]
  },
  {
   "arxiv": "2610.20927",

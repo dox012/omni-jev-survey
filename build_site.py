@@ -21,7 +21,7 @@ benches = json.load(open(os.path.join(ROOT, "benchmarks.json"), encoding="utf-8"
 #       results, code, paper, notes
 KEY = [
     dict(slug="audiojev", name="AudioJev", year=2026, org="Zhejiang University",
-         modality="音频", realtime="整段", duplex="否", flex="运行时声明选项",
+         modality="音频 + 文本", realtime="离线（62.4 ms/请求，无流式）", duplex="否", flex="运行时声明选项", src="pdf",
          one="波形 + 问题 + 候选答案 → 一次前向输出候选分布",
          how=["把音频波形直接接到候选打分，不经过转写文本",
               "三种原语：Choice（选择）/ Score（打分）/ Noul（二元判断）",
@@ -30,35 +30,35 @@ KEY = [
          results="MMAU 68.88% / MMAR 55.33%；换序 SKL 相对单视图基线降 43.8% / 60.5%",
          paper="https://arxiv.org/abs/2610.01293v1",
          code="https://github.com/SihanLv/AudioJev-Inference",
-         take="首次把「选项顺序敏感性」当成一等公民来解决；对需要稳定概率的下游（阈值/门控）很关键"),
+         take="首次把「选项顺序敏感性」当成一等公民来解决。p.9 明确：打断成本与等待阈值由部署方设定，不由分类器决定——所以它不是全双工组件，是全双工的**可用零件**"),
 
     dict(slug="qwen-audio-jev", name="Qwen-Audio-Jev", year=2026, org="Alibaba Token Foundry",
-         modality="音频", realtime="**支持流式**", duplex="否", flex="CHOICE/NOUL/SCORE 三原语",
+         modality="音频 + 文本", realtime="流式（**仅 Tiny**：160 ms 决策网格；回放模拟，未测真实延迟）", duplex="未提及", flex="CHOICE/NOUL/SCORE 三原语", src="pdf",
          one="给预训练音频大模型加一个专用决策头，输出类型化读出",
          how=["两个版本：Qwen-Audio-3.1-Jev（精度）、Qwen-Audio-3.1-Jev-Tiny（省算力）",
               "三原语：CHOICE（选择）、NOUL（二元）、SCORE（数值打分）",
               "给定「问题 + 答案规格 + 音频 + 决策 token」→ 直接输出分布/数值",
-              "**Tiny 版支持流式：随着音频到达，连续给出决策读出**"],
+              "**Tiny 版支持流式：每个 160 ms chunk 后接 `<decide_streaming>`**，但论文 p.11 明说流式评测是回放录音模拟，不测真实推理延迟"],
          results="CHOICE 79.23% MMAU / 82.38% MMSU；NOUL 94.20% VoxCeleb1-O；SCORE MAE 0.1110 NISQA",
          paper="https://arxiv.org/abs/2610.21614v3",
          code="https://github.com/QwenAudio/Qwen-Audio-Jev",
-         take="目前最接近「流式 + 类型化决策」的公开方案；但仍是单模态（音频），无视觉"),
+         take="目前唯一经全文确认的「逐 chunk 流式 + 类型化决策」方案；但只有音频、无视觉，且全双工一字未提"),
 
     dict(slug="omni-jev", name="Omni-JEV", year=2026, org="浙江 Merit Interactive",
-         modality="文本 + 双流语音", realtime="片段端点", duplex="部分", flex="固定 5 动作",
+         modality="音频 + 文本（双流语音）", realtime="段端点（collect-first-then-decide，VAD 触发；保留 40 s 历史）", duplex="**是**（显式建模）", flex="固定 5 动作", src="pdf",
          one="文本或双流语音 → 5 个交互动作的概率",
          how=["基于 MiniMind-O（Thinker-Talker）骨干",
-              "输入含 assistant_state（idle/playing/interrupted）——**显式建模助手状态**",
-              "5 动作：respond / continue / listen / interrupt / resume",
-              "训练：双语弱监督 → CE 微调 → **RLCD**（优化概率质量 Brier，而非 argmax）",
-              "决策发生在 VAD 判定的**片段端点**，不是逐帧"],
-         results="音频 84.08% / 文本 96.55% 测试准确率",
+              "输入含 assistant_state（idle/playing/interrupted/unknown）——**显式建模助手状态**",
+              "5 动作：listen / start / continue / stop（打断进行中的回复）/ recover（打断后恢复）",
+              "输入是**角色索引的双流音频**：assistant 轨作为其回复的参考，user 轨提供新的交互证据",
+              "决策是 collect-first-then-decide：语音起始开始收集，VAD 端点触发单次前向"],
+         results="音频 84.08% / 文本 96.55% 测试准确率（自建双语交互语料）",
          paper="https://arxiv.org/abs/2611.13777",
          code="",
-         take="唯一把「助手状态」显式写进输入的 Jev；但只有音频、段端点决策"),
+         take="**目前唯一在正文里显式建模全双工交互的 Jev**（stop/recover + assistant_state）。但推理仍是段端点，p.13 自承延迟、回声、同步都未测"),
 
     dict(slug="videojev", name="VideoJev", year=2026, org="NJU MCG + 京东",
-         modality="视频", realtime="离线", duplex="否", flex="候选区间/选项打分",
+         modality="视频 + 文本", realtime="离线（2 fps 均匀采样，上限 2048 帧）", duplex="未提及", flex="候选区间/选项打分", src="pdf",
          one="视频 → 对候选时间区间或选项直接打分，不做自回归生成",
          how=["基于 Qwen3.5-4B / Qwen3.6-35B-A3B，去掉 LM 输出头换成分数头",
               "视觉编码器**冻结**，只训打分头 + 主干",
@@ -67,26 +67,30 @@ KEY = [
          results="LVBench 73.4%；mIoU +6.7/+10.8；QA 加速 >100×",
          paper="https://arxiv.org/abs/2610.18615v1",
          code="https://github.com/MCG-NJU/VideoJev",
-         take="Cached 模式是「暖缓存 + 按需查询」的已验证实现；但纯视频、离线、2fps"),
+         take="Cached 模式是「暖缓存 + 按需查询」的已验证实现；但纯视频、离线、2 fps，论文自己把流式列为未来工作"),
 
     dict(slug="duplexjev", name="DuplexJev", year=2026, org="adventists-ai",
-         modality="语音（ASR 隐状态）", realtime="批量、无解码", duplex="部分", flex="运行时声明问题",
+         modality="音频（ASR 隐状态）+ 文本", realtime="离线批量（**p.2 原文：we do not evaluate streaming input here**）", duplex="部分（服务端每 tick 批量判定，非同时输入输出）", flex="运行时声明问题", src="pdf",
          one="ASR 编码器隐状态 → 小连接器 → 冻结 LLM → 单 token 读出",
-         how=["冻结 ASR 编码器 + 冻结 LLM，只训连接器",
+         how=["冻结 ASR 编码器 + 冻结 LLM，只训连接器（21.1 M）",
               "每个运行时声明的问题 = 对选项的一次单 token 分布",
-              "连接器两种：last-layer（接近读转写）/ cross-attention（能听到音色、性别、情绪）"],
-         results="8 卡节点上 8 条语音 × 80 个决策 ≈ 0.1 s；口语 QA 90% vs 读转写 91%",
+              "服务端每 160–200 ms 收集所有通话最新音频，**一次批量回答全部判定集**",
+              "turn complete / backchannel / barge-in 只是判定题之一，用来替代独立 VAD/端点器"],
+         results="每 event 十条判定 92 ms（自回归生成 JSON 需 1.57 s，17×）；8 卡上 80 条判定 94–103 ms",
          paper="https://arxiv.org/abs/2610.02638",
          code="https://github.com/adventists-ai/duplexjev",
-         take="证明「冻结 + 小连接器」可行；批量决策成本极低，但需要 ASR 编码器"),
+         take="全双工**友好的架构**（批量单 token 读出、判定集可替换 VAD），但论文明确不评估流式输入；它提供的是零件，不是全双工系统"),
 
     dict(slug="unijev", name="UniJev", year=2026, org="—",
-         modality="文本 + 图像 + 视频", realtime="离线", duplex="否", flex="三模态统一",
+         modality="文本 + 图像 + 视频（**无音频**）", realtime="离线（最多 128 帧带时间戳的缓存采样帧，单次前向）", duplex="未提及", flex="是（题目与候选由 prompt 给定，上限 77 项）", src="pdf",
          one="把「准确率」和「校准」拆开处理的三模态决策模型",
-         how=["统一 text/image/video 三种输入到一个决策接口",
-              "论文标题即主张：Separating Accuracy from Calibration"],
-         results="见原文", paper="https://arxiv.org/abs/2610.25784v1", code="",
-         take="校准与准确率可解耦——对「阈值可调」的场景有直接意义"),
+         how=["统一 text/image/video 三种输入到一个决策接口，共享决策头输出 K 路候选分布",
+              "**CORA**：不靠 RL，直接优化校准——image ECE 0.060→0.030，video ECE 0.077→0.052，准确率不掉",
+              "视频输入是最多 128 帧**预先采样并缓存**的带时间戳帧，整段离线打分",
+              "全文 audio / speech / acoustic 出现 0 次——「三模态」= 文本+图像+视频，不含音频"],
+         results="2B：image acc 83.6%（ECE 0.030）、video acc 74.5%（ECE 0.052）、text acc 71.9%；9B video 77.5%",
+         paper="https://arxiv.org/abs/2610.25784v1", code="",
+         take="校准与准确率可解耦，对「阈值可调」的场景有直接意义。但它是**无音频、无流式、离线**的三模态——不能当作 omni 统一或实时视频的证据"),
 
     dict(slug="metaencoder", name="MetaEncoder", year=2026, org="Meta",
          modality="多模态", realtime="离线", duplex="否", flex="自然语言接口",
@@ -145,6 +149,11 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def md(s):
+    """把 **加粗** 转成 <b>，用于我们自己的标注文本（非用户输入）。"""
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", str(s))
+
+
 def slugify(n):
     s = re.sub(r"[^a-zA-Z0-9]+", "-", n).strip("-").lower()
     return s[:60] or "x"
@@ -152,17 +161,39 @@ def slugify(n):
 
 # 合并自动分类的条目（enrich.py 产出）
 _STORE = os.path.join(ROOT, "key_methods.json")
+_ITEMS = []
 if os.path.isfile(_STORE):
-    for e in json.load(open(_STORE, encoding="utf-8")):
+    _ITEMS = json.load(open(_STORE, encoding="utf-8"))
+    _have = {k["name"].lower() for k in KEY}
+    for e in _ITEMS:
+        verified = e.get("source") == "pdf"
+        ev = e.get("evidence") or {}
+        if verified:
+            ev_line = "；".join(f"{k}: {v}" for k, v in ev.items() if v)
+            take = "全文核对（方法章节）" + (f"。依据：{ev_line}" if ev_line else "")
+            org = "全文核对"
+        else:
+            take = "四维由摘要关键词自动推断，未读正文"
+            org = "自动分类（摘要关键词）"
+        if e["name"].lower() in _have:      # 已手写过的，只同步四维与证据，不重复列表
+            for k in KEY:
+                if k["name"].lower() == e["name"].lower():
+                    k.update(modality=e["modality"], realtime=e["realtime"],
+                             duplex=e["duplex"], flex=e["flex"], take=take,
+                             src=e.get("source", "abstract"))
+                    if e.get("results"):
+                        k["results"] = e["results"]
+            continue
         KEY.append(dict(
             slug=slugify(e["name"]), name=e["name"], year=e.get("year", 2026),
-            org="自动分类（摘要关键词）",
+            org=org,
             modality=e["modality"], realtime=e["realtime"], duplex=e["duplex"], flex=e["flex"],
             one=e.get("one", ""),
             how=[e.get("abstract", "")[:600]],
-            results="见原文",
+            results=e.get("results") or "见原文",
+            readout=e.get("readout", ""),
             paper=f"https://arxiv.org/abs/{e['arxiv']}", code="",
-            take="四维由摘要自动推断，尚未人工核对",
+            take=take, src=e.get("source", "abstract"),
         ))
 
 
@@ -172,6 +203,9 @@ CSS = """
 --accent:#0f6b5c;--soft:#e8f2ef;--warn:#a2551a;--warnbg:#fbeee2;--bad:#a03c3c;--badbg:#f9ebeb;--code:#f3f0ea}
 @media(prefers-color-scheme:dark){:root{--bg:#151413;--panel:#1e1d1b;--ink:#eceae5;--ink2:#b9b4ab;
 --ink3:#8b857c;--line:#332f2b;--accent:#57c1ab;--soft:#1c3330;--warn:#e0a06a;--warnbg:#2f2419;--bad:#e08a8a;--badbg:#2f1d1d;--code:#242220}}
+.bg{display:inline-block;font-size:11px;line-height:1.6;padding:1px 7px;border-radius:999px;
+background:var(--code);color:var(--ink3);vertical-align:middle;font-weight:500}
+.bg.ok{background:var(--soft);color:var(--accent)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 padding:0 max(16px,env(safe-area-inset-left)) 60px max(16px,env(safe-area-inset-right))}
@@ -186,8 +220,7 @@ h3{font-size:16px;margin:24px 0 8px}
 p{margin:10px 0}
 a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
 a:hover{border-bottom-color:var(--accent)}
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0;display:block;overflow-x:auto}
-th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0;display:block;overflow-x:auto}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--ink3);font-weight:600;font-size:12.5px;white-space:nowrap}
 tbody tr:hover{background:var(--soft)}
 code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:12.5px}
@@ -270,18 +303,24 @@ def build_index():
         b.append("</tbody></table>")
 
     # 对比表
-    b.append('<h2 id="table">核心方法对比（已核对原文）</h2>')
+    b.append('<h2 id="table">核心方法对比</h2>')
+    b.append("""<p style="color:var(--ink3);font-size:13px">证据层级：<b>全文核对</b> = 读了 PDF 的方法章节并逐条标注；
+    <b>摘要抽取</b> = 只读了 arXiv 摘要、由关键词自动归类，<b>未读正文</b>。两类不可混用。</p>""")
     b.append("""<table><thead><tr><th>方法</th><th>模态</th><th>实时性</th><th>全双工</th><th>灵活性</th><th>关键结果</th></tr></thead><tbody>""")
     for k in KEY:
+        badge = ('<span class="bg ok">全文</span>' if k.get("src") == "pdf"
+                 else '<span class="bg">摘要</span>')
         b.append(f"""<tr>
-<td><a href="methods/{k['slug']}.html"><b>{esc(k['name'])}</b></a><br><span style="color:var(--ink3);font-size:12px">{esc(k['org'])}</span></td>
-<td>{k['modality']}</td><td>{k['realtime']}</td><td>{k['duplex']}</td><td>{k['flex']}</td>
-<td style="font-size:12.5px">{esc(k['results'])}</td></tr>""")
+<td><a href="methods/{k['slug']}.html"><b>{esc(k['name'])}</b></a> {badge}<br><span style="color:var(--ink3);font-size:12px">{esc(k['org'])}</span></td>
+<td>{md(k['modality'])}</td><td>{md(k['realtime'])}</td><td>{md(k['duplex'])}</td><td>{md(k['flex'])}</td>
+<td style="font-size:12.5px">{md(esc(k['results']))}</td></tr>""")
     b.append("</tbody></table>")
 
     b.append("""<div class="verdict">
-<p><b>一眼看出的格局：</b>音频有流式方案（Qwen-Audio-Jev Tiny）、音频有全双工决策（Omni-JEV）、
-视频有打分（VideoJev）、多模态有统一接口（UniJev）——<b>但没有任何一个同时是「音视频 + 流式 + 闭集打分」</b>。</p>
+<p><b>一眼看出的格局（全文核对后）：</b>音频有逐 chunk 流式（Qwen-Audio-Jev Tiny，160 ms 网格）、
+音频有全双工交互建模（Omni-JEV，双流 + stop/recover）、视频有打分（VideoJev，2 fps 离线）、
+多模态有统一接口（UniJev）。四分卫里没有任何一个同时做到
+<b>「音视频 + 逐帧流式 + 全双工 + 闭集打分」</b>——四个角各自有人，正中间是空的。</p>
 </div>""")
 
     # 全部方法列表
@@ -308,12 +347,28 @@ e.style.display=e.dataset.n.indexOf(v)>=0?'':'none';});}
     b.append("</tbody></table>")
 
     # 问题
-    b.append("""<h2 id="issues">现有方法的问题</h2>
-<p style="color:var(--ink3);font-size:13.5px">以下结论基于本库入库的 114 个方法的四维统计（模态 / 实时性 / 全双工 / 灵活性），四维由摘要自动抽取后人工校正。</p>
+    _n = len(KEY) or 1
+    _mm = ("音频", "视频", "图像")
+    _txt = sum(1 for k in KEY if not any(x in k.get("modality", "") for x in _mm))
+    _img = sum(1 for k in KEY if "图像" in k.get("modality", ""))
+    _vid = sum(1 for k in KEY if "视频" in k.get("modality", ""))
+    _aud = sum(1 for k in KEY if "音频" in k.get("modality", ""))
+    _str = sum(1 for k in KEY if k.get("realtime", "").startswith("流式"))
+    _str_ver = sum(1 for k in KEY if k.get("src") == "pdf" and k.get("realtime", "").startswith("流式"))
+    _loop = sum(1 for k in KEY if not k.get("realtime", "").startswith("流式")
+                and any(x in k.get("realtime", "") for x in ("在线", "逐段", "段端点", "端点")))
+    _ver = sum(1 for k in KEY if k.get("src") == "pdf")
+    b.append(f"""<h2 id="issues">现有方法的问题</h2>
+<p style="color:var(--ink3);font-size:13.5px">统计覆盖 {_n} 个方法，其中 <b>{_ver} 个已读全文核对</b>，
+其余四维由 arXiv <b>摘要</b>关键词自动推断（未读正文）。所以未核对条目的数字应读作「摘要里怎么说」，
+不是「论文里怎么做」——对「实时性」和「全双工」尤其如此。</p>
 <table><thead><tr><th>维度</th><th>统计</th><th>解读</th></tr></thead><tbody>
-<tr><td><b>模态</b></td><td>纯文本 <b>99</b> / 图像 10 / 视频 4 / 音频 1</td><td><b>87% 是纯文本任务</b>——放射报告、临床试验、教育、安全、检索。Jev 生态目前几乎全在啃文本垂直领域。</td></tr>
-<tr><td><b>实时性</b></td><td>离线 <b>103</b> / 声明流式 9</td><td>且这 9 个多数是"低延迟"而非"流式输入"。真正支持流式读出的只有 <b>Qwen-Audio-Jev Tiny</b>。</td></tr>
-<tr><td><b>全双工</b></td><td><b>0</b></td><td>114 个方法里<b>没有一个**在论文层面**声称处理全双工输入</b>。最接近的是 Omni-JEV（段端点 + assistant_state）。</td></tr>
+<tr><td><b>模态</b></td><td>纯文本 <b>{_txt}</b> / 音频 {_aud} / 视频 {_vid} / 图像 {_img}</td><td><b>{_txt/_n:.0%} 是纯文本任务</b>——放射报告、临床试验、教育、安全、检索。Jev 生态目前几乎全在啃文本垂直领域。</td></tr>
+<tr><td><b>实时性</b></td><td>声称逐 chunk 流式 <b>{_str}</b>（全文确认 <b>{_str_ver}</b>）/ 在线闭环（逐决策）{_loop} / 离线 {_n-_str-_loop}</td><td>三类要分开数。「快」（15–60 ms）不等于「流式」——{_ver} 篇里被自动标成流式的 9 篇，读完正文有 8 篇其实是离线。经全文确认的逐 chunk 方案只有 <b>Qwen-Audio-Jev Tiny</b>（160 ms 网格，且是回放模拟）。</td></tr>
+<tr><td><b>全双工</b></td><td>正文显式建模 <b>2</b> / {_ver}</td><td>只有 <b>Omni-JEV</b>（双流音频 + stop/recover + assistant_state）与
+<b>Jev with Foresight</b>（命令级 barge-in，乘客随时插话替换指令）。<b>DuplexJev</b> 是全双工友好的零件
+（每 160–200 ms 批量判定，barge-in 只是判定题之一），但原文写着 "we do not evaluate streaming input here"。
+其余正文<b>未提及</b>。</td></tr>
 <tr><td><b>灵活性</b></td><td>运行时声明多数 / 固定少数</td><td>接口层面已趋同（Choice/Score/Noul），瓶颈不在灵活性。</td></tr>
 </tbody></table>
 
@@ -341,7 +396,7 @@ Omni-JEV 用 RLCD 优化 Brier。其余绝大多数只报准确率，<b>概率�
 <table><thead><tr><th>方向</th><th>为什么现在能做</th><th>已有基础</th></tr></thead><tbody>
 <tr><td><b>音视频联合决策</b></td>
 <td>音频侧（AudioJev、Qwen-Audio-Jev）与视频侧（VideoJev）的接口已同构，缺的是把两路残差拼进同一个决策头</td>
-<td>UniJev 已证明三模态统一可行，只差加入流式</td></tr>
+<td>UniJev 已证明「文本 + 图像 + 视频」三模态统一可行（**不含音频**，且离线），缺的是音频与流式</td></tr>
 <tr><td><b>逐帧决策读出</b></td>
 <td>Qwen-Audio-Jev Tiny 已实现"音频到达即决策"，视频侧只需把 chunk 换成帧</td>
 <td>Qwen-Audio-Jev Tiny（流式）</td></tr>
@@ -372,15 +427,15 @@ def build_method(k):
             f"<p class='sub'>{esc(k['year'])} · {esc(k['org'])}</p>"]
     body.append("<div class='card'><table><tbody>")
     for lab, key in [("模态", "modality"), ("实时性", "realtime"), ("全双工", "duplex"), ("灵活性", "flex")]:
-        body.append(f"<tr><th style='width:96px'>{lab}</th><td>{k[key]}</td></tr>")
+        body.append(f"<tr><th style='width:96px'>{lab}</th><td>{md(k[key])}</td></tr>")
     body.append("</tbody></table></div>")
     body.append(f"<h2>一句话</h2><p>{esc(k['one'])}</p>")
     body.append("<h2>具体做法</h2><ul>")
     for h in k["how"]:
-        body.append(f"<li>{h}</li>")
+        body.append(f"<li>{md(h)}</li>")
     body.append("</ul>")
-    body.append(f"<h2>结果</h2><p>{esc(k['results'])}</p>")
-    body.append(f"<h2>评价</h2><div class='verdict'>{esc(k['take'])}</div>")
+    body.append(f"<h2>结果</h2><p>{md(esc(k['results']))}</p>")
+    body.append(f"<h2>评价</h2><div class='verdict'>{md(esc(k['take']))}</div>")
     links = []
     if k.get("paper"):
         links.append(f"<a href='{esc(k['paper'])}'>论文</a>")

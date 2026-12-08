@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>音频+文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>流式/在线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>模态</th><td>文本（上游解码器给出 100-best 候选句）</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（整句候选列表一次性打分，262ms 延迟但无流式）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>部分（候选列表运行时构造，类型固定 choice）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>A speech neuroprosthesis decodes attempted speech from brain activity and ends by rescoring the decoder&#x27;s candidate sentences with a language model of</p>
 <h2>具体做法</h2><ul>
 <li>A speech neuroprosthesis decodes attempted speech from brain activity and ends by rescoring the decoder's candidate sentences with a language model of several billion parameters, the only component that needs a GPU. Replacing that model with a cheaper one is hard: general language models asked to pick one sentence from a list answer from where a label sits in the list rather than from the sentence itself. We pose rescoring as a single typed decision, one call that returns a probability for every candidate, served by Jev, a hosted model trained for calibrated decisions, and combine it with the </li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要自动推断，尚未人工核对</div>
+<h2>结果</h2><p>T15 词错率 7.46%，优于 OPT-6.7b 7.80% / Qwen2.5-7B 7.75%</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.3 Kaldi 解码器产出 100-best 列表后再打分；realtime: p.3 一次性接收整个候选列表；p.1 端到端 262ms；readout: p.3 所有 arm 均未微调</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2609.33538'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

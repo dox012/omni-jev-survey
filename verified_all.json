@@ -1,0 +1,548 @@
+[
+ {
+  "arxiv": "2610.01293",
+  "name": "AudioJev",
+  "modality": "音频 + 文本",
+  "realtime": "离线（完整波形单次候选打分前向，无流式；62.4 ms/请求）",
+  "duplex": "否（只输出下一说话人/打断概率，阈值由部署方设定；p.9 明确 'evaluated offline from causal, past-only audio'）",
+  "flex": "是（运行时由调用方给出问题与闭集候选答案）",
+  "readout": "Choice（候选首 token 打分 + softmax）；backbone 未冻结（更新 Qwen2.5-Omni 3B 音频分类参数）",
+  "results": "MMAU 68.88%，MMAR 55.33%",
+  "evidence": {
+   "modality": "p.2 波形 x + 问题 q + 候选答案描述 O",
+   "realtime": "p.5 62.4 ms/请求 vs ASR+Laya 1206.9 ms",
+   "duplex": "p.9 打断成本与等待阈值由部署方决定，不由分类器决定",
+   "flex": "p.9 闭集决策，调用方提供可接受答案",
+   "readout": "p.3 更新 Qwen2.5-Omni 3B 全部活跃音频分类参数"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ]
+ },
+ {
+  "arxiv": "2610.21614",
+  "name": "Qwen-Audio-Jev",
+  "modality": "音频 + 文本",
+  "realtime": "流式（仅 Jev-Tiny：160 ms 决策网格，每个 chunk 后接 <decide_streaming>；回放模拟，未测实时延迟）",
+  "duplex": "未提及（全文无 duplex/barge-in/turn-taking/interruption）",
+  "flex": "是（自然语言问题 + 答案规格指定 Choice/Noul/Score）",
+  "readout": "Choice/Noul/Score 三头；backbone 未冻结（Qwen3.5 SFT + 决策头）",
+  "results": "MMAU 79.23%（Choice），MMSU 82.38%",
+  "evidence": {
+   "modality": "p.2 问题在前，候选描述/评分标准随后，再音频与决策 token",
+   "realtime": "p.3 Tiny 用 160M 音频编码器、160 ms 局部注意力；p.11 每 160 ms 读一次决策；回放模拟不测真实推理延迟",
+   "flex": "p.4 答案规格列出 Choice 候选/Noul 命题/Score 有序标准",
+   "readout": "p.2 三头：候选分布 / 二元概率 / 有序等级分布"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   11,
+   12
+  ]
+ },
+ {
+  "arxiv": "2610.18615",
+  "name": "VideoJev",
+  "modality": "视频 + 文本（无音频、无字幕）",
+  "realtime": "离线（完整视频 2 fps 均匀采样，grounding 4 fps，单次前向；streaming 列为未来工作）",
+  "duplex": "未提及",
+  "flex": "是（运行时给语言 query 与 K 个候选时间区间/选项）",
+  "readout": "Score（query–候选归一化相似度 + softmax/sigmoid）；backbone 未冻结",
+  "results": "三个时序定位基准平均 mIoU 67.7（35B-A3B），4B 为 65.3",
+  "evidence": {
+   "modality": "p.6 视频只有画面，无字幕无音频",
+   "realtime": "p.7 全视频按 2 fps 采样、上限 2048 帧；p.12 流式输入被列为未来工作",
+   "readout": "p.3 归一化相似度作为 logit；p.6 语言主干学习率 5e-6（参与训练）"
+  },
+  "pages_read": [
+   1,
+   3,
+   4,
+   6,
+   7,
+   11,
+   12
+  ]
+ },
+ {
+  "arxiv": "2611.13777",
+  "name": "Omni-JEV",
+  "modality": "音频 + 文本（双流语音：用户轨 + assistant-reference 轨）",
+  "realtime": "逐段在线但非流式：collect-first-then-decide，VAD 端点触发单次前向；在线保留 40 s 历史；延迟未测",
+  "duplex": "是（显式建模全双工交互，输出 listen/start/continue/stop/recover，支持打断与恢复）",
+  "flex": "是（运行时给候选动作描述、policy 文本、scenario 条件）",
+  "readout": "Choice（原 LM 词表头对候选 token 归一化）；SenseVoice encoder 冻结，frontend/Thinker 适配",
+  "results": "音频动作准确率 84.08%（文本 96.55%），自建双语交互语料",
+  "evidence": {
+   "modality": "p.3 双流音频按角色索引，assistant 轨为其回复的参考",
+   "realtime": "p.4 语音起始开始收集，VAD 端点触发决策；p.22 在线保留 40 s 历史；p.13 同步/回声/延迟/多轮效用未测",
+   "duplex": "p.4 Table 2 stop=打断进行中的回复，recover=打断后恢复；assistant_state idle/playing/interrupted",
+   "flex": "p.5 prompt 序列化指令、角色索引音频、交互上下文、候选描述",
+   "readout": "p.5 只归一化候选 logits；SenseVoice 在动作适配期间冻结"
+  },
+  "pages_read": [
+   1,
+   3,
+   4,
+   5,
+   11,
+   13,
+   22
+  ]
+ },
+ {
+  "arxiv": "2610.02638",
+  "name": "DuplexJev",
+  "modality": "音频（冻结 ASR 编码器隐状态）+ 文本问题/选项",
+  "realtime": "离线（对完整 utterance 批量前向；论文明确写 'we do not evaluate streaming input here'）",
+  "duplex": "部分（服务端每 tick 160–200ms 批量收集所有通话最新音频并一次性回答判定集，含 turn-complete/backchannel/barge-in 题项；但本身不评估流式输入，也不是同时输入输出）",
+  "flex": "是（运行时给出 N 个 typed question，各自带 K 个候选；choice/boolean/score）",
+  "readout": "Choice（候选 token 上单步 softmax，不生成文本）；backbone 冻结，仅 connector 21.1M 可训",
+  "results": "每个 event 十条判定 92 ms，对比自回归 JSON 1.57 s（17×）；8 卡 80 条判定 94–103 ms",
+  "evidence": {
+   "modality": "p.1 ASR-encoder hidden states → connector → frozen LLM；p.2 编码器 Qwen3-ASR-0.6B 冻结",
+   "realtime": "p.2 §2.4 'we do not evaluate streaming input here.'",
+   "duplex": "p.2 §2.4 每 tick 160–200ms 批量回答所有通话判定集，turn-taking 作为其中一个问题",
+   "flex": "p.2 §2.2 请求 = 状态 S_t + N 个 typed question",
+   "readout": "p.2 §2.1 Qwen3-32B 冻结，仅 21.1M connector 可训"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "arxiv": "2610.11316",
+  "name": "MetaEncoder",
+  "modality": "文本 + 图像 + 视频",
+  "realtime": "离线（双塔编码 + 打分，候选嵌入可预计算；只有近常数延迟曲线，无帧率/分块机制）",
+  "duplex": "未提及",
+  "flex": "是（候选集 C 运行时由 prompt 指定，闭集与开集检索共用同一模型）",
+  "readout": "Score（last-token 表示余弦相似度 + softmax）；backbone 全参数微调（v0 为 LoRA）",
+  "results": "MMMU-Pro 0.671 vs Jev-Omni 0.552；14 个基准中 11 个最高",
+  "evidence": {
+   "modality": "p.6 §4.2 同一 backbone 编码请求与候选，图像/视频走原生 vision tower",
+   "realtime": "p.5 双塔随候选池大小保持近常数延迟（对比交叉编码器二次增长）",
+   "flex": "p.6 §4.1 闭集决策与开集检索由 prompt 设计统一",
+   "readout": "p.6 §4.2 余弦相似度 + 温度 softmax；p.8 §5.2 v1 全参数微调"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "arxiv": "2610.22131",
+  "name": "Intern-Decision",
+  "modality": "文本 + 可选图像",
+  "realtime": "离线（完整请求一次前向读出全部字段；论文明确 44ms 文本时延不代表视觉控制帧率）",
+  "duplex": "未提及",
+  "flex": "是（运行时给 state + 有序问题 + 每字段候选集；choice/score/noul，最多 16 字段 62 候选）",
+  "readout": "Choice（只对合法候选 logits 归一化）；LM backbone 微调，vision tower 与 projector 冻结",
+  "results": "七套件未加权平均 90.02%（Jev 88.74%）；4B 单 4090 均值 44.16 ms",
+  "evidence": {
+   "modality": "p.3 §3.1 请求 x=(s,I,Q)，I 为可选有序图像",
+   "realtime": "p.9 §5.3 所有字段一次前向回答；p.11 §6.2 文本时延不构成视觉控制帧率",
+   "flex": "p.3 §3.1 每问带字段标识、指令、有序候选集",
+   "readout": "p.3 §3.2 原生 LM head；p.4 §3.4 仅合法候选归一化"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ {
+  "arxiv": "2610.33718",
+  "name": "RoboJev",
+  "modality": "视频（主相机 10 帧等间隔 + 辅助相机末帧）+ 文本指令",
+  "realtime": "离线（整段 episode 采样 10 帧后一次前向；H100 中位 0.257 s/episode）",
+  "duplex": "未提及",
+  "flex": "否（固定任务，只输出 success/failure 两 token 概率；指令可运行时给但决策目标不可指定）",
+  "readout": "Score（false/true 两 token logits 温度 T=0.9 softmax）；vision encoder+merger 冻结，LM rank-32 LoRA",
+  "results": "SO-101 268 留出 episode：95.2% balanced accuracy，AUROC 0.993，ECE 0.032",
+  "evidence": {
+   "modality": "p.2 §3.1 采样 K=10 帧 + 各辅助相机末帧",
+   "realtime": "p.2 §3.1 一次前向消费全部信息；p.6 H100 中位 0.257 s",
+   "flex": "p.2 只对 true/false 两 token 打分，不生成解释",
+   "readout": "p.3 §3.3 冻结 vision encoder 与 merger，LM 上 rank-32 LoRA"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "arxiv": "2609.27331",
+  "name": "JEV-Star",
+  "modality": "文本（结构化游戏状态）",
+  "realtime": "在线闭环，逐决策因果；≤1 请求/秒，中位 0.406s",
+  "duplex": "未提及",
+  "flex": "部分（候选集运行时构造，决策类型固定）",
+  "readout": "Choice；backbone 冻结",
+  "results": "完整对局 4/4 胜 Lv5–Lv7；SMAC-Hard 消灭率 16.50%→37.69%",
+  "evidence": {
+   "modality": "p.4 控制器作用于结构化观测而非图像",
+   "realtime": "p.3 异步实时对局，请求限速 1/s；p.12 中位延迟 0.406s",
+   "flex": "p.2 适配器在决策时构造观测与候选集",
+   "readout": "p.4 不微调 JEV 与 GPT-6"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ]
+ },
+ {
+  "arxiv": "2609.36965",
+  "name": "Chinese-Jev",
+  "modality": "文本",
+  "realtime": "离线（双向 mmBERT 编码，仅低延迟 15ms）",
+  "duplex": "未提及",
+  "flex": "是（choice/noul/score 运行时指定）",
+  "readout": "Score；backbone 微调",
+  "results": "CJ-Bench 通用子集 69.20%，15 ms/决策",
+  "evidence": {
+   "modality": "p.6 双向 mmBERT 联合编码输入与候选",
+   "realtime": "p.6 双向编码器；p.1 平均 15 ms/条",
+   "flex": "p.4 决策由 (x,u,t,C) 四元组定义",
+   "readout": "p.6 共享 MLP 对候选打分 + softmax"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "arxiv": "2609.33538",
+  "name": "Jev Matches 7B Language Models for Speech NER",
+  "modality": "文本（上游解码器给出 100-best 候选句）",
+  "realtime": "离线（整句候选列表一次性打分，262ms 延迟但无流式）",
+  "duplex": "未提及",
+  "flex": "部分（候选列表运行时构造，类型固定 choice）",
+  "readout": "Choice；backbone 冻结",
+  "results": "T15 词错率 7.46%，优于 OPT-6.7b 7.80% / Qwen2.5-7B 7.75%",
+  "evidence": {
+   "modality": "p.3 Kaldi 解码器产出 100-best 列表后再打分",
+   "realtime": "p.3 一次性接收整个候选列表；p.1 端到端 262ms",
+   "readout": "p.3 所有 arm 均未微调"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "arxiv": "2609.23986",
+  "name": "Jev-Mem",
+  "modality": "文本",
+  "realtime": "离线（长时程记忆检索，0.93 s/查询）",
+  "duplex": "未提及",
+  "flex": "是（noul/score/choice，运行时声明）",
+  "readout": "Score/Choice；typed 概率决策",
+  "results": "LoCoMo 0.777（最强基线 0.700），建库 158 s",
+  "evidence": {
+   "modality": "p.8 LoCoMo 多会话对话",
+   "realtime": "p.9 平均 0.93 s/查询，建库 158 s",
+   "flex": "p.4 控制器输出独立命题概率或互斥选项分布",
+   "readout": "p.6 Jev 以 typed probabilistic decisions 方式调用，无自回归生成"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "arxiv": "2610.32635",
+  "name": "EditJev",
+  "modality": "图像 + 文本（源图 + 编辑指令）",
+  "realtime": "离线（每条请求单次前向路由，94 ms；无流式/增量）",
+  "duplex": "未提及",
+  "flex": "是（推理时给定候选编辑模型列表，β 可免训练调整）",
+  "readout": "Score（偏好分向量 argmax）；backbone 冻结，仅 LoRA + 线性头",
+  "results": "ImgEdit Overall 4.592（基线 Qwen-Image-Edit 4.540），端到端延迟降 60.8%",
+  "evidence": {
+   "modality": "p.3 源图 X + 编辑指令 C",
+   "realtime": "p.2 单次前向产出固定维偏好分，路由 94 ms",
+   "flex": "p.4 候选模型列表 M=(M1..MK) 运行时给定",
+   "readout": "p.5 冻结预训练参数，只优化 LoRA 与线性偏好头"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "arxiv": "2610.40752",
+  "name": "PathoJev",
+  "modality": "图像 + 文本（WSI/ROI 病理图 + 问题与选项）",
+  "realtime": "离线（整张切片编码一次，多问题批处理，0.039 s/问）",
+  "duplex": "未提及",
+  "flex": "是（同一图像可运行时给 N 个问题，每题带输出类型与有序选项集）",
+  "readout": "Choice（typed decision head 取 argmax）；backbone 冻结，仅 LoRA + 预测头",
+  "results": "三全切片基准平均 77.2%（9B）/78.1%（27B），比 SlideChat 快 9.1×",
+  "evidence": {
+   "modality": "p.3 病理图 X 上 N 个问题",
+   "realtime": "p.4 各行可批处理，问题从共享前缀独立分支",
+   "flex": "p.3 每题指定输出类型 ti 与有序答案集 Oi",
+   "readout": "p.5 语言主干与视觉编码器两阶段均冻结"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "arxiv": "2610.18326",
+  "name": "Jev-Guard",
+  "modality": "文本（序列化 agent 动作/工具参数/审计上下文）",
+  "realtime": "离线（逐动作单次分类，均值 58 ms，全流程 240 ms）",
+  "duplex": "未提及",
+  "flex": "是（策略树与候选标签可运行时增删，无需重训）",
+  "readout": "Choice（候选 softmax 取最大）+ 安全二分类头；backbone 非冻结（Qwen3.5-2B + rank-8 LoRA）",
+  "results": "7,033 例安全准确率 93.72%，路由准确率 93.10%，58 ms",
+  "evidence": {
+   "modality": "p.3 序列化策略-证据输入 q 的最后未掩码隐状态",
+   "realtime": "p.4 每个树层级一次前向 + 一次复核",
+   "flex": "p.1 运维可查看修改策略树而无需重训",
+   "readout": "p.5 训练 rank-8 LoRA 与预测头"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "arxiv": "2609.29283",
+  "name": "From Text Decisions to Pixels",
+  "modality": "图像 + 文本（RGB 图 + 指令 + 候选标签）",
+  "realtime": "离线（每请求一次 image+question+schema→choice，无流式）",
+  "duplex": "未提及",
+  "flex": "是（caller 运行时提供候选决策空间，返回标识与条件分数）",
+  "readout": "Choice（候选条件概率 argmax）；backbone 冻结，仅训 LoRA 注意力投影",
+  "results": "Oxford-IIIT Pets 64-shot 适配 92.40±0.26%（冻结 2B 为 60.13%）",
+  "evidence": {
+   "modality": "p.3 请求 = RGB 图 x + 指令 q + 有序候选 schema C",
+   "realtime": "p.6 普通生成耗时是直接请求的 1.32–1.44 倍",
+   "flex": "p.1 caller 在运行时提供决策空间",
+   "readout": "p.3 仅更新语言注意力投影，其余参数冻结"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "arxiv": "2610.41199",
+  "name": "Beyond CLIP",
+  "modality": "图像 + 文本（检测图 + 用户给的类别描述）",
+  "realtime": "离线（逐图质检批处理，单图中位 175–290 ms）",
+  "duplex": "未提及",
+  "flex": "是（每次推理用 Choice 问题 + 类别描述 + k 张参考图定义任务，不重训）",
+  "readout": "Choice（nominal/defective 二分类）；backbone 冻结",
+  "results": "k=2 参考图下五个质检案例准确率 0.750–1.000",
+  "evidence": {
+   "modality": "p.2 输入图像 + 用户文本描述，对用户给定选项赋概率",
+   "realtime": "p.8 中位推理 175–290 ms（CLIP 10–13 ms），无流式机制",
+   "flex": "p.2 用 Choice 问题 + 类别描述 + 少量样本图定义任务",
+   "readout": "p.3 不重训决策模型，参数保持不变"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "arxiv": "2609.24395",
+  "name": "JEVQA",
+  "modality": "文本（JSON 状态：编码元数据/码流统计/解码帧数值，不消费像素）",
+  "realtime": "离线（按 PVS 批量打分，1,936 个 PVS 用 39 s）",
+  "duplex": "未提及",
+  "flex": "是（输出标尺在提示中给定，如 10 个 VMAF 分箱）",
+  "readout": "Score（有序标尺概率分布取期望）；未微调（商业 API）",
+  "results": "对 VMAF：PLCC 0.824 / SROCC 0.840（AOM CTC，1,936 PVs）",
+  "evidence": {
+   "modality": "p.4 像素层只有解码帧的数值测量，无编解码器/码率/QP",
+   "realtime": "p.7 全部 1,936 PVS 的 Mode 0 跑完 39 s",
+   "flex": "p.4 十个 VMAF 分箱作为输出标尺，无需任务特定训练",
+   "readout": "p.4 使用 score 题类型；未训练也未微调，只构造输入"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "arxiv": "2611.05448",
+  "name": "Jev with Foresight",
+  "modality": "文本（场景状态以文本描述输入，乘客指令为文本）",
+  "realtime": "在线闭环（每 0.5 s 一次决策，因果滚动重规划；单次调用约 0.13 s）",
+  "duplex": "是（命令级 barge-in：行驶中乘客可随时说话，新话语替换当前指令）",
+  "flex": "是（每步在给定候选动作集 A_t 上作答）",
+  "readout": "Choice（驾驶动作）+ Yes/No + Score；未微调（jev-1.3.0 HTTP API，黑盒）",
+  "results": "KoMA 汇入场景碰撞率 26.0%→2.4%；真实车流回放 48.2%→2.8%",
+  "evidence": {
+   "modality": "p.3 语言世界模型：把场景当文本读入",
+   "realtime": "p.3 单次调用约 0.13 s，在 0.5 s 决策周期内",
+   "duplex": "p.3 所有 AV 同时决策，乘客可随时说话；p.4 新话语替换当前指令",
+   "flex": "p.3 每 0.5 s 从 A_t ⊆ {LEFT,IDLE,RIGHT,FASTER,SLOWER} 选一个",
+   "readout": "p.3 一次调用问四个问题；p.5 走 jev-1.3.0 HTTP API"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "arxiv": "2610.00213",
+  "name": "Counting the Uncounted",
+  "modality": "文本（警方车祸叙述）",
+  "realtime": "离线（全州 5,018,079 条批量筛查，未报延迟）",
+  "duplex": "未提及",
+  "flex": "是（分析者定义的八问 schema 作提示，模型不训练）",
+  "readout": "Noul 为主 + Choice + Score；未微调（jev-1.13.0 商业 API）",
+  "results": "加权敏感度 0.999 / 特异度 1.000；识别 5,467 起孕妇车祸",
+  "evidence": {
+   "modality": "p.2 读取德州九年全部警方叙述",
+   "realtime": "p.9 Stage B 把 6,840 条命中送 Jev 走八问 schema；无延迟报告",
+   "flex": "p.2 模型不生成文本，答案空间在读取前固定",
+   "readout": "p.27 八问三类：noul/choice/score；p.25 模型封闭且锁版本"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   7,
+   8,
+   9,
+   10,
+   18,
+   19,
+   20,
+   21,
+   25,
+   26,
+   27,
+   28
+  ]
+ },
+ {
+  "arxiv": "2609.24965",
+  "name": "Jev for Scientific Decisions",
+  "modality": "文本",
+  "realtime": "离线（同步 API 逐请求作答，中位 0.442 s，无流式/增量）",
+  "duplex": "未提及",
+  "flex": "是（每请求给定一个 Choice 及固定候选列表）",
+  "readout": "Choice；未微调（TypeSafe Jev API 黑盒，不生成文本）",
+  "results": "50 个请求全部正确，中位延迟 0.442 s",
+  "evidence": {
+   "modality": "p.2 十二个配置接收相同证据段落、记录、问题与候选",
+   "realtime": "p.3 p95 0.442 s，从发请求到收到完整响应计时",
+   "flex": "p.1 决策归结为一个带固定候选列表的 Choice",
+   "readout": "p.2 走 Choice 题类型；不报 reasoning tokens"
+  },
+  "pages_read": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ }
+]

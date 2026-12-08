@@ -4,19 +4,20 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>MetaEncoder</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · Meta</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>视频+图像+文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>流式/在线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>模态</th><td>文本 + 图像 + 视频</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（双塔编码 + 打分，候选嵌入可预计算；只有近常数延迟曲线，无帧率/分块机制）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（候选集 C 运行时由 prompt 指定，闭集与开集检索共用同一模型）</td></tr>
 </tbody></table></div>
-<h2>一句话</h2><p>System One models prioritize fast, low-latency decision-making and calibrated probability distributions over token generation.</p>
+<h2>一句话</h2><p>探索双塔（bi-encoder）在多模态 System One 决策上的极限</p>
 <h2>具体做法</h2><ul>
-<li>System One models prioritize fast, low-latency decision-making and calibrated probability distributions over token generation. While prevailing systems rely on structured schemas and typed outputs, candidate-scoring trade-offs remain poorly understood. We systematically investigate the scaling dynamics, accuracy, and inference efficiency of three scoring architectures adapted from a pre-trained decoder: bi-encoders, cross-encoders, and constrained decoders. Experiments show clear performance scaling with model size across all three architectures. Cross-encoders consistently achieve the highest</li>
+<li>用自然语言接口做多模态决策的双塔方案</li>
+<li>强调「一次编码、多次查询」</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要自动推断，尚未人工核对</div>
-<h2>链接</h2><p><a href='https://arxiv.org/abs/2610.11316'>论文</a></p>
+<h2>结果</h2><p>MMMU-Pro 0.671 vs Jev-Omni 0.552；14 个基准中 11 个最高</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.6 §4.2 同一 backbone 编码请求与候选，图像/视频走原生 vision tower；realtime: p.5 双塔随候选池大小保持近常数延迟（对比交叉编码器二次增长）；flex: p.6 §4.1 闭集决策与开集检索由 prompt 设计统一；readout: p.6 §4.2 余弦相似度 + 温度 softmax；p.8 §5.2 v1 全参数微调</div>
+<h2>链接</h2><p><a href='https://arxiv.org/abs/2610.11316v1'>论文</a> · <a href='https://github.com/facebook/meta-encoder-eval'>代码</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

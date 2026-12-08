@@ -4,19 +4,20 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Intern-Decision</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 上海 AI Lab</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>图像+文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>流式/在线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>模态</th><td>文本 + 可选图像</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（完整请求一次前向读出全部字段；论文明确 44ms 文本时延不代表视觉控制帧率）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（运行时给 state + 有序问题 + 每字段候选集；choice/score/noul，最多 16 字段 62 候选）</td></tr>
 </tbody></table></div>
-<h2>一句话</h2><p>Interactive agents repeatedly choose among a finite set of actions, labels, or ordinal outcomes.</p>
+<h2>一句话</h2><p>高效多模态决策，自动构造决策空间</p>
 <h2>具体做法</h2><ul>
-<li>Interactive agents repeatedly choose among a finite set of actions, labels, or ordinal outcomes. Generating a free-form response for each choice adds latency and complicates the interface between a model and its environment. We present Intern-Decision, a family of 0.8B, 2B, and 4B multimodal decision models that return structured choices and candidate probabilities from text and optional images. Our autoregressive masked language modeling objective places one decision placeholder per field in a complete assistant JSON skeleton. Ground-truth symbols appear only in supervision, while all fields </li>
+<li>基于 InternVL 系骨干</li>
+<li>自动构建候选/决策空间</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要自动推断，尚未人工核对</div>
-<h2>链接</h2><p><a href='https://arxiv.org/abs/2610.22131'>论文</a></p>
+<h2>结果</h2><p>七套件未加权平均 90.02%（Jev 88.74%）；4B 单 4090 均值 44.16 ms</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.3 §3.1 请求 x=(s,I,Q)，I 为可选有序图像；realtime: p.9 §5.3 所有字段一次前向回答；p.11 §6.2 文本时延不构成视觉控制帧率；flex: p.3 §3.1 每问带字段标识、指令、有序候选集；readout: p.3 §3.2 原生 LM head；p.4 §3.4 仅合法候选归一化</div>
+<h2>链接</h2><p><a href='https://arxiv.org/abs/2610.22131v1'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

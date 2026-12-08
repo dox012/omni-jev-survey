@@ -51,500 +51,496 @@
 <tr><td style="width:150px"><b>内部触发</b></td><td>决策内嵌在主模型里（StreamOV 路线）</td></tr>
 <tr><td style="width:150px"><b>信息选择</b></td><td>决定把哪些历史/记忆交给主模型</td></tr>
 </tbody></table>
-<h2 id="table">核心方法对比（已核对原文）</h2>
+<h2 id="table">核心方法对比</h2>
+<p style="color:var(--ink3);font-size:13px">证据层级：<b>全文核对</b> = 读了 PDF 的方法章节并逐条标注；
+    <b>摘要抽取</b> = 只读了 arXiv 摘要、由关键词自动归类，<b>未读正文</b>。两类不可混用。</p>
 <table><thead><tr><th>方法</th><th>模态</th><th>实时性</th><th>全双工</th><th>灵活性</th><th>关键结果</th></tr></thead><tbody>
 <tr>
-<td><a href="methods/audiojev.html"><b>AudioJev</b></a><br><span style="color:var(--ink3);font-size:12px">Zhejiang University</span></td>
-<td>音频</td><td>整段</td><td>否</td><td>运行时声明选项</td>
+<td><a href="methods/audiojev.html"><b>AudioJev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">Zhejiang University</span></td>
+<td>音频 + 文本</td><td>离线（62.4 ms/请求，无流式）</td><td>否</td><td>运行时声明选项</td>
 <td style="font-size:12.5px">MMAU 68.88% / MMAR 55.33%；换序 SKL 相对单视图基线降 43.8% / 60.5%</td></tr>
 <tr>
-<td><a href="methods/qwen-audio-jev.html"><b>Qwen-Audio-Jev</b></a><br><span style="color:var(--ink3);font-size:12px">Alibaba Token Foundry</span></td>
-<td>音频</td><td>**支持流式**</td><td>否</td><td>CHOICE/NOUL/SCORE 三原语</td>
+<td><a href="methods/qwen-audio-jev.html"><b>Qwen-Audio-Jev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">Alibaba Token Foundry</span></td>
+<td>音频 + 文本</td><td>流式（<b>仅 Tiny</b>：160 ms 决策网格；回放模拟，未测真实延迟）</td><td>未提及</td><td>CHOICE/NOUL/SCORE 三原语</td>
 <td style="font-size:12.5px">CHOICE 79.23% MMAU / 82.38% MMSU；NOUL 94.20% VoxCeleb1-O；SCORE MAE 0.1110 NISQA</td></tr>
 <tr>
-<td><a href="methods/omni-jev.html"><b>Omni-JEV</b></a><br><span style="color:var(--ink3);font-size:12px">浙江 Merit Interactive</span></td>
-<td>文本 + 双流语音</td><td>片段端点</td><td>部分</td><td>固定 5 动作</td>
-<td style="font-size:12.5px">音频 84.08% / 文本 96.55% 测试准确率</td></tr>
+<td><a href="methods/omni-jev.html"><b>Omni-JEV</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">浙江 Merit Interactive</span></td>
+<td>音频 + 文本（双流语音）</td><td>段端点（collect-first-then-decide，VAD 触发；保留 40 s 历史）</td><td><b>是</b>（显式建模）</td><td>固定 5 动作</td>
+<td style="font-size:12.5px">音频 84.08% / 文本 96.55% 测试准确率（自建双语交互语料）</td></tr>
 <tr>
-<td><a href="methods/videojev.html"><b>VideoJev</b></a><br><span style="color:var(--ink3);font-size:12px">NJU MCG + 京东</span></td>
-<td>视频</td><td>离线</td><td>否</td><td>候选区间/选项打分</td>
+<td><a href="methods/videojev.html"><b>VideoJev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">NJU MCG + 京东</span></td>
+<td>视频 + 文本</td><td>离线（2 fps 均匀采样，上限 2048 帧）</td><td>未提及</td><td>候选区间/选项打分</td>
 <td style="font-size:12.5px">LVBench 73.4%；mIoU +6.7/+10.8；QA 加速 &gt;100×</td></tr>
 <tr>
-<td><a href="methods/duplexjev.html"><b>DuplexJev</b></a><br><span style="color:var(--ink3);font-size:12px">adventists-ai</span></td>
-<td>语音（ASR 隐状态）</td><td>批量、无解码</td><td>部分</td><td>运行时声明问题</td>
-<td style="font-size:12.5px">8 卡节点上 8 条语音 × 80 个决策 ≈ 0.1 s；口语 QA 90% vs 读转写 91%</td></tr>
+<td><a href="methods/duplexjev.html"><b>DuplexJev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">adventists-ai</span></td>
+<td>音频（ASR 隐状态）+ 文本</td><td>离线批量（<b>p.2 原文：we do not evaluate streaming input here</b>）</td><td>部分（服务端每 tick 批量判定，非同时输入输出）</td><td>运行时声明问题</td>
+<td style="font-size:12.5px">每 event 十条判定 92 ms（自回归生成 JSON 需 1.57 s，17×）；8 卡上 80 条判定 94–103 ms</td></tr>
 <tr>
-<td><a href="methods/unijev.html"><b>UniJev</b></a><br><span style="color:var(--ink3);font-size:12px">—</span></td>
-<td>文本 + 图像 + 视频</td><td>离线</td><td>否</td><td>三模态统一</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/unijev.html"><b>UniJev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">—</span></td>
+<td>文本 + 图像 + 视频（<b>无音频</b>）</td><td>离线（最多 128 帧带时间戳的缓存采样帧，单次前向）</td><td>未提及</td><td>是（题目与候选由 prompt 给定，上限 77 项）</td>
+<td style="font-size:12.5px">2B：image acc 83.6%（ECE 0.030）、video acc 74.5%（ECE 0.052）、text acc 71.9%；9B video 77.5%</td></tr>
 <tr>
-<td><a href="methods/metaencoder.html"><b>MetaEncoder</b></a><br><span style="color:var(--ink3);font-size:12px">Meta</span></td>
-<td>多模态</td><td>离线</td><td>否</td><td>自然语言接口</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/metaencoder.html"><b>MetaEncoder</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">Meta</span></td>
+<td>文本 + 图像 + 视频</td><td>离线（双塔编码 + 打分，候选嵌入可预计算；只有近常数延迟曲线，无帧率/分块机制）</td><td>未提及</td><td>是（候选集 C 运行时由 prompt 指定，闭集与开集检索共用同一模型）</td>
+<td style="font-size:12.5px">MMMU-Pro 0.671 vs Jev-Omni 0.552；14 个基准中 11 个最高</td></tr>
 <tr>
-<td><a href="methods/intern-decision.html"><b>Intern-Decision</b></a><br><span style="color:var(--ink3);font-size:12px">上海 AI Lab</span></td>
-<td>多模态</td><td>离线</td><td>否</td><td>自动决策空间</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/intern-decision.html"><b>Intern-Decision</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">上海 AI Lab</span></td>
+<td>文本 + 可选图像</td><td>离线（完整请求一次前向读出全部字段；论文明确 44ms 文本时延不代表视觉控制帧率）</td><td>未提及</td><td>是（运行时给 state + 有序问题 + 每字段候选集；choice/score/noul，最多 16 字段 62 候选）</td>
+<td style="font-size:12.5px">七套件未加权平均 90.02%（Jev 88.74%）；4B 单 4090 均值 44.16 ms</td></tr>
 <tr>
-<td><a href="methods/robojev.html"><b>RoboJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>视频+文本</td><td>离线</td><td>否</td><td>固定</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/robojev.html"><b>RoboJev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>视频（主相机 10 帧等间隔 + 辅助相机末帧）+ 文本指令</td><td>离线（整段 episode 采样 10 帧后一次前向；H100 中位 0.257 s/episode）</td><td>未提及</td><td>否（固定任务，只输出 success/failure 两 token 概率；指令可运行时给但决策目标不可指定）</td>
+<td style="font-size:12.5px">SO-101 268 留出 episode：95.2% balanced accuracy，AUROC 0.993，ECE 0.032</td></tr>
 <tr>
-<td><a href="methods/decide-don-t-generate.html"><b>Decide, Don&#x27;t Generate</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/decide-don-t-generate.html"><b>Decide, Don&#x27;t Generate</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jev-star.html"><b>JEV-Star</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>视频</td><td>离线</td><td>否</td><td>固定</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/jev-star.html"><b>JEV-Star</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>文本（结构化游戏状态）</td><td>在线闭环，逐决策因果；≤1 请求/秒，中位 0.406s</td><td>未提及</td><td>部分（候选集运行时构造，决策类型固定）</td>
+<td style="font-size:12.5px">完整对局 4/4 胜 Lv5–Lv7；SMAC-Hard 消灭率 16.50%→37.69%</td></tr>
 <tr>
-<td><a href="methods/chinese-jev.html"><b>Chinese-Jev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>文本</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/chinese-jev.html"><b>Chinese-Jev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>文本</td><td>离线（双向 mmBERT 编码，仅低延迟 15ms）</td><td>未提及</td><td>是（choice/noul/score 运行时指定）</td>
+<td style="font-size:12.5px">CJ-Bench 通用子集 69.20%，15 ms/决策</td></tr>
 <tr>
-<td><a href="methods/jev-matches-7b-language-models-for-speech-neuroprosthesis-re.html"><b>Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>音频+文本</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/jev-matches-7b-language-models-for-speech-neuroprosthesis-re.html"><b>Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>文本（上游解码器给出 100-best 候选句）</td><td>离线（整句候选列表一次性打分，262ms 延迟但无流式）</td><td>未提及</td><td>部分（候选列表运行时构造，类型固定 choice）</td>
+<td style="font-size:12.5px">T15 词错率 7.46%，优于 OPT-6.7b 7.80% / Qwen2.5-7B 7.75%</td></tr>
 <tr>
-<td><a href="methods/metaencoder.html"><b>MetaEncoder</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>视频+图像+文本</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
-<td style="font-size:12.5px">见原文</td></tr>
-<tr>
-<td><a href="methods/benchmarking-candidate-coverage-and-rejection-policy-transfe.html"><b>Benchmarking candidate coverage and rejection policy transfer in typed</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/benchmarking-candidate-coverage-and-rejection-policy-transfe.html"><b>Benchmarking candidate coverage and rejection policy transfer in typed</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/editjev.html"><b>EditJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>图像</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/editjev.html"><b>EditJev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>图像 + 文本（源图 + 编辑指令）</td><td>离线（每条请求单次前向路由，94 ms；无流式/增量）</td><td>未提及</td><td>是（推理时给定候选编辑模型列表，β 可免训练调整）</td>
+<td style="font-size:12.5px">ImgEdit Overall 4.592（基线 Qwen-Image-Edit 4.540），端到端延迟降 60.8%</td></tr>
 <tr>
-<td><a href="methods/pathojev.html"><b>PathoJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>图像</td><td>流式/在线</td><td>否</td><td>固定</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/pathojev.html"><b>PathoJev</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>图像 + 文本（WSI/ROI 病理图 + 问题与选项）</td><td>离线（整张切片编码一次，多问题批处理，0.039 s/问）</td><td>未提及</td><td>是（同一图像可运行时给 N 个问题，每题带输出类型与有序选项集）</td>
+<td style="font-size:12.5px">三全切片基准平均 77.2%（9B）/78.1%（27B），比 SlideChat 快 9.1×</td></tr>
 <tr>
-<td><a href="methods/jev-for-scientific-decisions.html"><b>Jev for Scientific Decisions</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>文本</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/jev-for-scientific-decisions.html"><b>Jev for Scientific Decisions</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>文本</td><td>离线（同步 API 逐请求作答，中位 0.442 s，无流式/增量）</td><td>未提及</td><td>是（每请求给定一个 Choice 及固定候选列表）</td>
+<td style="font-size:12.5px">50 个请求全部正确，中位延迟 0.442 s</td></tr>
 <tr>
-<td><a href="methods/beyond-calibration.html"><b>Beyond Calibration</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/beyond-calibration.html"><b>Beyond Calibration</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/intern-decision.html"><b>Intern-Decision</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>图像+文本</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
-<td style="font-size:12.5px">见原文</td></tr>
-<tr>
-<td><a href="methods/jevspawn.html"><b>JevSpawn</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jevspawn.html"><b>JevSpawn</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jevvla.html"><b>JevVLA</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jevvla.html"><b>JevVLA</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jev-mem.html"><b>Jev-Mem</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>文本</td><td>流式/在线</td><td>否</td><td>运行时声明</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/jev-mem.html"><b>Jev-Mem</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>文本</td><td>离线（长时程记忆检索，0.93 s/查询）</td><td>未提及</td><td>是（noul/score/choice，运行时声明）</td>
+<td style="font-size:12.5px">LoCoMo 0.777（最强基线 0.700），建库 158 s</td></tr>
 <tr>
-<td><a href="methods/jevqa-video-quality-from-metadata-bitstream-and-pixel-featur.html"><b>JEVQA - Video Quality from Metadata, Bitstream, and Pixel Features wit</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>视频+图像</td><td>离线</td><td>否</td><td>固定</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/jevqa-video-quality-from-metadata-bitstream-and-pixel-featur.html"><b>JEVQA - Video Quality from Metadata, Bitstream, and Pixel Features wit</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>文本（JSON 状态：编码元数据/码流统计/解码帧数值，不消费像素）</td><td>离线（按 PVS 批量打分，1,936 个 PVS 用 39 s）</td><td>未提及</td><td>是（输出标尺在提示中给定，如 10 个 VMAF 分箱）</td>
+<td style="font-size:12.5px">对 VMAF：PLCC 0.824 / SROCC 0.840（AOM CTC，1,936 PVs）</td></tr>
 <tr>
-<td><a href="methods/anyjev-technical-report.html"><b>AnyJev Technical Report</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/anyjev-technical-report.html"><b>AnyJev Technical Report</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jev-guard.html"><b>Jev-Guard</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>文本</td><td>流式/在线</td><td>否</td><td>固定</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/jev-guard.html"><b>Jev-Guard</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>文本（序列化 agent 动作/工具参数/审计上下文）</td><td>离线（逐动作单次分类，均值 58 ms，全流程 240 ms）</td><td>未提及</td><td>是（策略树与候选标签可运行时增删，无需重训）</td>
+<td style="font-size:12.5px">7,033 例安全准确率 93.72%，路由准确率 93.10%，58 ms</td></tr>
 <tr>
-<td><a href="methods/from-text-decisions-to-pixels.html"><b>From Text Decisions to Pixels</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>图像</td><td>离线</td><td>否</td><td>运行时声明</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/from-text-decisions-to-pixels.html"><b>From Text Decisions to Pixels</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>图像 + 文本（RGB 图 + 指令 + 候选标签）</td><td>离线（每请求一次 image+question+schema→choice，无流式）</td><td>未提及</td><td>是（caller 运行时提供候选决策空间，返回标识与条件分数）</td>
+<td style="font-size:12.5px">Oxford-IIIT Pets 64-shot 适配 92.40±0.26%（冻结 2B 为 60.13%）</td></tr>
 <tr>
-<td><a href="methods/jevout.html"><b>JevOut</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jevout.html"><b>JevOut</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/prune-first-decide-fast.html"><b>Prune First, Decide Fast</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/prune-first-decide-fast.html"><b>Prune First, Decide Fast</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/p-yes.html"><b>P(Yes)</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/p-yes.html"><b>P(Yes)</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/system-switch.html"><b>System Switch</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/system-switch.html"><b>System Switch</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/mnemon.html"><b>Mnemon</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/mnemon.html"><b>Mnemon</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/beyond-outcome-rewards.html"><b>Beyond Outcome Rewards</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/beyond-outcome-rewards.html"><b>Beyond Outcome Rewards</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/secjev.html"><b>SecJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/secjev.html"><b>SecJev</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/lavoir.html"><b>LAVOIR</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/lavoir.html"><b>LAVOIR</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/beyond-answer-confidence.html"><b>Beyond Answer Confidence</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/beyond-answer-confidence.html"><b>Beyond Answer Confidence</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/agrijev.html"><b>AgriJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/agrijev.html"><b>AgriJev</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jevcascade.html"><b>JevCascade</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jevcascade.html"><b>JevCascade</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/scx-router.html"><b>SCX Router</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/scx-router.html"><b>SCX Router</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>流式（仅服务层路由）</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/selective-reasoning-for-typed-decision-models.html"><b>Selective Reasoning for Typed Decision Models</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/selective-reasoning-for-typed-decision-models.html"><b>Selective Reasoning for Typed Decision Models</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/teacher-supervision-fixed-representations-and-calibration.html"><b>Teacher Supervision, Fixed Representations and Calibration</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/teacher-supervision-fixed-representations-and-calibration.html"><b>Teacher Supervision, Fixed Representations and Calibration</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jev-as-a-judge-for-rag-claim-verification.html"><b>Jev-as-a-Judge for RAG Claim Verification</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jev-as-a-judge-for-rag-claim-verification.html"><b>Jev-as-a-Judge for RAG Claim Verification</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/a-general-purpose-system-one-decision-model-for-clinical-rec.html"><b>A general-purpose System One decision model for clinical records</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/a-general-purpose-system-one-decision-model-for-clinical-rec.html"><b>A general-purpose System One decision model for clinical records</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jeva.html"><b>Jeva</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jeva.html"><b>Jeva</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/searchjev.html"><b>SearchJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/searchjev.html"><b>SearchJev</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/hydrojev.html"><b>HydroJEV</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/hydrojev.html"><b>HydroJEV</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/joint-or-per-option-compact-encoders-for-closed-set-decision.html"><b>Joint or Per-Option? Compact Encoders for Closed-Set Decisions from 17</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/joint-or-per-option-compact-encoders-for-closed-set-decision.html"><b>Joint or Per-Option? Compact Encoders for Closed-Set Decisions from 17</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/startlux-decision.html"><b>StartLux-Decision</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/startlux-decision.html"><b>StartLux-Decision</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/can-jev-be-your-q-or-policy-in-reinforcement-learning.html"><b>Can Jev be Your Q or Policy in Reinforcement Learning?</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/can-jev-be-your-q-or-policy-in-reinforcement-learning.html"><b>Can Jev be Your Q or Policy in Reinforcement Learning?</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/can-jev-judge-radiology-reports-evaluating-a-system-one-mode.html"><b>Can Jev Judge Radiology Reports? Evaluating a System One Model for Cli</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/can-jev-judge-radiology-reports-evaluating-a-system-one-mode.html"><b>Can Jev Judge Radiology Reports? Evaluating a System One Model for Cli</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/causalgrade.html"><b>CausalGrade</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/causalgrade.html"><b>CausalGrade</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/dyad.html"><b>Dyad</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/dyad.html"><b>Dyad</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/extending-reasoning-in-typed-decision-models-via-looping.html"><b>Extending Reasoning in Typed Decision Models via Looping</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/extending-reasoning-in-typed-decision-models-via-looping.html"><b>Extending Reasoning in Typed Decision Models via Looping</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/code-owns-the-simulation-jev-owns-the-evaluation.html"><b>Code Owns the Simulation, Jev Owns the Evaluation</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/code-owns-the-simulation-jev-owns-the-evaluation.html"><b>Code Owns the Simulation, Jev Owns the Evaluation</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/consider-then-choose.html"><b>Consider, Then Choose</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/consider-then-choose.html"><b>Consider, Then Choose</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/beyond-clip.html"><b>Beyond CLIP</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>图像+文本</td><td>离线</td><td>否</td><td>运行时声明</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/beyond-clip.html"><b>Beyond CLIP</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>图像 + 文本（检测图 + 用户给的类别描述）</td><td>离线（逐图质检批处理，单图中位 175–290 ms）</td><td>未提及</td><td>是（每次推理用 Choice 问题 + 类别描述 + k 张参考图定义任务，不重训）</td>
+<td style="font-size:12.5px">k=2 参考图下五个质检案例准确率 0.750–1.000</td></tr>
 <tr>
-<td><a href="methods/jev-versus-llms.html"><b>JEV versus LLMs</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jev-versus-llms.html"><b>JEV versus LLMs</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/benchmarking-system-one-models-for-time-series-decision-maki.html"><b>Benchmarking System One Models for Time-Series Decision Making</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/benchmarking-system-one-models-for-time-series-decision-maki.html"><b>Benchmarking System One Models for Time-Series Decision Making</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/glide.html"><b>GLiDE</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/glide.html"><b>GLiDE</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/can-jev-improve-demonstration-retrieval-for-in-context-learn.html"><b>Can Jev Improve Demonstration Retrieval for In-Context Learning?</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/can-jev-improve-demonstration-retrieval-for-in-context-learn.html"><b>Can Jev Improve Demonstration Retrieval for In-Context Learning?</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/eo-jev.html"><b>EO-Jev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/eo-jev.html"><b>EO-Jev</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>图像</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/emo-jev.html"><b>Emo-Jev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/emo-jev.html"><b>Emo-Jev</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/correspondences-as-decisions.html"><b>Correspondences as Decisions</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/correspondences-as-decisions.html"><b>Correspondences as Decisions</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/fundm.html"><b>FunDM</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/fundm.html"><b>FunDM</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/can-jev-support-clinical-trial-criteria-assessment.html"><b>Can JEV Support Clinical Trial Criteria Assessment?</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/can-jev-support-clinical-trial-criteria-assessment.html"><b>Can JEV Support Clinical Trial Criteria Assessment?</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/from-probabilities-to-decisions.html"><b>From Probabilities to Decisions</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/from-probabilities-to-decisions.html"><b>From Probabilities to Decisions</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jev-as-a-judge.html"><b>JEV-as-a-Judge</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jev-as-a-judge.html"><b>JEV-as-a-Judge</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/edu-jev-training-system-one-decision-models-for-education.html"><b>EDU-Jev Training System-One Decision Models for Education</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/edu-jev-training-system-one-decision-models-for-education.html"><b>EDU-Jev Training System-One Decision Models for Education</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/prism.html"><b>PRISM</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/prism.html"><b>PRISM</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jevsoup.html"><b>JevSoup</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jevsoup.html"><b>JevSoup</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jevcoder.html"><b>JevCoder</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jevcoder.html"><b>JevCoder</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/narrow-decision-models.html"><b>Narrow Decision Models</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/narrow-decision-models.html"><b>Narrow Decision Models</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/koa-decision.html"><b>Koa-decision</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/koa-decision.html"><b>Koa-decision</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/llm-as-jev.html"><b>LLM-as-Jev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/llm-as-jev.html"><b>LLM-as-Jev</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/judges-follow-the-reference.html"><b>Judges Follow the Reference</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/judges-follow-the-reference.html"><b>Judges Follow the Reference</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/more-choices-fewer-decisions.html"><b>More Choices, Fewer Decisions</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/more-choices-fewer-decisions.html"><b>More Choices, Fewer Decisions</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jev-dlc.html"><b>Jev-DLC</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jev-dlc.html"><b>Jev-DLC</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jev-litemas.html"><b>Jev-LiteMAS</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jev-litemas.html"><b>Jev-LiteMAS</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/lev.html"><b>LEV</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/lev.html"><b>LEV</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/labels-override-definitions-in-jev-style-typed-decision-mode.html"><b>Labels Override Definitions in Jev-Style Typed Decision Models</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/labels-override-definitions-in-jev-style-typed-decision-mode.html"><b>Labels Override Definitions in Jev-Style Typed Decision Models</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jevforest.html"><b>JevForest</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jevforest.html"><b>JevForest</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/scopeact.html"><b>ScopeAct</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/scopeact.html"><b>ScopeAct</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>图像+文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/medjev.html"><b>MedJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/medjev.html"><b>MedJev</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/learning-to-formalize.html"><b>Learning to Formalize</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/learning-to-formalize.html"><b>Learning to Formalize</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>图像+文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jevvibe.html"><b>JevVibe</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jevvibe.html"><b>JevVibe</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jevbreak.html"><b>JevBreak</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jevbreak.html"><b>JevBreak</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jev-with-foresight.html"><b>Jev with Foresight</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>图像+文本</td><td>离线</td><td>否</td><td>运行时声明</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/jev-with-foresight.html"><b>Jev with Foresight</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>文本（场景状态以文本描述输入，乘客指令为文本）</td><td>在线闭环（每 0.5 s 一次决策，因果滚动重规划；单次调用约 0.13 s）</td><td>是（命令级 barge-in：行驶中乘客可随时说话，新话语替换当前指令）</td><td>是（每步在给定候选动作集 A_t 上作答）</td>
+<td style="font-size:12.5px">KoMA 汇入场景碰撞率 26.0%→2.4%；真实车流回放 48.2%→2.8%</td></tr>
 <tr>
-<td><a href="methods/jevgpt.html"><b>JevGPT</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jevgpt.html"><b>JevGPT</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/what-can-t-jev-decide-probing-the-limits-of-one-pass-decisio.html"><b>What Can&#x27;t Jev Decide? Probing the Limits of One-Pass Decision Models</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/what-can-t-jev-decide-probing-the-limits-of-one-pass-decisio.html"><b>What Can&#x27;t Jev Decide? Probing the Limits of One-Pass Decision Models</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/the-hitchhiker-s-guide-to-system-1-models.html"><b>The Hitchhiker&#x27;s Guide to System 1 Models</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/the-hitchhiker-s-guide-to-system-1-models.html"><b>The Hitchhiker&#x27;s Guide to System 1 Models</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>综述</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/sharedkv-bt.html"><b>SharedKV-BT</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/sharedkv-bt.html"><b>SharedKV-BT</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/probabilistic-relevance-decisions-for-semantic-retrieval.html"><b>Probabilistic Relevance Decisions for Semantic Retrieval</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/probabilistic-relevance-decisions-for-semantic-retrieval.html"><b>Probabilistic Relevance Decisions for Semantic Retrieval</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/releasing-the-inner-jev.html"><b>Releasing the Inner Jev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/releasing-the-inner-jev.html"><b>Releasing the Inner Jev</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/same-number-citation-swaps.html"><b>Same-Number Citation Swaps</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/same-number-citation-swaps.html"><b>Same-Number Citation Swaps</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/calibrated-decisions-at-scale.html"><b>Calibrated Decisions at Scale</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/calibrated-decisions-at-scale.html"><b>Calibrated Decisions at Scale</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/sansi.html"><b>SanSi</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/sansi.html"><b>SanSi</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/counting-the-uncounted.html"><b>Counting the Uncounted</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
-<td>图像+文本</td><td>离线</td><td>否</td><td>固定</td>
-<td style="font-size:12.5px">见原文</td></tr>
+<td><a href="methods/counting-the-uncounted.html"><b>Counting the Uncounted</b></a> <span class="bg ok">全文</span><br><span style="color:var(--ink3);font-size:12px">全文核对</span></td>
+<td>文本（警方车祸叙述）</td><td>离线（全州 5,018,079 条批量筛查，未报延迟）</td><td>未提及</td><td>是（分析者定义的八问 schema 作提示，模型不训练）</td>
+<td style="font-size:12.5px">加权敏感度 0.999 / 特异度 1.000；识别 5,467 起孕妇车祸</td></tr>
 <tr>
-<td><a href="methods/prune-the-summary-not-the-history.html"><b>Prune the Summary, Not the History</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/prune-the-summary-not-the-history.html"><b>Prune the Summary, Not the History</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/timesjev.html"><b>TimesJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/timesjev.html"><b>TimesJev</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/retijev.html"><b>RetiJev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/retijev.html"><b>RetiJev</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/think-once-act-fast.html"><b>Think Once, Act Fast</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/think-once-act-fast.html"><b>Think Once, Act Fast</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/zuse.html"><b>Zuse</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/zuse.html"><b>Zuse</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/cyber-jev.html"><b>Cyber-JEV</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/cyber-jev.html"><b>Cyber-JEV</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/system-x.html"><b>System X</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/system-x.html"><b>System X</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/decision-language-models-as-affordable-and-rapid-alternative.html"><b>Decision language models as affordable and rapid alternatives to LLM j</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/decision-language-models-as-affordable-and-rapid-alternative.html"><b>Decision language models as affordable and rapid alternatives to LLM j</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/towards-foundation-decision-models.html"><b>Towards Foundation Decision Models</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/towards-foundation-decision-models.html"><b>Towards Foundation Decision Models</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/verdict.html"><b>Verdict</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/verdict.html"><b>Verdict</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/system-one-models-for-wireless-decision-making.html"><b>System One Models for Wireless Decision-Making</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/system-one-models-for-wireless-decision-making.html"><b>System One Models for Wireless Decision-Making</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/our-own-jev.html"><b>Our Own Jev</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/our-own-jev.html"><b>Our Own Jev</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/jevrec.html"><b>JevRec</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/jevrec.html"><b>JevRec</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/when-multiple-choices-are-correct.html"><b>When Multiple Choices Are Correct</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/when-multiple-choices-are-correct.html"><b>When Multiple Choices Are Correct</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/more-features-are-not-more-evidence.html"><b>More Features Are Not More Evidence</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/more-features-are-not-more-evidence.html"><b>More Features Are Not More Evidence</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/gliclass.html"><b>GLiClass</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/gliclass.html"><b>GLiClass</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/reading-right-acting-wrong.html"><b>Reading Right, Acting Wrong</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/reading-right-acting-wrong.html"><b>Reading Right, Acting Wrong</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/does-a-hosted-decision-model-respect-irrelevant-alternatives.html"><b>Does a Hosted Decision Model Respect Irrelevant Alternatives? A Pre-Re</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/does-a-hosted-decision-model-respect-irrelevant-alternatives.html"><b>Does a Hosted Decision Model Respect Irrelevant Alternatives? A Pre-Re</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/decision-oriented-recommendation-reranking.html"><b>Decision-Oriented Recommendation Reranking</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/decision-oriented-recommendation-reranking.html"><b>Decision-Oriented Recommendation Reranking</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/same-scores-different-decisions.html"><b>Same Scores, Different Decisions</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/same-scores-different-decisions.html"><b>Same Scores, Different Decisions</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/decision4rec.html"><b>Decision4Rec</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/decision4rec.html"><b>Decision4Rec</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/satops-decision.html"><b>SatOps-Decision</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/satops-decision.html"><b>SatOps-Decision</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/evaluating-system-one-models-for-agent-security-decisions.html"><b>Evaluating System One Models for Agent Security Decisions</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/evaluating-system-one-models-for-agent-security-decisions.html"><b>Evaluating System One Models for Agent Security Decisions</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/replacing-large-language-models-with-jev-decision-models-for.html"><b>Replacing Large Language Models with Jev Decision Models for Low-Laten</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/replacing-large-language-models-with-jev-decision-models-for.html"><b>Replacing Large Language Models with Jev Decision Models for Low-Laten</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>固定</td>
 <td style="font-size:12.5px">见原文</td></tr>
 <tr>
-<td><a href="methods/suggested-change-is-a-separate-test-for-memory-retirement-ga.html"><b>Suggested Change Is a Separate Test for Memory-Retirement Gates</b></a><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
+<td><a href="methods/suggested-change-is-a-separate-test-for-memory-retirement-ga.html"><b>Suggested Change Is a Separate Test for Memory-Retirement Gates</b></a> <span class="bg">摘要</span><br><span style="color:var(--ink3);font-size:12px">自动分类（摘要关键词）</span></td>
 <td>文本</td><td>离线</td><td>否</td><td>运行时声明</td>
 <td style="font-size:12.5px">见原文</td></tr>
 </tbody></table>
 <div class="verdict">
-<p><b>一眼看出的格局：</b>音频有流式方案（Qwen-Audio-Jev Tiny）、音频有全双工决策（Omni-JEV）、
-视频有打分（VideoJev）、多模态有统一接口（UniJev）——<b>但没有任何一个同时是「音视频 + 流式 + 闭集打分」</b>。</p>
+<p><b>一眼看出的格局（全文核对后）：</b>音频有逐 chunk 流式（Qwen-Audio-Jev Tiny，160 ms 网格）、
+音频有全双工交互建模（Omni-JEV，双流 + stop/recover）、视频有打分（VideoJev，2 fps 离线）、
+多模态有统一接口（UniJev）。四分卫里没有任何一个同时做到
+<b>「音视频 + 逐帧流式 + 全双工 + 闭集打分」</b>——四个角各自有人，正中间是空的。</p>
 </div>
 <h2 id="all">全部 280 个方法</h2>
 <input type="search" id="q" placeholder="按名称筛选…" oninput="f(this.value)">
@@ -863,11 +859,16 @@ e.style.display=e.dataset.n.indexOf(v)>=0?'':'none';});}
 <tr><td>VisualJevBench: A Benchmark and Black-Box Attacks for Visual Typed Decision Models</td><td>2026</td><td style="font-size:12.5px">Evaluation Benchmarks</td><td><a href='https://arxiv.org/abs/2611.25435v1'>link</a></td></tr>
 </tbody></table>
 <h2 id="issues">现有方法的问题</h2>
-<p style="color:var(--ink3);font-size:13.5px">以下结论基于本库入库的 114 个方法的四维统计（模态 / 实时性 / 全双工 / 灵活性），四维由摘要自动抽取后人工校正。</p>
+<p style="color:var(--ink3);font-size:13.5px">统计覆盖 120 个方法，其中 <b>22 个已读全文核对</b>，
+其余四维由 arXiv <b>摘要</b>关键词自动推断（未读正文）。所以未核对条目的数字应读作「摘要里怎么说」，
+不是「论文里怎么做」——对「实时性」和「全双工」尤其如此。</p>
 <table><thead><tr><th>维度</th><th>统计</th><th>解读</th></tr></thead><tbody>
-<tr><td><b>模态</b></td><td>纯文本 <b>99</b> / 图像 10 / 视频 4 / 音频 1</td><td><b>87% 是纯文本任务</b>——放射报告、临床试验、教育、安全、检索。Jev 生态目前几乎全在啃文本垂直领域。</td></tr>
-<tr><td><b>实时性</b></td><td>离线 <b>103</b> / 声明流式 9</td><td>且这 9 个多数是"低延迟"而非"流式输入"。真正支持流式读出的只有 <b>Qwen-Audio-Jev Tiny</b>。</td></tr>
-<tr><td><b>全双工</b></td><td><b>0</b></td><td>114 个方法里<b>没有一个**在论文层面**声称处理全双工输入</b>。最接近的是 Omni-JEV（段端点 + assistant_state）。</td></tr>
+<tr><td><b>模态</b></td><td>纯文本 <b>104</b> / 音频 5 / 视频 4 / 图像 10</td><td><b>87% 是纯文本任务</b>——放射报告、临床试验、教育、安全、检索。Jev 生态目前几乎全在啃文本垂直领域。</td></tr>
+<tr><td><b>实时性</b></td><td>声称逐 chunk 流式 <b>2</b>（全文确认 <b>1</b>）/ 在线闭环（逐决策）3 / 离线 115</td><td>三类要分开数。「快」（15–60 ms）不等于「流式」——22 篇里被自动标成流式的 9 篇，读完正文有 8 篇其实是离线。经全文确认的逐 chunk 方案只有 <b>Qwen-Audio-Jev Tiny</b>（160 ms 网格，且是回放模拟）。</td></tr>
+<tr><td><b>全双工</b></td><td>正文显式建模 <b>2</b> / 22</td><td>只有 <b>Omni-JEV</b>（双流音频 + stop/recover + assistant_state）与
+<b>Jev with Foresight</b>（命令级 barge-in，乘客随时插话替换指令）。<b>DuplexJev</b> 是全双工友好的零件
+（每 160–200 ms 批量判定，barge-in 只是判定题之一），但原文写着 "we do not evaluate streaming input here"。
+其余正文<b>未提及</b>。</td></tr>
 <tr><td><b>灵活性</b></td><td>运行时声明多数 / 固定少数</td><td>接口层面已趋同（Choice/Score/Noul），瓶颈不在灵活性。</td></tr>
 </tbody></table>
 
@@ -893,7 +894,7 @@ Omni-JEV 用 RLCD 优化 Brier。其余绝大多数只报准确率，<b>概率�
 <table><thead><tr><th>方向</th><th>为什么现在能做</th><th>已有基础</th></tr></thead><tbody>
 <tr><td><b>音视频联合决策</b></td>
 <td>音频侧（AudioJev、Qwen-Audio-Jev）与视频侧（VideoJev）的接口已同构，缺的是把两路残差拼进同一个决策头</td>
-<td>UniJev 已证明三模态统一可行，只差加入流式</td></tr>
+<td>UniJev 已证明「文本 + 图像 + 视频」三模态统一可行（**不含音频**，且离线），缺的是音频与流式</td></tr>
 <tr><td><b>逐帧决策读出</b></td>
 <td>Qwen-Audio-Jev Tiny 已实现"音频到达即决策"，视频侧只需把 chunk 换成帧</td>
 <td>Qwen-Audio-Jev Tiny（流式）</td></tr>

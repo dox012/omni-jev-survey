@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Counting the Uncounted</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>图像+文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>固定</td></tr>
+<tr><th style='width:96px'>模态</th><td>文本（警方车祸叙述）</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（全州 5,018,079 条批量筛查，未报延迟）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（分析者定义的八问 schema 作提示，模型不训练）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Motor-vehicle crashes are a leading cause of traumatic fetal death in the United States, yet no crash database records pregnancy.</p>
 <h2>具体做法</h2><ul>
 <li>Motor-vehicle crashes are a leading cause of traumatic fetal death in the United States, yet no crash database records pregnancy. Existing estimates come from national investigation samples with wide intervals, trauma registries seeing only the injured, or record linkage in a few states. Police narratives record pregnancy whenever it matters at the scene, and no study has read them at population scale. We read every police crash narrative in Texas from 2017 through 2025, 5,018,079 in total. A regular-expression screen flags 6,840 candidates, which Jev, a calibrated System One decision model, r</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要自动推断，尚未人工核对</div>
+<h2>结果</h2><p>加权敏感度 0.999 / 特异度 1.000；识别 5,467 起孕妇车祸</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.2 读取德州九年全部警方叙述；realtime: p.9 Stage B 把 6,840 条命中送 Jev 走八问 schema；无延迟报告；flex: p.2 模型不生成文本，答案空间在读取前固定；readout: p.27 八问三类：noul/choice/score；p.25 模型封闭且锁版本</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.00213'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

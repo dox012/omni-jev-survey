@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>From Text Decisions to Pixels</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>图像</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>模态</th><td>图像 + 文本（RGB 图 + 指令 + 候选标签）</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（每请求一次 image+question+schema→choice，无流式）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（caller 运行时提供候选决策空间，返回标识与条件分数）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Visual software often needs a decision over supplied alternatives rather than a generated explanation.</p>
 <h2>具体做法</h2><ul>
 <li>Visual software often needs a decision over supplied alternatives rather than a generated explanation. We present PixelJev, a native-image decision interface that maps an image, a task instruction, and a runtime candidate set to a structured choice and candidate-conditioned probabilities using small open multimodal models. Its initial realization unifies recognition and multiplechoice visual question answering through an existing language-model readout, with separately evaluated options for frozen inference, language-side adaptation, and held-out calibration. Across seven benchmark evaluations</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要自动推断，尚未人工核对</div>
+<h2>结果</h2><p>Oxford-IIIT Pets 64-shot 适配 92.40±0.26%（冻结 2B 为 60.13%）</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.3 请求 = RGB 图 x + 指令 q + 有序候选 schema C；realtime: p.6 普通生成耗时是直接请求的 1.32–1.44 倍；flex: p.1 caller 在运行时提供决策空间；readout: p.3 仅更新语言注意力投影，其余参数冻结</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2609.29283'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>EditJev</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>图像</td></tr>
-<tr><th style='width:96px'>实时性</th><td>流式/在线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>模态</th><td>图像 + 文本（源图 + 编辑指令）</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（每条请求单次前向路由，94 ms；无流式/增量）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（推理时给定候选编辑模型列表，β 可免训练调整）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Instruction-based image editing models exhibit pronounced sample-specific performance variation: different models can produce substantially different </p>
 <h2>具体做法</h2><ul>
 <li>Instruction-based image editing models exhibit pronounced sample-specific performance variation: different models can produce substantially different results for the same source image and editing instruction, and the best-performing model often varies across requests. These models also differ substantially in inference latency, making fixed-model deployment inefficient. We therefore study image editing model routing, which dynamically selects an editor from a candidate pool given an input image and editing instruction. We introduce EditJev, a System One routing model that directly predicts sam</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要自动推断，尚未人工核对</div>
+<h2>结果</h2><p>ImgEdit Overall 4.592（基线 Qwen-Image-Edit 4.540），端到端延迟降 60.8%</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.3 源图 X + 编辑指令 C；realtime: p.2 单次前向产出固定维偏好分，路由 94 ms；flex: p.4 候选模型列表 M=(M1..MK) 运行时给定；readout: p.5 冻结预训练参数，只优化 LoRA 与线性偏好头</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.32635'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Jev with Foresight</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>图像+文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>模态</th><td>文本（场景状态以文本描述输入，乘客指令为文本）</td></tr>
+<tr><th style='width:96px'>实时性</th><td>在线闭环（每 0.5 s 一次决策，因果滚动重规划；单次调用约 0.13 s）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>是（命令级 barge-in：行驶中乘客可随时说话，新话语替换当前指令）</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（每步在给定候选动作集 A_t 上作答）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Large language models understand passengers&#x27; driving commands, but as driving agents they reason in generated text for seconds and must infer each act</p>
 <h2>具体做法</h2><ul>
 <li>Large language models understand passengers' driving commands, but as driving agents they reason in generated text for seconds and must infer each action's consequences implicitly from the scene. We present Jev-AD, which pairs Jev, a typed decision model that answers predefined questions with probabilities, not generated text, with a language world model that predicts for every candidate action how nearby vehicles move over the next two seconds. Code turns these predictions into foreseen consequences, which Jev compares instead of inferring them from coordinates. In simulated highway merging (</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要自动推断，尚未人工核对</div>
+<h2>结果</h2><p>KoMA 汇入场景碰撞率 26.0%→2.4%；真实车流回放 48.2%→2.8%</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.3 语言世界模型：把场景当文本读入；realtime: p.3 单次调用约 0.13 s，在 0.5 s 决策周期内；duplex: p.3 所有 AV 同时决策，乘客可随时说话；p.4 新话语替换当前指令；flex: p.3 每 0.5 s 从 A_t ⊆ {LEFT,IDLE,RIGHT,FASTER,SLOWER} 选一个；readout: p.3 一次调用问四个问题；p.5 走 jev-1.3.0 HTTP API</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2611.05448'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

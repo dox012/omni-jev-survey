@@ -6,19 +6,20 @@
 <h1>DuplexJev</h1>
 <p class='sub'>2026 · adventists-ai</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>语音（ASR 隐状态）</td></tr>
-<tr><th style='width:96px'>实时性</th><td>批量、无解码</td></tr>
-<tr><th style='width:96px'>全双工</th><td>部分</td></tr>
+<tr><th style='width:96px'>模态</th><td>音频（ASR 隐状态）+ 文本</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线批量（<b>p.2 原文：we do not evaluate streaming input here</b>）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>部分（服务端每 tick 批量判定，非同时输入输出）</td></tr>
 <tr><th style='width:96px'>灵活性</th><td>运行时声明问题</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>ASR 编码器隐状态 → 小连接器 → 冻结 LLM → 单 token 读出</p>
 <h2>具体做法</h2><ul>
-<li>冻结 ASR 编码器 + 冻结 LLM，只训连接器</li>
+<li>冻结 ASR 编码器 + 冻结 LLM，只训连接器（21.1 M）</li>
 <li>每个运行时声明的问题 = 对选项的一次单 token 分布</li>
-<li>连接器两种：last-layer（接近读转写）/ cross-attention（能听到音色、性别、情绪）</li>
+<li>服务端每 160–200 ms 收集所有通话最新音频，<b>一次批量回答全部判定集</b></li>
+<li>turn complete / backchannel / barge-in 只是判定题之一，用来替代独立 VAD/端点器</li>
 </ul>
-<h2>结果</h2><p>8 卡节点上 8 条语音 × 80 个决策 ≈ 0.1 s；口语 QA 90% vs 读转写 91%</p>
-<h2>评价</h2><div class='verdict'>证明「冻结 + 小连接器」可行；批量决策成本极低，但需要 ASR 编码器</div>
+<h2>结果</h2><p>每 event 十条判定 92 ms（自回归生成 JSON 需 1.57 s，17×）；8 卡上 80 条判定 94–103 ms</p>
+<h2>评价</h2><div class='verdict'>全双工<b>友好的架构</b>（批量单 token 读出、判定集可替换 VAD），但论文明确不评估流式输入；它提供的是零件，不是全双工系统</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.02638'>论文</a> · <a href='https://github.com/adventists-ai/duplexjev'>代码</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

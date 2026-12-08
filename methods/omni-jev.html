@@ -6,21 +6,21 @@
 <h1>Omni-JEV</h1>
 <p class='sub'>2026 · 浙江 Merit Interactive</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>文本 + 双流语音</td></tr>
-<tr><th style='width:96px'>实时性</th><td>片段端点</td></tr>
-<tr><th style='width:96px'>全双工</th><td>部分</td></tr>
+<tr><th style='width:96px'>模态</th><td>音频 + 文本（双流语音）</td></tr>
+<tr><th style='width:96px'>实时性</th><td>段端点（collect-first-then-decide，VAD 触发；保留 40 s 历史）</td></tr>
+<tr><th style='width:96px'>全双工</th><td><b>是</b>（显式建模）</td></tr>
 <tr><th style='width:96px'>灵活性</th><td>固定 5 动作</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>文本或双流语音 → 5 个交互动作的概率</p>
 <h2>具体做法</h2><ul>
 <li>基于 MiniMind-O（Thinker-Talker）骨干</li>
-<li>输入含 assistant_state（idle/playing/interrupted）——**显式建模助手状态**</li>
-<li>5 动作：respond / continue / listen / interrupt / resume</li>
-<li>训练：双语弱监督 → CE 微调 → **RLCD**（优化概率质量 Brier，而非 argmax）</li>
-<li>决策发生在 VAD 判定的**片段端点**，不是逐帧</li>
+<li>输入含 assistant_state（idle/playing/interrupted/unknown）——<b>显式建模助手状态</b></li>
+<li>5 动作：listen / start / continue / stop（打断进行中的回复）/ recover（打断后恢复）</li>
+<li>输入是<b>角色索引的双流音频</b>：assistant 轨作为其回复的参考，user 轨提供新的交互证据</li>
+<li>决策是 collect-first-then-decide：语音起始开始收集，VAD 端点触发单次前向</li>
 </ul>
-<h2>结果</h2><p>音频 84.08% / 文本 96.55% 测试准确率</p>
-<h2>评价</h2><div class='verdict'>唯一把「助手状态」显式写进输入的 Jev；但只有音频、段端点决策</div>
+<h2>结果</h2><p>音频 84.08% / 文本 96.55% 测试准确率（自建双语交互语料）</p>
+<h2>评价</h2><div class='verdict'><b>目前唯一在正文里显式建模全双工交互的 Jev</b>（stop/recover + assistant_state）。但推理仍是段端点，p.13 自承延迟、回声、同步都未测</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2611.13777'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

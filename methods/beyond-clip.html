@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>Beyond CLIP</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>图像+文本</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>运行时声明</td></tr>
+<tr><th style='width:96px'>模态</th><td>图像 + 文本（检测图 + 用户给的类别描述）</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（逐图质检批处理，单图中位 175–290 ms）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（每次推理用 Choice 问题 + 类别描述 + k 张参考图定义任务，不重训）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Cameras and vision sensors are widely used for product and process inspection in manufacturing environments.</p>
 <h2>具体做法</h2><ul>
 <li>Cameras and vision sensors are widely used for product and process inspection in manufacturing environments. Traditionally, this process required thousands of images of both nominal and defective products to train such models. Recent research shows that vision transformer (ViT) models, such as CLIP, can reduce this requirement to 50-100 images per nominal and defective class. However, collecting even 50 defective images can be difficult in high-yield or low-volume manufacturing processes. In this paper, we examine the utility of two recently proposed structured decision models (Jev and Clef-Fl</li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要自动推断，尚未人工核对</div>
+<h2>结果</h2><p>k=2 参考图下五个质检案例准确率 0.750–1.000</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.2 输入图像 + 用户文本描述，对用户给定选项赋概率；realtime: p.8 中位推理 175–290 ms（CLIP 10–13 ms），无流式机制；flex: p.2 用 Choice 问题 + 类别描述 + 少量样本图定义任务；readout: p.3 不重训决策模型，参数保持不变</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2610.41199'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>

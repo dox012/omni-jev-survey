@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
 <nav><a href="../index.html">← 总览</a><a href="../index.html#taxonomy">分类</a><a href="../index.html#table">对比表</a><a href="../index.html#issues">问题</a><a href="../index.html#outlook">展望</a></nav>
 <h1>JEVQA - Video Quality from Metadata, Bitstream, and Pixel Features wit</h1>
-<p class='sub'>2026 · 自动分类（摘要关键词）</p>
+<p class='sub'>2026 · 全文核对</p>
 <div class='card'><table><tbody>
-<tr><th style='width:96px'>模态</th><td>视频+图像</td></tr>
-<tr><th style='width:96px'>实时性</th><td>离线</td></tr>
-<tr><th style='width:96px'>全双工</th><td>否</td></tr>
-<tr><th style='width:96px'>灵活性</th><td>固定</td></tr>
+<tr><th style='width:96px'>模态</th><td>文本（JSON 状态：编码元数据/码流统计/解码帧数值，不消费像素）</td></tr>
+<tr><th style='width:96px'>实时性</th><td>离线（按 PVS 批量打分，1,936 个 PVS 用 39 s）</td></tr>
+<tr><th style='width:96px'>全双工</th><td>未提及</td></tr>
+<tr><th style='width:96px'>灵活性</th><td>是（输出标尺在提示中给定，如 10 个 VMAF 分箱）</td></tr>
 </tbody></table></div>
 <h2>一句话</h2><p>Instrumental quality models for video quality prediction are usually trained for a fixed set of codecs or other input features, and every new input va</p>
 <h2>具体做法</h2><ul>
 <li>Instrumental quality models for video quality prediction are usually trained for a fixed set of codecs or other input features, and every new input variable requires retraining. Novel, general-purpose decision models can answer questions without task-specific training, but it is unclear whether they can judge video quality. We evaluate Jev, a commercial ``System One'' model that returns probability distributions over a provided answer scale, as a zero-shot video quality model. We call the resulting method JEVQA. In a first study on 1,936 AV1, H.264, HEVC, and VP9 encodes of 22 sources, scored </li>
 </ul>
-<h2>结果</h2><p>见原文</p>
-<h2>评价</h2><div class='verdict'>四维由摘要自动推断，尚未人工核对</div>
+<h2>结果</h2><p>对 VMAF：PLCC 0.824 / SROCC 0.840（AOM CTC，1,936 PVs）</p>
+<h2>评价</h2><div class='verdict'>全文核对（方法章节）。依据：modality: p.4 像素层只有解码帧的数值测量，无编解码器/码率/QP；realtime: p.7 全部 1,936 PVS 的 Mode 0 跑完 39 s；flex: p.4 十个 VMAF 分箱作为输出标尺，无需任务特定训练；readout: p.4 使用 score 题类型；未训练也未微调，只构造输入</div>
 <h2>链接</h2><p><a href='https://arxiv.org/abs/2609.24395'>论文</a></p>
 <footer>Generated 2026-12-08 · 数据源：Jev_Survey (316 refs) · Hitchhiker's Guide · 各方法原文</footer>
 </div></body></html>
